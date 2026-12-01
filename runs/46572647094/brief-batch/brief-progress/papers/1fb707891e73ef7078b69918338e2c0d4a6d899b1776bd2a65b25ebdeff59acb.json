@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37380",
+  "input_sha256": "af75799a31d27c10fdbe757064243de2ea8a24655d83727b6f712bc93f28ac8a",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:07:22.043020+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1850,
+        "output_tokens": 573,
+        "total_tokens": 2423,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 410
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37380",
+    "title": "Reusing Scene-Graph Readouts Across Asynchronous Robot Updates",
+    "authors": [
+      "Yilun Wu",
+      "Ying Liu",
+      "Yunjian Zhang",
+      "Aobo Li",
+      "Mu-Jiang-Shan Wang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "A robot policy may finish decoding after its input scene graph has changed. We test whether a delayed readout still equals the readout on the latest committed snapshot. The runtime propagates local edits through a message-passing encoder and stamps the final-layer rows read by each request. For fixed local layers and declared inputs, a structural induction gives a sufficient condition for exact reuse. On a 4,097-node spatial lattice driven by recorded gripper traces, the median update time fell from 3.81 ms for full recomputation to 0.097 ms for incremental refresh. Six manipulation tasks with only two to eight tracked objects gave the opposite result. Including thread handoff, the learned motion head and software receipt, the 99th percentile was 0.309 ms for preallocated full recomputation and 0.446 ms for directed local refresh. Under two directed update traces with reordered inputs, slot replacements and model changes, the guard released 221 of 654 delayed readouts. Every release agreed with an independent full oracle. In a separate 64-slot stress test, checking object identity, model and decoder context together with local edits released 5,053 of 15,984 delayed requests without a stale acceptance. For small prebuilt host graphs, a captured GPU forward pass including transfers was slower than the CPU and drew 25.41 W at the discrete board under sustained execution. Shared-slot arbitration also required comparable clocks across sensors.",
+    "abs": "http://arxiv.org/abs/2611.37380v1",
+    "pdf": "https://arxiv.org/pdf/2611.37380v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究机器人策略异步更新下场景图读出能否复用，提出带版本标记的精确复用充分条件与陈旧性防护，并在空间格点、操作任务和 GPU 执行上测量延迟。",
+      "relevance_reason": "其按局部编辑与提交快照校验缓存读出的思路，可能可供核查 LVR 中跨视觉更新复用 latent 状态时的有效性与成本。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:07:22.043020+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,79 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37711",
+  "input_sha256": "0bc1c82e8fc17cbb2b5eea718c492c43eb33b0858c98addbc29e53cb62b64997",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:04:37.603147+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1963,
+        "output_tokens": 859,
+        "total_tokens": 2822,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 647
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37711",
+    "title": "SANA-Video 2.5: Scaling Hybrid Linear Attention for Efficient Audio-Video Generation",
+    "authors": [
+      "Junsong Chen",
+      "Shuchen Xue",
+      "Yitong Li",
+      "Jincheng Yu",
+      "Haopeng Li",
+      "Haozhe Liu",
+      "Jingyu Xin",
+      "Daquan Zhou",
+      "Ping Luo",
+      "Song Han",
+      "Enze Xie"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.SD"
+    ],
+    "comment": "31 pages",
+    "summary": "We introduce SANA-Video 2.5, a 16B model that generates 5-15 s 768p videos with synchronised sound in seconds on a single GPU. Linear attention keeps a fixed-size state at any length, suiting long-horizon generation. SANA-Video 2.5 scales the hybrid linear-attention backbone of SANA-Video 2.0 to 16B parameters and 15 s clips with sound. Core designs include: (1) Parallel audio stream: a 2B audio stream exchanges information with every layer of a 14B hybrid video model through time-aligned cross-attention. (2) Staged pre-training: audio is bootstrapped beside the frozen, LoRA-adapted video weights, then all 16B parameters train jointly. (3) Cross-latent few-step distillation: 4- and 8-step students learn from the stronger 33B MiniMax-H3 in its own latent space, and a Gauss-Newton pullback through a learned adapter raises the realised cosine of the teacher's update from 0.33 to 0.88. On one GB200, the 4-step student generates a 5 s 768p clip with audio in 2.9 s, about 45x faster than the 50-step teacher and 6-7x faster than few-step H3 models, yet scores higher than both on HPSv3. The 8-step student generates a 15 s clip in 14.7 s, faster than 8-step LTX-2.5 distilled (20.8 s), and in 9.0 s with Sol-Engine, MXFP8 and a tiny VAE decoder. Fine-tuned with read-only reference banks, the model further generates video and sound from multiple reference images, clips and sounds, following H3, with each asset bound to a subject in the prompt.",
+    "abs": "http://arxiv.org/abs/2611.37711v1",
+    "pdf": "https://arxiv.org/pdf/2611.37711v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 16B 的音视频联合生成模型 SANA-Video 2.5，将混合线性注意力骨干扩展至 15 秒 768p 带声视频，通过并行音频流逐层时间对齐交叉注意力、分阶段预训练与在教师 latent 空间中的少步蒸馏实现单卡秒级生成。",
+      "relevance_reason": "线性注意力以固定尺寸状态支撑任意长度生成，可供核查其与 LVR 压缩推理状态及长度泛化的类比；跨 latent 少步蒸馏与适配器回拉也可能为 latent 轨迹监督提供线索，但论文本身并非推理研究。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:04:37.603147+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

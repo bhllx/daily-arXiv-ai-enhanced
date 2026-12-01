@@ -1,0 +1,78 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.34983",
+  "input_sha256": "23bbcc3cab191aee201273a82e68671ee90a9d5f9a5ada4794f262eafa3bcc3f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:30:02.499581+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1886,
+        "output_tokens": 561,
+        "total_tokens": 2447,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 315
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.34983",
+    "title": "CED-MoE: Reversible Service Tiers from Frozen Expert Routers",
+    "authors": [
+      "Linxiao Li",
+      "Weipeng Cao",
+      "Jiongjiong Gu",
+      "Tingting Song",
+      "Miao Liu",
+      "Zhixiang Lu",
+      "Fanyue Kong",
+      "Zhiying Li",
+      "Minxian Xu",
+      "Qiuwu Chen",
+      "Zhong Ming"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "12 pages, 8 figures",
+    "summary": "Web services that serve released Mixture-of-Experts (MoE) models must trade quality for cost as traffic changes, yet each router executes a fixed number of experts per token. Skipping experts in a frozen model offers this control, but prevailing skipping rules such as NAEE and ACE renormalize the retained gate weights. We find that this renormalization, which inflates the gain of the expert branch, raises perplexity more than six times as much as changing which experts are skipped. We introduce CED-MoE, which applies Calibrated Expert Deferral (CED). A prefix-relative router score decides which later experts execute, retained experts keep their native mixture coefficients, and one threshold calibrated on unlabeled router traces meets a requested average budget while capping the depth of every token. At matched compute on Qwen3-30B-A3B, CED lowers C4 perplexity by 17.5% relative to both NAEE and ACE, and it wins all 18 calibrated comparisons against NAEE across three MoE families. On GSM8K, CED keeps 96.7% of full-budget accuracy with 60.8% fewer routed expert calls and leads NAEE by 16.9 points. A threshold calibrated once on C4 holds its budget from language modeling to arithmetic generation. Grouped execution converts the saving into up to 1.44$\\times$ prefill throughput, and CED runs inside vLLM, where each service tier is one threshold that changes between batches without reloading the model.",
+    "abs": "http://arxiv.org/abs/2611.34983v1",
+    "pdf": "https://arxiv.org/pdf/2611.34983v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究在冻结 MoE 模型服务中跳过专家以按流量调节质量与成本，发现保留门权重重归一化比「跳过哪些专家」更损伤困惑度；提出 CED-MoE，用前缀相对路由打分决定后续专家是否执行、保留原生混合系数，并以无标注路由轨迹标定单一阈值满足平均预算、限制每 token 深度，在 Qwen3-30B-A3B 等模型与 vLLM 上验证效果。",
+      "relevance_reason": "其用单阈值校准在平均预算下限制每 token 计算深度的机制，可能为 LVR 中动态计算分配与「何时停止/投入多少计算」的决策提供低成本线索，但监督对象与状态含义不同，可供核查可迁移性。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:30:02.499581+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

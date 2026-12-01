@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37752",
+  "input_sha256": "3ac248d219bae8a460530e35040c9b516935683912a1d8091cfc9a50163fb2af",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:04:13.196265+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1843,
+        "output_tokens": 632,
+        "total_tokens": 2475,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 386
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37752",
+    "title": "AtomEx: Atomic Explanations of Vision Transformers with Integer Scorecards",
+    "authors": [
+      "Magdalena Trędowicz",
+      "Łukasz Struski",
+      "Arkadiusz Lewicki",
+      "Jacek Tabor"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "A visual explanation should make its components understandable and give a simple rule for combining them. Heat maps show where the relevant evidence lies, but not how it combines into a decision. We introduce AtomEx, a method that explains the class decision of a frozen vision transformer using recurring spatial components and an integer scorecard. A component earns points when its area exceeds its threshold, and the image is accepted when the total reaches the required score. AtomEx learns the components from the classifier's own tokens and decisions, without a segmentation model or part annotations. To learn the components, we use a monotone surrogate that reads only their maps, together with total variation on a 56 x 56 lattice, which favors smaller and less fragmented components. The scorecard is then fitted on the frozen components. Across twenty randomly sampled ImageNet classes, these positive-evidence cards achieve 98.4% balanced fidelity to the teacher, versus 98.9% for the surrogate; 58 of 60 cards use four to six components. Two-sided cards can additionally represent evidence against the class. The components often correspond to recognizable parts and localize evidence competitively with most attribution methods, although LeGrad is more precise. AtomEx thus turns a visual explanation into an explicit procedure: identify the components, compare their areas with the thresholds, and add up the points. Project page: https://github.com/gmum/AtomEx.",
+    "abs": "http://arxiv.org/abs/2611.37752v1",
+    "pdf": "https://arxiv.org/pdf/2611.37752v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "AtomEx 用冻结 ViT 自身的 token 与决策学出可复现的空间组件，并拟合整数记分卡：组件面积超过阈值即得分，总分达标才接受该类别；在 20 个随机 ImageNet 类上对教师模型达到 98.4% 的 balanced fidelity，组件定位精度接近多数归因方法。",
+      "relevance_reason": "其「组件阈值加整数记分」把视觉证据的筛选与合成写成显式、可核查的离散规则，可能为 LVR 中视觉证据筛选及证据如何组合成答案支持度提供借鉴线索；但原文只做静态 ViT 分类解释，未涉及 latent 推理状态与 THINK/LOOK/STOP，能否支撑多步证据累积需要核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:04:13.196265+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

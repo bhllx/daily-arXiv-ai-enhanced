@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37140",
+  "input_sha256": "5e5fe22a5ba73ba25dfe9e48db1f958b39ecf8b3d922ad226907eb6338e6d6b0",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:09:44.951575+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2103,
+        "output_tokens": 572,
+        "total_tokens": 2675,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 330
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37140",
+    "title": "The Resolution Blind Spot: How Proxy Metrics and LLM-as-a-Judge Mask Forgetting and Reject Pareto-Superior Models in Low-Resource 7B Fine-Tuning",
+    "authors": [
+      "Yuyang Zhang",
+      "Baosong Fan"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CR",
+      "cs.LG"
+    ],
+    "comment": "8 pages, 4 figures, 3 tables. Code and sft-audit CLI: https://github.com/OdeenChang/zhike-eval-audit",
+    "summary": "Practitioners adapting 7B-scale language models on consumer 8 GB GPUs routinely iterate through synthetic data generation, 4-bit QLoRA fine-tuning, and pairwise LLM-as-a-Judge evaluation. Through a forensic audit of a 10-checkpoint Chinese CS domain-adaptation pipeline (Qwen2.5-7B-Instruct) and a 24,170-chunk retrieval upgrade (bge-small to bge-large), we uncover a compound Resolution Blind Spot: (1) Open-ended proxies reward textbook style mimicry while masking statistically significant catastrophic forgetting on 1,359 uncontaminated objective CS/AI questions from C-Eval and CMMLU: all six chained r=8, effective-batch-1 adapters lose -2.43 to -3.75 percentage points (pp) vs. base (70.86% to 67.11%-68.43%, exact McNemar p <= 0.039; up to -12.3 pp on Computer Networks) and suffer up to -14.9 pp format-compliance drift. (2) Retraining fresh from base with r=16, effective batch 8, and a grounded LLM verification gate (2,794 verified pairs) completely eliminates forgetting (70.79% vs. base 70.86%, p=1.000; +2.87 pp over the deployed model, p=0.0084) and cuts prediction flips by 57% (230 to 99), yet a 144-item position-swapped LLM judge returns a 61:61 tie (p=1.000), causing rejection of the Pareto-superior model. (3) Exact binomial power analysis explains why: near model parity, position-flip rates climb from 11.8% to 21.5%, inflating the 80%-power MDE of N=144 to 13.1-13.7 pp (realistic +5 pp gains require N=983 prompts). (4) A parallel retrieval audit shows self-prefix testing falsely ranks bge-large -9.7 pp below bge-small, while 934 natural queries yield a null gap (p=0.5195) at 14.7x-15.9x compute cost. We release sft-audit, a lightweight CPU-only four-gate auditing toolkit.",
+    "abs": "http://arxiv.org/abs/2611.37140v1",
+    "pdf": "https://arxiv.org/pdf/2611.37140v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该文对一条 7B 中文领域适配流水线做取证式审计，发现开放式代理指标美化了风格模仿却掩盖显著灾难性遗忘，而位置交换的 LLM-as-a-Judge 在接近持平的情况下产生大量平局，误拒了帕累托更优模型；并借精确二项功效分析与检索自前缀测试说明样本量与测法造成的假象，同时发布 CPU 审计工具。",
+      "relevance_reason": "其 LLM-as-Judge 位置偏差、近持平比较下的统计功效不足、代理指标掩盖能力退化的诊断，可供核查 LVR/VLM 推理评测中判定可靠性与小样本结论的可迁移线索；论文为纯文本适配与检索评测，与 latent 状态生成无直接关系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:09:44.951575+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

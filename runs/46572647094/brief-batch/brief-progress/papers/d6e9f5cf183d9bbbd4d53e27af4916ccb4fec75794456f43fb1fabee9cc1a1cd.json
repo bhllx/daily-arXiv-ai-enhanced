@@ -1,0 +1,81 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37574",
+  "input_sha256": "612bf5f06b166cc2db0de37f7e9911773bce8745c71512d3ff8c6c39d7d6e1ec",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:05:33.522661+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1865,
+        "output_tokens": 628,
+        "total_tokens": 2493,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 404
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37574",
+    "title": "Conformal Cache: Reliable Proxy-Discrepancy Caching for Fast Generative Inference",
+    "authors": [
+      "Wenxiao Wu",
+      "Yukang Feng",
+      "Yachen Gao",
+      "Chengming Xu",
+      "Moran Li",
+      "Jingyu Li",
+      "Ming Xie",
+      "Xiaobin Hu",
+      "Xinwei Sun",
+      "Jing-Hao Xue",
+      "Nong Sang",
+      "Yanwei Fu"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": "Accepted by NeurIPS 2026",
+    "summary": "While diffusion and flow-based generative models have achieved impressive performance in high-fidelity image and video synthesis, this capability comes at the cost of substantial inference overhead during iterative sampling. Cache-based acceleration alleviates this cost by reusing intermediate computations across adjacent denoising or transport steps, typically relying on lightweight proxy discrepancies to decide when cached outputs should be refreshed. However, such proxy-discrepancy rules are inherently unreliable: the proxy is only a point estimate of the inaccessible oracle discrepancy and can misalign across prompts, timesteps, and generation dynamics. This mismatch induces asymmetric failures: proxy underestimation may cause unsafe reuse of stale cached computations and degrade generation quality, while proxy overestimation leads to overly conservative refreshes and reduced acceleration. To address these issues, this paper introduces Conformal Cache, dubbed CCache, a training-free conformal calibration framework for reliable cache-based generation acceleration. Our key insight is to formulate cache reuse as a one-sided risk-control problem and adaptively calibrate a timestep-wise upper correction for the signed proxy-to-oracle gap based on split conformal prediction. CCache is plug-and-play and can be integrated with different proxy-discrepancy caching baselines without structural modifications or parameter updates to the generative model. Extensive experiments on image and video generation demonstrate that CCache improves generation quality and cache reliability while preserving favorable speed-quality trade-offs. The source code is available in https://github.com/Wu-Wenxiao/CCache.",
+    "abs": "http://arxiv.org/abs/2611.37574v1",
+    "pdf": "https://arxiv.org/pdf/2611.37574v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该文针对 diffusion/flow 生成模型的缓存加速，提出免训练的一致性校准框架 CCache：把缓存复用视为单边风险控制问题，用 split conformal prediction 按时间步自适应修正代理差异与真实差异之间的偏差，从而减少代理低估导致的错误复用和代理高估导致的过度刷新。",
+      "relevance_reason": "「何时刷新缓存」的判定与 LVR 中的停止决策、动态计算分配结构相似，其单边 conformal 风险校准可能为 latent 推理里代理信号（如相似度阈值）的可靠性控制提供可核查线索；但研究对象是图像/视频生成加速，与视觉推理状态的实质联系仍需阅读原文确认。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:05:33.522661+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

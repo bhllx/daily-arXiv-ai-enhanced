@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36514",
+  "input_sha256": "81aac2372541ddf396a8065fb8f1ceee9a0148cd226e807eabb450bd14c09f8f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:15:21.499615+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1843,
+        "output_tokens": 834,
+        "total_tokens": 2677,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 595
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36514",
+    "title": "RScale: Routing-Aware Token-Adaptive Output Correction for Dynamic Expert Skipping in Mixture-of-Experts LLMs",
+    "authors": [
+      "Zhenhao Zhu",
+      "Yue Liu",
+      "Jiaheng Zhang",
+      "Bryan Hooi"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": null,
+    "summary": "Dynamic expert skipping reduces the inference cost of Mixture-of-Experts (MoE) LLMs by executing only a token-dependent subset of the top-$k$ routed experts. Renormalizing the router weights over the surviving experts keeps the mixture convex, but it changes the statistics of the MoE output: the output energy changes by a factor that depends on how much routing mass each token loses. A recent remedy, layer-wise distribution alignment (LDA), matches the per-dimension mean and variance of the pruned output to those of the full top-$k$ output with a single affine map per layer. We show that this global map only corrects the average change, while the actual change varies from token to token. Building on this observation, we propose \\ours{}, which modulates the LDA scale with a per-token scalar computed from the router gates, namely the log-ratio of the second moments of the renormalized and original gates. \\ours{} is agnostic to the skipping rule and adds only $O(d)$ element-wise work per token. Across five MoE models, five skipping rules, and nine benchmarks covering math, knowledge, code and instruction following, \\ours{} improves the average performance over LDA on every model, by up to 3.73 points on Qwen3.6-35B-A3B.",
+    "abs": "http://arxiv.org/abs/2611.36514v1",
+    "pdf": "https://arxiv.org/pdf/2611.36514v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文指出 MoE 动态专家跳过后重归一化路由权重会按 token 不同程度地改变输出统计，而逐层全局仿射对齐（LDA）只校正平均偏移；据此提出 RScale，用路由门第二矩的对数比计算逐 token 标量来调制 LDA 缩放，在五个 MoE 模型、五种跳过规则和九个基准上均优于 LDA。",
+      "relevance_reason": "其「按 token 的路由统计量自适应补偿被削减计算造成的输出偏移」思路，可能为 LVR 中按 token 分配或裁剪 latent 计算步骤后校正内部状态提供可供核查的线索；但论文本身不涉及视觉或多模态推理，也无 latent 状态分析。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:15:21.499615+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

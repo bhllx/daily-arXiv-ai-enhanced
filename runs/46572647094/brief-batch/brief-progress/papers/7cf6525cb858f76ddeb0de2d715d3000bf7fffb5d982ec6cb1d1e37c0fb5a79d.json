@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37389",
+  "input_sha256": "4db113c78338c8a768917c81d24879743c79cb65121b797ae1211798a7472cf8",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:07:19.910288+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1913,
+        "output_tokens": 783,
+        "total_tokens": 2696,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 594
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37389",
+    "title": "PerLIC: Learned Lossless Compression with Small Integer CPU Decoders",
+    "authors": [
+      "Daxin Li",
+      "Kai Wang",
+      "Yuanchao Bai",
+      "Yujia Chen",
+      "Wenbo Zhao",
+      "Junjun Jiang",
+      "Xianming Liu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "11 pages, 7 figures, 1 table",
+    "summary": "Classical lossless codecs such as JPEG XL decode quickly and exactly on a CPU, which every device has. The best learned codecs reach lower bitrates but run floating-point networks on a GPU; a probability mismatch with the encoder can then break decoding, and a network small enough to decode in integers at classical speed has little capacity. We present PerLIC, a learned codec that decodes like a classical one: an eight-bit network with 11.5k to 144k parameters reads classical features and decodes entirely in integers on a CPU, while a GPU encoder fits and transmits a low-rank adapter for each image. A recurrent per-pixel state reuses the computation of earlier pixels; under exact decoding, in our runs its short unrolls pay off only from stored states, not from zeros, and a persistent state table supplies these cheaply during fitting. Decoder-side value sets recover the probability that a predicted distribution with few peaks spreads over the gaps between the values that a channel takes given the earlier channels, with only a per-image switch in the header. Our smallest model, PerLIC-S, has an 8.4% lower bitrate than JPEG XL on 250 images of seven test sets and decodes about as fast on eight AVX-512 CPU cores, with 11.3k multiply-adds per pixel and 2.15 s of encoding per image. Our largest model, PerLIC-L, matches the strongest other learned codec that we evaluated with 4x fewer multiply-adds. Every stream decodes bit-exactly, and tested subsets also do so on 5 CPU models, including Apple ARM, and on 5 GPU models.",
+    "abs": "http://arxiv.org/abs/2611.37389v1",
+    "pdf": "https://arxiv.org/pdf/2611.37389v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 PerLIC：一个小参数量八位网络在 CPU 上以纯整数运算精确解码的无损图像编解码器，由 GPU 端为每张图拟合并传输低秩适配器，并用逐像素循环状态复用前序像素的计算。",
+      "relevance_reason": "逐像素循环状态更新与按图低秩适配器，可能为 LVR 中 latent 状态的增量复用、样本级适配及状态缓存成本提供可核查的方法线索，但论文本身不涉及多模态推理。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:07:19.910288+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

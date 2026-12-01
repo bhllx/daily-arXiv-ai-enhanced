@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.35148",
+  "input_sha256": "ec6d791a182b31c52c87b5054e6411a2a3e3172053421362d946f77e2d27ce19",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:28:38.605919+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1820,
+        "output_tokens": 555,
+        "total_tokens": 2375,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 355
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.35148",
+    "title": "Static Content First, Dynamics on Top: Refining the Mean for Text-Video Retrieval",
+    "authors": [
+      "Toya Oyama",
+      "Rainer Lienhart",
+      "Shin'ichi Satoh"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "21 pages",
+    "summary": "The fastest text-video retrieval models built on CLIP turn a video clip into a single vector, which is computed offline and compared with the query vector by one dot product. The frames of a clip are highly similar, so their mean holds most of the content; changes over time are small deviations from it. Prior methods such as CLIP4Clip feed frame embeddings directly to a temporal transformer and may miss how the clip evolves, because they are dominated by their shared content. Instead, we separate the frame embeddings into their mean and the deviations, and feed only the deviations to a temporal transformer. Starting from this mean, the clip vector attends to the transformer outputs to add what it still lacks, and a null slot lets it add little or nothing when the clip is mostly static. This runs once per clip, independently of the query, so each clip stays one vector that holds both static and dynamic content. On Something-Something v2, whose queries describe actions, our method outperforms every baseline. Taking the better of its results with and without distillation, it is the best on six of ten benchmarks and within 0.8 R@1 of the best on the others. It retrieves about 1,000x faster than the heaviest models.",
+    "abs": "http://arxiv.org/abs/2611.35148v1",
+    "pdf": "https://arxiv.org/pdf/2611.35148v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文把 CLIP 帧嵌入拆成均值与偏差，只将偏差送入时序 transformer，再以均值为起点用注意力补足动态信息，并设 null slot 在片段近乎静态时少加或不加内容，从而保持单向量检索并大幅提速。",
+      "relevance_reason": "其「静态均值＋动态残差」分解、门控式补足与 null slot 跳过机制，可供核查 LVR 中共享视觉内容与推理状态更新的分离及停止决策设计；但论文本身面向文本-视频检索，不涉及推理。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:28:38.605919+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

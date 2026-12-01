@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37710",
+  "input_sha256": "95e855a9a6bd4ed732b96cfec608ecc5aef8c5c2cfd041f1ff280754473c694f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:04:36.655713+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1859,
+        "output_tokens": 392,
+        "total_tokens": 2251,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 195
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37710",
+    "title": "Learning Dual-Continuous-Time Schedules for Diffusion Caching",
+    "authors": [
+      "Ziyu Li",
+      "Zhanyang Jin",
+      "Yingxin Xie",
+      "Shengchao Liu"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "comment": "27 pages, 12 figures, including 16 pages and 8 figures of supplementary material",
+    "summary": "Diffusion models generate high-quality data through an iterative denoising process, but the sequential computations incur substantial inference latency. Feature caching addresses this problem by reusing earlier features to approximate later ones, thus significantly accelerating generation. However, existing feature caching methods typically either make binary decisions at each timestep about whether to reuse cached features or adjust computation times while keeping the operation order fixed. Their limitations include insensitivity to trajectory geometry and the propagation of local approximation errors during feature reuse. To address these limitations, we propose to reformulate cache scheduling as a dual-continuous-time optimization problem, with two separate timelines. One timeline determines when to compute features, while the other determines when to reuse previously computed features, inspired by fast- and slow-varying denoising dynamics, respectively. We then merge these two timelines into a unified sampling schedule. More concretely, we train a stochastic policy via reinforcement learning to learn the positions on both timelines jointly, guided by global generation feedback. On SD3 Medium and SD3.5 Large with zero- and first-order caching at two computation budgets, our method outperforms four strong baselines in reference-based LPIPS and SSIM across all eight settings, while achieving 1.33-2.62$\\times$ speedups over full computation. Further trajectory analysis shows that the learned schedules reduce mean cumulative step-weighted local error by 14.7%-79.4%.",
+    "abs": "http://arxiv.org/abs/2611.37710v1",
+    "pdf": "https://arxiv.org/pdf/2611.37710v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "将扩散模型特征缓存的调度重构为「双连续时间」优化问题，用两条时间线分别决定何时计算与何时复用特征，并以强化学习训练随机策略联合学习两条时间线上的位置，最终合并为统一采样计划。",
+      "relevance_reason": "其用全局生成反馈学习「计算/复用」时机、并显式分析局部近似误差累积的做法，可能为 LVR 中 latent 缓存复用、动态计算分配与停止决策提供可核查的方法线索，但属图像生成加速，与视觉推理的联系待验证。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:04:36.655713+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

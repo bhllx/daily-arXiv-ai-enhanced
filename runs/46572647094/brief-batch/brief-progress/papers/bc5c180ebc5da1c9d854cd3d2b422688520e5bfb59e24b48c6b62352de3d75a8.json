@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.34985",
+  "input_sha256": "e3052caeef36718011d1a28cadae01daf1def01a7b20c9fe8adc0174b47c7c4f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:29:58.363761+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1840,
+        "output_tokens": 626,
+        "total_tokens": 2466,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 355
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.34985",
+    "title": "Interference-Aware DeltaNet for Streaming Data",
+    "authors": [
+      "Sanghyeok Chu",
+      "Pyunghwan Ahn",
+      "Gwangmo Song",
+      "Seung Hwan Kim",
+      "Honglak Lee",
+      "Bohyung Han"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Transformers excel at sequence modeling through attention, but their quadratic compute and growing key-value cache make them costly for long-range streaming tasks. Linear attention variants, such as DeltaNet, address this by reformulating attention as a recurrent memory equipped with an error-corrective update rule. However, we show that DeltaNet's update rule induces unintended interference on past-key responses, as the correction signal leaks into every past key that is not orthogonal to the current one. We propose Interference-Aware DeltaNet (IA-DeltaNet), which generalizes the delta rule by decoupling the key used for error evaluation from the direction along which the memory is updated. We formulate the choice of write direction as a constrained quadratic program that minimizes the total squared interference on past-key responses while exactly preserving DeltaNet's current-key correction, and derive its closed-form solution as a preconditioned key obtained from the inverse uncentered covariance of past keys. To ensure scalability, we further introduce a diagonal approximation of the past-key covariance, preserving the per-step efficiency and chunk-parallelizability of the original architecture. When integrated as a memory module in a VideoLLM, IA-DeltaNet consistently outperforms baselines on streaming video understanding under equivalent bounded memory budgets, with further analyses offering insights into its memory dynamics and computational efficiency. Collectively, these results indicate that explicitly accounting for past-key geometry is essential for designing associative memory in linear-attention architectures.",
+    "abs": "http://arxiv.org/abs/2611.34985v1",
+    "pdf": "https://arxiv.org/pdf/2611.34985v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "论文指出 DeltaNet 的 delta 更新会把修正信号泄漏到所有非正交的过去 key 上，造成对历史响应的干扰，因此提出 IA-DeltaNet：将误差评估用的 key 与记忆写入方向解耦，以约束二次规划最小化对过去 key 响应的总干扰并保持当前 key 的修正，得到用过去 key 协方差逆预条件的闭式写入方向，并引入对角近似维持分块并行；作为 VideoLLM 记忆模块在流式视频理解上优于基线。",
+      "relevance_reason": "其「写入方向影响过去状态保真」的干扰分析与 LVR 中 latent 状态更新、历史信息被覆盖/坍缩的问题相通，协方差预条件写入可能可供核查能否用于 latent 推理状态的选择性保留；但论文目标是流式视频的记忆容量与效率，未涉及推理轨迹生成或视觉证据筛选。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:29:58.363761+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

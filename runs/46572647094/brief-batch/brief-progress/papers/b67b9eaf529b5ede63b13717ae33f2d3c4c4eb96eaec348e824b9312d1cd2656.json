@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36681",
+  "input_sha256": "cf27b3d029b03e44e71ddd67945f7edab5be2d6c9daddec7ea8cf964539f4f21",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:14:10.096816+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1849,
+        "output_tokens": 831,
+        "total_tokens": 2680,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 595
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36681",
+    "title": "Codec-guided Selection Cheaply Removes Redundant Frames for Video LMMs",
+    "authors": [
+      "Luca Zanella",
+      "Muhammad Ferjad Naeem",
+      "Yongqin Xian",
+      "Elisa Ricci",
+      "Massimiliano Mancini",
+      "Federico Tombari",
+      "Alessio Tonioni"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Project page at https://lucazanella.github.io/codecselect/",
+    "summary": "For temporal reasoning over videos, Large Multimodal Models (LMMs) commonly rely on dense sampling at a fixed frame rate. Consecutive frames are often nearly identical, yet each sampled frame adds visual tokens that the LMM must encode and attend to. While embedding-based selectors drop these redundant frames, they must first process every candidate frame with a vision backbone, reducing or even undoing the time saved in the LMM. In this work, we posit that selection should take place before the LMM or any other model processes the video, i.e., at decoding time. We propose CodecSelect, a training-free method that exploits, during decoding, two signals already stored in the compressed bitstream: residual energy and intra-block ratio. Used as proxies for visual novelty, they mark the changes the encoder already found, so CodecSelect keeps more frames where the content changes and fewer where it is static. This costs under 1.5% of the total time per query. Across four LMMs and three temporal reasoning benchmarks, CodecSelect matches the accuracy of dense sampling while keeping 64% of the frames and reducing latency per query by 36%. On two long-video benchmarks, where embedding-based selectors are slower than dense sampling, it answers 14 to 16% faster with comparable accuracy.",
+    "abs": "http://arxiv.org/abs/2611.36681v1",
+    "pdf": "https://arxiv.org/pdf/2611.36681v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 CodecSelect：一种免训练方法，在视频解码阶段直接利用压缩码流中已有的残差能量与块内比例作为视觉新颖度代理，保留内容变化大的帧、丢弃近重复帧，再送入 video LMM；在四个模型与多个时序推理基准上匹配稠密采样精度，保留约 64% 帧并降低延迟。",
+      "relevance_reason": "与「视觉证据筛选」和实际计算成本有关：它把筛选放在任何模型编码之前，用近乎零成本的信号决定哪些视觉证据进入模型，可供核查 LVR 中早期分配计算或预筛证据的做法；但它只在输入层裁帧，不涉及内部 latent 状态或多步推理，迁移价值需人工判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:14:10.096816+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

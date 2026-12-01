@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.35631",
+  "input_sha256": "56a6943a16a4ec75456acef048c053ae0e5bc5ef75a6c08ada77a54f345b9bd6",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:24:36.293381+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1875,
+        "output_tokens": 623,
+        "total_tokens": 2498,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 427
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.35631",
+    "title": "Beyond Model Capacity: An Empirical Study of PPO for Portfolio Allocation",
+    "authors": [
+      "Shun-Wen Lin",
+      "Mi-Yen Yeh",
+      "Wei-Pang Kao"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "A Mixture-of-Experts agent trained with PPO to allocate Taiwanese equities loses to buy-and-hold. This paper asks why, and tests four common explanations: undertraining, missing features, limited model capacity, and failure of the optimizer. Across 100 independently trained models, the policy shows no significant stock-selection advantage over random portfolios that trade as much as it does, while a simple momentum rule built from one of its own input features beats both at the same trading cost. Tuning the configuration until it is clearly better on validation does not significantly change how often it beats buy-and-hold on the test window. The same network, trained instead to imitate the momentum rule, beats buy-and-hold in most runs, so limited capacity does not explain the shortfall; because the rule was chosen knowing it worked on this window, this is a test of capacity, not a discovery. Scored under PPO's own training objective, a typical portfolio of 15 random stocks that is never traded outscores every family of trained networks, and PPO started from a good imitation policy lowers that objective instead of raising it. The results therefore point to optimization under the training objective as the open problem. Exploration noise alone lowers a good policy's objective before any learning step, by increasing trading. Neither of two pre-registered fixes prevents the collapse; one, which credits only the stocks actually traded, ends with a higher sampled objective than its paired baseline in seven of eight runs, a preliminary result on the training window. All stock panels are survivor sets, so absolute returns are optimistic.",
+    "abs": "http://arxiv.org/abs/2611.35631v1",
+    "pdf": "https://arxiv.org/pdf/2611.35631v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文以台股组合配置为场景，用 100 个独立训练的 MoE+PPO 智能体逐一检验欠训练、特征缺失、容量不足与优化失败四种解释，并以同网络模仿已有动量规则的方式分离容量与优化因素。",
+      "relevance_reason": "其「容量 vs 优化」的对照诊断、以训练目标自评发现目标错位、以及只对实际交易股票分配信用的做法，可能可供核查 LVR 轨迹训练中的贡献分配与监督信号失配问题。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:24:36.293381+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

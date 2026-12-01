@@ -1,0 +1,77 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36039",
+  "input_sha256": "ad6a5098df28bfc8354b0b19bbcbb2a841f3a2a9196365efdef9c5a4b1666338",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:20:21.864744+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1990,
+        "output_tokens": 620,
+        "total_tokens": 2610,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 420
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36039",
+    "title": "Clinical Reports Are Not Image Captions",
+    "authors": [
+      "Ömer Faruk Durugöl",
+      "Jiayi Wang",
+      "Teodora Spasojevic",
+      "Hadrien Reynaud",
+      "Ibrahim Ethem Hamamci",
+      "Sezgin Er",
+      "Suprosanna Shit",
+      "Utku Turkbey",
+      "Bjoern Menze",
+      "Bernhard Kainz"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "21 pages, 8 figures, 12 tables",
+    "summary": "Vision-language models for 3D computed tomography (CT) learn from scans paired with radiology reports, yet most treat the report, whole or in pieces, as a caption. A report is closer to a checklist: it states dozens of findings, many of them negative, each in a small part of the scan, and often says where. We propose STAT (STatus-Aligned Typed findings), which supervises every reported finding, with its status and its stated location, on the patch tokens of the scan. An open-weight language model rewrites each report sentence into typed findings: a finding name, a status of present, absent, or uncertain, and a location. The status sets the target, so a negated mention never trains its finding as present. Each finding is scored against all patch tokens by log-sum-exp pooling, and its lobe or side is predicted at the tokens it selects, without masks or boxes. Only a linear head of 0.65M parameters is trained between frozen encoders, so one design choice can change at a time. On these encoders, report sentences add about 20 points of AUROC over whole reports in-domain, typed findings add 4 more, more than half of it through the status, and patch tokens and the CT encoder (over a natural-image one) add 2 to 6 each. Trained on these weak labels, which include the benchmark findings, STAT reaches the highest zero-shot macro AUROC on in-domain chest CT (87.7), chest CT from an external hospital (82.8), and abdominal CT (92.3), ahead of models that train their encoders. It outperforms prior zero-shot models, which also train on labels of the benchmark findings, by 2.1 points in-domain and 3.9 at the external hospital, where the prior state-of-the-art zero-shot model scores 78.9 and the classifier 79.6. The same head points at findings and organs without mask supervision, and training stated locations as words lifts organ words from 42% to 58% on their organ.",
+    "abs": "http://arxiv.org/abs/2611.36039v1",
+    "pdf": "https://arxiv.org/pdf/2611.36039v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "论文提出 STAT，将放射报告改写为带状态（存在/缺失/不确定）和位置的 typed findings，在冻结编码器的 patch token 上用 log-sum-exp 池化加轻量线性头做多标签监督，实现零样本 CT 病灶与器官定位及 AUROC 提升。",
+      "relevance_reason": "工作直接诊断视觉内部状态是否保留切片级细节与阴性证据，其对整篇报告、句子、状态标签、patch token 的逐项消融可供核查 LVR 中视觉细节保留与证据筛选的收益来源。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:20:21.864744+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

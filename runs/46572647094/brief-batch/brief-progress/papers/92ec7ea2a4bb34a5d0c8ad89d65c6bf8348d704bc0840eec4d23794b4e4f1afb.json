@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36426",
+  "input_sha256": "d210305456d97a1686cf2a4f9e55943dbba6381a6103d5a26b41bf730edc36c0",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:16:27.523022+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1861,
+        "output_tokens": 737,
+        "total_tokens": 2598,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 466
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36426",
+    "title": "FoLA: Latent Forethought Guides Unified Image Generation",
+    "authors": [
+      "Fuxiang Zhai",
+      "Sixiang Chen",
+      "Tengjun Huang",
+      "Yingjin Li",
+      "Lei Zhu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "10 pages, 5 figures, 4 tables",
+    "summary": "Unified multimodal models can identify visual requirements in a prompt that their generators still miss. A prompt-derived checklist can help by making those requirements explicit before denoising. However, this guidance must be decoded as additional text for every prompt, and matching the checklist's text representation with latent tokens does not transfer its effect. We introduce FoLA (Forethought with Latent Actions) to internalize the checklist's effect on the generator as latent guidance. At each sampled state on the student's denoising trajectory, a fixed teacher predicts velocities from the prompt alone and from the same prompt with the checklist appended. We use the difference between these predictions to amplify the checklist's effect in a training target for jointly optimizing the latent policy and the student's generation LoRA. At inference, the policy writes latent tokens once from the prompt before denoising, and the generator uses the same latent context throughout a single generation pass. Under matched evaluation, joint FoLA improves over both the released BAGEL weights and the FoLA-SFT initialization on all four benchmarks. Relative to BAGEL, FoLA gains 8.96 points on GenEval, 9.15 on GenEval 2, 2.51 on DPG-Bench, and 4.01 on T2I-CompBench++. Among failures that BAGEL's own understanding branch can detect, FoLA fixes 39%, versus 26% for explicit checklists.",
+    "abs": "http://arxiv.org/abs/2611.36426v1",
+    "pdf": "https://arxiv.org/pdf/2611.36426v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "FoLA 把「提示词要点检查表」的显式引导内化为生成器的 latent 引导：在学生去噪轨迹的采样状态上，用固定教师分别以「仅提示词」和「提示词加检查表」预测速度，以其差值放大检查表效应作为训练目标，联合优化 latent 策略与生成 LoRA；推理时策略仅在去噪前写出一次 latent token，整轮生成复用同一 latent 上下文，在四个基准上优于 BAGEL 与 FoLA-SFT 初始化。",
+      "relevance_reason": "虽面向图像生成而非视觉推理，其「把显式文本引导蒸馏为一次性 latent 上下文」的目标构造，以及作者指出的「文本表示与 latent token 对齐并不能传递效果」这一观察，可能为 LVR 中显式轨迹监督如何转为 latent 状态、latent 是否真正承载内容提供可核查线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:16:27.523022+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

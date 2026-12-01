@@ -1,0 +1,87 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36205",
+  "input_sha256": "00a3334773f64489b1b207676baa05c27ed2672e2558bc6931c2efb47bd9ea2f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:18:31.354038+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1819,
+        "output_tokens": 666,
+        "total_tokens": 2485,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 442
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36205",
+    "title": "Grouped Mixture-of-Experts",
+    "authors": [
+      "Chao Wang",
+      "Tao Zhou",
+      "Jiaqi Zhang",
+      "Han Lu",
+      "Yuwei Jiang",
+      "Mingliang Zhang",
+      "Hong Liu",
+      "Chang Lu",
+      "Weilin Cai",
+      "Gang Liu",
+      "Bole Zhou",
+      "Tao Li",
+      "Ge Li",
+      "Yipeng Mei",
+      "Yifan Lu",
+      "Xue Wang",
+      "Peng Pei",
+      "Yuchen Xie",
+      "Xunliang Cai"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "comment": null,
+    "summary": "Fine-grained expert segmentation has become a cornerstone of modern mixture-of-experts (MoE) architectures. Extending this design along an orthogonal dimension, we introduce Grouped Mixture-of-Experts (GMoE), which projects the hidden state into multiple low-dimensional groups, each with an independent router and dedicated expert pool, before merging their outputs back into the residual stream. To integrate this grouped architecture into established fine-grained MoE training recipes, we develop a training-aligned parameterization that enables their reuse without additional hyperparameter tuning. Together, the architecture and its tailored parameterization improve sparsity scaling at a constant active-compute budget. Power-law fits indicate that fine-grained MoE requires approximately 1.79 times GMoE's sparsity ratio to achieve the same validation loss. Scaling up to 69B parameters, GMoE outperforms its fine-grained baseline on all 13 benchmarks after 5T training tokens and surpasses LatentMoE on 10 of 13 benchmarks after 1.4T tokens. At the systems level, placing each group's expert pool on a single rank under expert parallelism keeps dispatch and combine local, eliminating routing-dependent workload imbalance across ranks, while kernel optimizations further accelerate local execution. Collectively, these results demonstrate that GMoE improves both model performance and distributed training efficiency.",
+    "abs": "http://arxiv.org/abs/2611.36205v1",
+    "pdf": "https://arxiv.org/pdf/2611.36205v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 Grouped Mixture-of-Experts（GMoE），把隐藏状态投影到多个低维组，每组配置独立 router 和专属专家池，再将输出合并回残差流，并给出可与细粒度 MoE 训练配方复用的对齐参数化；在 69B 规模上报告了性能与分布式训练效率收益。",
+      "relevance_reason": "其「分组子空间＋独立路由」将状态拆分并按组分配算力的做法，可能为 LVR 中 latent/视觉状态的分区路由、动态计算分配与信息坍缩抑制提供借鉴线索，但论文不涉及多模态推理，需核查其分组是否真正带来表示分工。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:18:31.354038+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37217",
+  "input_sha256": "9634df1578f2fe2501129098147cef841090f692b88a9a93ec25140b8da7cb89",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:08:52.400648+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1916,
+        "output_tokens": 400,
+        "total_tokens": 2316,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 205
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37217",
+    "title": "CH-Cache: Horizon-Aware Chebyshev-Hermite Feature Fusion for Training-Free Diffusion Acceleration",
+    "authors": [
+      "Hongzhe Wu",
+      "Junxiang Qiu",
+      "Shuo Wang",
+      "Lin Liu",
+      "Zhenhua Tang",
+      "Hui Ma",
+      "Yanbin Hao"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Diffusion Transformers (DiTs) achieve high-quality image generation but incur substantial computational costs due to repeated network evaluations. Feature caching reduces this cost by reusing or forecasting intermediate features across denoising steps. However, existing forecasting methods often rely on individual predictors or fixed approximation strategies, overlooking the varying reliability of different forecasters across prediction horizons and denoising stages. Even methods employing multiple forecasters, such as RACER, primarily exploit their disagreement to regulate trust in a base prediction and trigger cache refreshes, rather than combining their complementary predictions. To address these limitations, we propose Chebyshev-Hermite Cache (CH-Cache), a training-free framework with three key components: (1) Dual-basis feature forecasting, which combines Chebyshev and Hermite predictors to exploit their complementary approximation capabilities; (2) Horizon-aware adaptive fusion, which leverages relative prediction errors observed at existing Full steps to update fusion weights across nearby prediction horizons, enabling online reliability adaptation without additional network evaluations; and (3) Disagreement-guided budgeted refresh, which uses intermediate-layer predictor disagreement to guide adaptive cache refreshing, together with a refresh-and-repay mechanism that preserves the prescribed computation budget. Experiments on FLUX.1-dev and Stable Diffusion 3.5-Large across five computation budgets demonstrate the effectiveness of our framework. On FLUX.1-dev, our method improves PSNR by 0.57 dB (2.6\\%) over RACER at NFE$=10$. On SD3.5-Large, it achieves average PSNR gains of 6.29 dB (63.8\\%) and 5.85 dB (56.8\\%) over TaylorSeer and HiCache, respectively.",
+    "abs": "http://arxiv.org/abs/2611.37217v1",
+    "pdf": "https://arxiv.org/pdf/2611.37217v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出无训练 DiT 加速框架 CH-Cache：用 Chebyshev 与 Hermite 双基预测器融合去噪中间特征，并依据全量步观测到的相对误差在线调整不同预测跨度上的融合权重，同时用预测器分歧自适应刷新缓存并维持计算预算。",
+      "relevance_reason": "虽属图像生成加速，但其「按预测跨度在线估计可靠性」与「分歧触发刷新」机制，可供核查 LVR 中跨步 latent 状态预测、计算分配与停止决策的可靠性度量。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:08:52.400648+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36553",
+  "input_sha256": "de58d3e1808ceef7d45f08ea9162e319ecfba26ae01b06656b457c57de5523e0",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:15:02.706046+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1934,
+        "output_tokens": 686,
+        "total_tokens": 2620,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 429
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36553",
+    "title": "From a Billion Poses to One: Global Registration of 2D Histology to MRI Volumes",
+    "authors": [
+      "Stefan Brandstätter",
+      "Lin Tian",
+      "Adrià Casamitjana",
+      "Alexandra G. Roberts",
+      "Tonmoy Hossain",
+      "Helmut Prosch",
+      "Georg Langs",
+      "Juan Eugenio Iglesias"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Localizing 2D histological sections within 3D magnetic resonance images (MRI) could transform neuropathology and brain\n  banking by enabling spatial population analyses on a common 3D coordinate frame. This is a challenging problem due to\n  differences in image appearance, tissue deformation, and the vast 6-DoF search space. Existing methods typically operate\n  within a single modality or require pose initialization. We present an initialization-free, cross-modal method that\n  recovers the full 6-DoF pose of a histological section in an MRI of the same specimen. Our approach uses two lightweight\n  encoders to extract histology and MRI features, scoring candidate poses by comparing histological features with planar\n  samples of the MRI feature volume, encoded only once. Crucially, the score is linear in the encoded volume, enabling\n  efficient evaluation of 5.4 x 10^8 candidate poses per section using fast Fourier transforms. We train the encoders\n  contrastively with hard negatives mined by the same global search. When multiple parallel sections are available, we\n  aggregate their evidence to estimate a shared orientation (\"block mode\"). Experiments on synthetic sections demonstrate\n  robustness to arbitrary orientations and to random in-plane displacement fields of up to 3 mm RMS. On a real histological\n  dataset (NextBrain), 86.7% of sections stained with LFB and 78.8% with H&E are localized within 5 degrees and 2 mm of the\n  reference pose in block mode, outperforming a state-of-the-art, training-free approach (MIND-SSC) by 20 points on LFB. The\n  single-section mode achieves 71.7% and 63.1%, respectively. Our code and trained models will be made publicly available.",
+    "abs": "http://arxiv.org/abs/2611.36553v1",
+    "pdf": "https://arxiv.org/pdf/2611.36553v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出无需位姿初始化的跨模态全局配准方法：用两个轻量编码器分别提取组织切片与 MRI 特征，将切片特征与 MRI 特征体的平面采样比对来给 6-DoF 候选位姿打分，分数对已编码特征体呈线性，借助 FFT 每张切片可评估约 5.4×10^8 个位姿，并用同一全局搜索挖难负样本做对比训练；有多张平行切片时可聚合证据估计共享朝向。",
+      "relevance_reason": "「只编码一次、候选打分对特征体线性」的大规模假设搜索与跨切片证据聚合，可能为 LVR 中大量候选 latent 假设的廉价筛选、验证及多视图视觉证据整合提供可核查的搜索与打分线索，但并非推理期 latent 状态研究。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:15:02.706046+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

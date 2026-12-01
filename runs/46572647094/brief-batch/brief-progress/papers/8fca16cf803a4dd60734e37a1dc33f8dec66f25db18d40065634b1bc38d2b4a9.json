@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.35760",
+  "input_sha256": "17eebe56fb80202f61d88d9c76723d4f7e053f0d56655098bbd715baebe26612",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:23:00.712213+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1825,
+        "output_tokens": 650,
+        "total_tokens": 2475,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 421
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.35760",
+    "title": "CommitQuant: Commitment-Aware Quantization for Multimodal Diffusion Language Models",
+    "authors": [
+      "Jaehyuk Yeon",
+      "Donghyun Lee",
+      "Zhuowei Li",
+      "Linghan Xu",
+      "Xi Xiao",
+      "Kyujin Shim",
+      "Taeho Hwang",
+      "Sungeun Hong",
+      "Youngeun Kim"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "19 pages, including supplementary material",
+    "summary": "Multimodal diffusion language models (MDLMs) incur substantial inference costs from long visual contexts and iterative denoising. Low-bit quantization can reduce inference costs, but its errors can alter position--token decisions (i.e., commitments), thereby changing subsequent denoising states. Loss gradients used to estimate modality sensitivity in autoregressive multimodal quantization are insufficient to guarantee the stability of these commitments. Our analysis shows that, within the same MDLM, visual-token features exhibit smaller loss-gradient magnitudes but greater quantization-induced commitment discrepancy than textual-token features. This mismatch motivates CommitQuant, a two-stage post-training quantization framework that targets full-precision (FP) commitment preservation. Our proposed method first calibrates decoder blocks using reconstruction weighted by modality-specific commitment discrepancies. To further align the predictions that drive commitments, we then jointly refine quantization parameters across blocks by minimizing KL divergence between FP and quantized token distributions at masked response positions under identical inputs. Across three MDLMs and seven benchmarks, CommitQuant outperforms evaluated W4A4 baselines on average, improving MMMU by up to 1.33 percentage points over FlatQuant and achieving a $1.73\\times$ generation speedup over FP for LLaDA-V-8B on an NVIDIA A100 GPU.",
+    "abs": "http://arxiv.org/abs/2611.35760v1",
+    "pdf": "https://arxiv.org/pdf/2611.35760v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该文针对多模态扩散语言模型的推理开销，提出两阶段训练后量化框架 CommitQuant：按模态的 commitment 差异加权重建来校准解码块，并以 FP 与量化模型在掩码响应位置的 token 分布 KL 散度联合微调量化参数，以保持位置—token 决策不变。",
+      "relevance_reason": "其发现视觉 token 的 loss 梯度更小但量化引起的 commitment 偏移更大，可供核查内部状态扰动如何改变扩散去噪轨迹与最终解码决策，或为 LVR 中视觉证据在 latent 状态里的脆弱性与低成本推理提供诊断线索，但论文本身是效率压缩工作，与 latent 推理机制关联仍较间接。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:23:00.712213+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

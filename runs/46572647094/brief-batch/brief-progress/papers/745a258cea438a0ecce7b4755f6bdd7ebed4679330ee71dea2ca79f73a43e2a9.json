@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.36476",
+  "input_sha256": "7131d5bc9400d8ebfaf373a358a9f2bd8ddd7fe4ebf6b499fd4ce3b7d1f840b4",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:15:52.073388+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1871,
+        "output_tokens": 692,
+        "total_tokens": 2563,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 460
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.36476",
+    "title": "CamCanvas: Absolute Camera Placement in Video World Models",
+    "authors": [
+      "Haoyang Chen",
+      "Caiwen Ding"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "22 pages, 6 figures, 5 tables",
+    "summary": "Interactive video world models generate a world chunk by chunk as camera commands arrive. A command should place the camera at the requested pose at once, and a revisited place should look as it did. Current models meet neither requirement: they follow small camera steps but execute only a fraction of a large jump, and a camera commanded back to a place visited long ago shows a different view. We trace this failure to relative pose encodings and a finite attention window, and show that such a generator cannot recover a first visit that has left the window. Our key insight is that returning to a visited pose is a matter of retrieving content rather than executing a motion. We present CamCanvas, which stores the model's own generated world outside the attention window, as a panorama under rotation and a point cloud under translation, keeping the first observation of each location. For every chunk, it renders this canvas at the commanded pose and supplies the view as a noise-free condition bound to each frame. To evaluate this capability, we introduce the return test, which commands the camera away and back and measures, from the frames alone, the viewing-angle difference between the return and the model's own first visit. CamCanvas raises the return AUC from 0 to 94.7 on $90^\\circ$ jump returns, from 0.5 to 96.2 on real video, and from 0 to 96.3 in real indoor scenes, and transfers to SANA-WM, a world model with a different architecture.",
+    "abs": "http://arxiv.org/abs/2611.36476v1",
+    "pdf": "https://arxiv.org/pdf/2611.36476v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文针对交互式视频世界模型中相机大幅跳转执行不完全、回到旧视角画面不一致的问题，指出相对位姿编码与有限注意力窗口是原因，并提出将窗口外的已生成世界存为全景图与点云，按指令位姿渲染后作为无噪声条件输入，同时设计「return test」评估回到旧视角的一致性。",
+      "relevance_reason": "其「有限注意力窗口无法恢复首次观测」的诊断与外部空间记忆+按需检索渲染的机制，可供核查 LVR 中视觉证据如何外置保存、按需取回而非压入 latent 状态，以及缓存与注意力结构对状态可恢复性的影响；但属视频世界模型生成任务，迁移需较多核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:15:52.073388+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

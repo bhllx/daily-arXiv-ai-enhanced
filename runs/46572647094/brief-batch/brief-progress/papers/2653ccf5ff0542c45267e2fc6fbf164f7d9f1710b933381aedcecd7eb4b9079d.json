@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.35009",
+  "input_sha256": "1b8108ee5c585486ebd2417b6517110e62cb94dc07a6c1f639b2291d3c8ad856",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:29:40.132509+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1928,
+        "output_tokens": 693,
+        "total_tokens": 2621,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 407
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.35009",
+    "title": "Recalibration with Reasoning Priors is all you need for reliable Time-Series Anomaly Detection",
+    "authors": [
+      "Ashish Mishra",
+      "Tarun Kumar",
+      "Satish Kumar Mopur",
+      "Suparna Bhattacharya",
+      "Martin Foltin"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Time-series anomaly detection is increasingly evaluated under event- and range-aware protocols, yet most detectors---from classical statistical methods to deep models and recent time-series foundation models (TSFMs)---still share a common failure mode: their anomaly scores are often miscalibrated, sensitive to shifts (e.g., missingness, regime changes), and provide little actionable explanation. As a result, detected peaks may not align with true onsets, long events fragment into spikes, and operators lack root-cause cues.\n  We introduce \\textbf{Reasoning-Augmented Anomaly Scoring} (\\textsc{RAAS}), a lightweight plug-in layer that \\emph{calibrates} the output of any base detector via structured reasoning. \\textsc{RAAS} extracts compact evidence signals (change-points, derivative spikes, variance/slope jumps, spectral drift), generates a small set of mechanistic hypotheses (shift, spike, variance burst, trend change, seasonal drift, missingness burst), and uses a compact LLM-based reranker to score hypothesis--evidence consistency. The top hypotheses induce an interpretable reasoning score curve which is fused with the base score, yielding event-consistent alarms and explicit explanations (type, onset, root variables, evidence IDs).\n  On \\textsc{TSB-AD} in both multivariate and univariate settings, \\textsc{RAAS} improves VUS-PR across diverse detector families, including zero-shot TSFMs, with an average gain of \\textbf{+31.9\\%} in multivariate VUS-PR (0.177$\\rightarrow$0.234) while adding minimal overhead. These results indicate that \\textbf{structured reasoning is a missing layer between raw anomaly scores and robust, explainable anomaly decisions.",
+    "abs": "http://arxiv.org/abs/2611.35009v1",
+    "pdf": "https://arxiv.org/pdf/2611.35009v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出 RAAS：一个轻量插件层，从时序数据中抽取变化点、导数尖峰、方差/斜率跳变、谱漂移等紧凑证据信号，生成少量机制假设（shift、spike、方差爆发、趋势突变等），再用紧凑 LLM 重排序器给「假设—证据」一致性打分，把排序靠前假设形成的推理分数曲线与基础检测器分数融合，以获得事件一致且可解释的告警；在 TSB-AD 上多变量与单变量设置、多类检测器（含零样本 TSFM）上均有 VUS-PR 提升。",
+      "relevance_reason": "研究的是时序异常分数校准，既非视觉也非 latent 推理状态生成，但「证据信号抽取→候选假设→LLM 一致性打分→与基础分数融合」的测试期筛选结构，可能为 LVR 中多 latent 假设的证据筛选与贡献分配提供可核查的借鉴线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:29:40.132509+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

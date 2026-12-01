@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.37030",
+  "input_sha256": "9fdc1d9d7d7a6107ab3e0c7ac61e2fa769822d2904443b3ed98331c9d1110b15",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:10:56.299223+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1972,
+        "output_tokens": 697,
+        "total_tokens": 2669,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 485
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.37030",
+    "title": "Continuo: Ledger-Based Planning and Request-Space Evaluation for Ultra-Long-Form Video Generation",
+    "authors": [
+      "Ritwik Reddy Munagala",
+      "Sai Krishna Mendu",
+      "Mahesh KMB"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "comment": null,
+    "summary": "Current video generation methods mostly extend one continuous video to a few minutes or plan stories of a few dozen shots. This leaves a gap in ultra-long-form video generation, where a feature film spans about a thousand shots over two hours and what one scene establishes must still hold many scenes later. We introduce Continuo, an engine that plans and checks a shot plan for an entire film. Its core is the planner, which takes the right information into context for each scene, including the id and name of every person and prop registered earlier, and consults the story ledger system: typed facts over story time, each naming the operation, rule or checked proposal that wrote it, with the checks and repairs that keep them consistent. Continuo plans each scene from only the part of the ledger it depends on, so its ledger context is selected by dependency, not recency (the whole draft request still grows $\\times$1.41 over a film), and it checks every planned shot against the ledger before any frame is rendered. To measure coherence at this scale, we introduce request-space evaluation, which judges what a planner would send to the video model; it measures the plan, not the rendered film. On Scene-Pair Eval (SPE), 823 frozen questions on scene pairs from nine feature screenplays planned into 7,635 shots (198 person-designed and verified questions on objects that return in a later scene, 625 on scene pairs 20 or more scenes apart), Continuo's shot requests are answered correctly .80 of the time by a jury of three LLMs (.84 by a second judge), against at most .66 (.68) for StoryEngine, ViMax, VideoMemory and CineCrew, run plan-only through our adapters with some stages disabled, on the same planning LLM; on the object questions alone, .59 (.65) against at most .40 (.44). If request-space fidelity carries to the screen, much of what is lost between scenes is lost in the plan.",
+    "abs": "http://arxiv.org/abs/2611.37030v1",
+    "pdf": "https://arxiv.org/pdf/2611.37030v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "提出 Continuo，一个面向整部电影级超长视频的镜头规划引擎：用带类型事实与写入来源的 story ledger 记录故事状态，按依赖而非近因选取上下文，并在渲染前逐镜头校验计划；同时提出 request-space 评测，只评规划器送给视频模型的请求而不管成片。",
+      "relevance_reason": "其按依赖检索外部结构化状态、以及只在中间计划层而非最终输出上做评测，可能为 LVR 的视觉证据筛选与 latent 中间状态评价提供问题表述线索，需核查该评测是否真能反映状态使用。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:10:56.299223+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

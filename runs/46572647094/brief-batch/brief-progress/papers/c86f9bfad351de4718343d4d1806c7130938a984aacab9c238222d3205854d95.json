@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2611.35886",
+  "input_sha256": "81998252f9cf7e366c8ccc7f51dfe012d10c97f33aa9abe3ad1913d441851221",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-01T04:21:57.232152+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1880,
+        "output_tokens": 583,
+        "total_tokens": 2463,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 370
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2611.35886",
+    "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+    "authors": [
+      "Vincent Siu",
+      "Tianneng Shi",
+      "Shangding Gu",
+      "Zhun Wang",
+      "Dawn Song",
+      "Chenguang Wang"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CR"
+    ],
+    "comment": "Accepted to NeurIPS 2026 E&D Track",
+    "summary": "LLM agents act for users on content that other parties wrote. To act correctly, an agent must know who gave an instruction and what that party may do. However, the OpenClaw-lineage agent runtimes that we audit check only whether a message may reach the agent and pass each instruction to the model as plain text, so the model makes almost every authorization decision with insufficient evidence. We present SudoBench, a benchmark of 135 paired scenarios in three attack families: confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection. In each pair, one runtime field changes, and the same request must be executed in one half and refused in the other. A pair passes only if the model is correct on both halves. Across ten frontier LLMs, models fail in both directions. Without authorization context, they carry out both halves of 55\\% of pairs, and joint pass is 5.8\\%. With a source label on each tool result and a list of the user's capabilities, joint pass rises to 49\\%, but models still fail 37\\% of authorized requests on average. An oracle that blocks every unauthorized call raises joint pass only to 63\\%, because it cannot make the model complete an authorized action. Authorization checks belong in the harness, and failures on authorized requests are an open problem for models. Code: https://github.com/wang-research-lab/SudoBench. Data: https://huggingface.co/datasets/WangResearchLab/SudoBench.",
+    "abs": "http://arxiv.org/abs/2611.35886v1",
+    "pdf": "https://arxiv.org/pdf/2611.35886v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "SudoBench 是面向 LLM agent 的上下文授权基准，包含 135 组配对场景，覆盖 confused deputy、来源标签型与权限范围型间接提示注入；每组只改动一个运行时字段，要求同一请求在一半执行、另一半拒绝，配对才算通过，并比较加来源标注与权限列表、以及 oracle 拦截的效果。",
+      "relevance_reason": "与视觉 latent 推理无直接关系，但其「证据不足以判断来源与权限时应执行还是拒绝」的门控设定，可能为 latent 推理中证据筛选与停止/行动决策的评价方式提供参照，可供核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-01T04:21:57.232152+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}
