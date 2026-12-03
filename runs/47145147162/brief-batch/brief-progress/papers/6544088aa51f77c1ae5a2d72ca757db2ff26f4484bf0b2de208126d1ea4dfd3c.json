@@ -1,0 +1,78 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.02849",
+  "input_sha256": "43dae381cd1d332d3c42cce2c9e1bc20bb0bba3c33cd3c969c733b829476cd61",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:18:10.271048+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1948,
+        "output_tokens": 673,
+        "total_tokens": 2621,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 450
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.02849",
+    "title": "DUET: A Dual Horizon Pipeline for Uncertainty-Aware Tumor Segmentation",
+    "authors": [
+      "Harshit Kalra",
+      "Parvathy S. Nath",
+      "Saurabh R. Nagar",
+      "Washim Saahil",
+      "Sandip P. Trivedi",
+      "Shravan Hanasoge",
+      "Nilmani Mathur",
+      "Rajdeep Sensarma",
+      "Swapnil Rane",
+      "Piyush Srivastava",
+      "Tripti Bameta"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "18 pages including supplementary material, 5 figures, 9 tables. Code: https://github.com/TMC-ComputationalPathology/DUET-TumorSeg",
+    "summary": "Reliable tumor segmentation in digital pathology demands not only high pixel-wise accuracy on target tissue, but also rigorous detection of out-of-distribution (OOD) failure modes. We present DUET, a framework that flags two distinct failure modes of a deployed segmentation model from its own encoder embeddings. We evaluate DUET on annotated whole-slide images of oral squamous cell carcinoma and assess its generalization across multiple unseen cohorts using three encoders: an ImageNet-pretrained ResNet34, a general-purpose foundation model DINOv2 ViT-L, and the pathology foundation model UNI2-h. Even with foundation-model encoders, segmentation performance degrades under unmodeled biological shifts and on rare morphologies underrepresented in the training data. To address this, we distinguish OOD inputs, that range from stain and scanner shifts to different tumor morphologies and different organs, from in-distribution errors on rare morphologies of the same cancer type, and propose a complementary two-branch detector. First, we characterize the training distribution in the segmentation encoder's embedding space with a Gaussian Mixture Model and score each patch by its negative log-likelihood under it, outperforming an MC-dropout uncertainty baseline across encoders. Second, since rare morphological variants lie within the training distribution yet induce localized segmentation failure, we learn to predict per-patch false-positive and false-negative fractions directly from the same embeddings. Across the three encoders, we observe that the gain from domain-specific pretraining (UNI2-h) is far more pronounced in OOD detection than in segmentation accuracy. Together, our segmentation model and the two detectors form a pipeline that segments tumor, while also indicating when its output should not be trusted. Our work thus serves as a step toward uncertainty-aware computational pathology.",
+    "abs": "http://arxiv.org/abs/2612.02849v1",
+    "pdf": "https://arxiv.org/pdf/2612.02849v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 DUET 流程：在分割模型自身的编码器嵌入空间用 GMM 负对数似然识别 OOD 输入，并从同一嵌入直接回归每个 patch 的假阳性/假阴性比例以捕捉分布内的罕见形态错误，在口腔鳞癌全切片上跨 ResNet34、DINOv2 与 UNI2-h 三种编码器评估。",
+      "relevance_reason": "用内部嵌入轻量预测逐块错误分量，可能为 LVR 中判断 latent 视觉状态是否可信、是否需重新看图或停止提供线索，但对象是病理分割，需核查该探针能否迁移到多模态推理的视觉证据筛选。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:18:10.271048+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

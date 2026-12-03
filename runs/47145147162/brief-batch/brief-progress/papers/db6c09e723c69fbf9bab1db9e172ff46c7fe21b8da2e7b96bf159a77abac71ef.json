@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.02954",
+  "input_sha256": "09418996e90889e278aceb80f99ec37ede5ecb0fb1d65dc95f3a64dbd80d7a51",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:17:03.967994+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2133,
+        "output_tokens": 575,
+        "total_tokens": 2708,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 366
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.02954",
+    "title": "Beyond Routing Flips: Asymmetric Silencing, Phase Bifurcation, and Bitwise-Exact Diagnosis of MoE Reinforcement Learning",
+    "authors": [
+      "Zhiyuan Zhang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "13 pages, 7 figures, 8 tables",
+    "summary": "Prior work links train-inference mismatch to RL instability and MoE routing flips, yet leaves open how much mismatch survives routing replay, how upstream BF16 divergence interacts with PPO clipping at fixed weights, and why larger mismatch acts non-monotonically online. Using a bitwise-exact reference across three MoE families (16-48 layers) and 15 GRPO runs, we quantitatively resolve all three questions. Our row-scaled Ozaki integer reference reduces BF16 routing flips from 40.4% on OLMoE-1B-7B (16L), 59.7% on DeepSeek-V2-Lite (26L), and 95.8% on Qwen3-30B-A3B-Base (48L) to 0.000% ($|Δ\\mathrm{ppl}| \\le 0.04\\%$), with zero divergence across RTX 4090, A100, H100, and 4.87M online RL tokens; full-layer integer KV caching speeds its A100 decoder $14.16\\times$ (223.5 to 15.6 s, 0/788.6M BF16 diffs). When mismatch enters clipped GRPO ratios, PPO clipping--not ratio reweighting alone--induces asymmetric silencing that suppresses high-entropy positive-advantage signal ~2:1 over negative signal (-3.17% vs. -1.66%, driven by 3,427 unclipped $A<0, r>1.2$ tokens; 100/100 batches). Routing flips cascade $14.7\\times$ across depth yet explain ~70% of silencing, leaving a ~30% zero-flip floor beyond single-step routing replay; paradoxically, low-entropy tokens flip routes more (48.3% vs. 42.1%) with 0.00% silencing, and silencing peaks at prefill position 0 (1.09%) rather than sequence tails. Finally, warm AdamW curvature damps step-50 parameter shifts $4.6$--$14.5\\times$ below cold-start probes, and online rollouts decouple local clipping from endpoints: native logged runs over-sharpen in 3/3 seeds (exploratory -2.58 pp, 74.5% of the net drop on solidly solvable items), while $10\\times$ heavier noisy clipping blocks sharpening in 3/3 seeds, producing an orthogonal phase bifurcation and a null preregistered interaction (+0.20 pp, 90% CI [-5.60, +6.00]).",
+    "abs": "http://arxiv.org/abs/2612.02954v1",
+    "pdf": "https://arxiv.org/pdf/2612.02954v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该文研究 MoE 强化学习中的训练-推理数值不一致，用行缩放 Ozaki 整数参考实现跨硬件的 bitwise-exact 复现，量化 BF16 路由翻转、PPO clipping 引发的非对称信号压制，以及在线训练的相位分叉。",
+      "relevance_reason": "其 bitwise-exact 参考实现与全层整数 KV cache 提供了可精确对照内部状态的工具，可能可供核查 LVR 中 latent 相似度受深度、位置与缓存结构影响时的数值噪声来源；但论文本身不涉及视觉或多模态推理，联系待人工评估。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:17:03.967994+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

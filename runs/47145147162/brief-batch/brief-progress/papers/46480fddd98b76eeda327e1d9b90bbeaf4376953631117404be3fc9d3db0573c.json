@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03782",
+  "input_sha256": "a03e451e0dcc0ab35e312a761ff2acbe53766aeaff2b60c9d0d2988388d601d1",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:07:13.749304+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1823,
+        "output_tokens": 476,
+        "total_tokens": 2299,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 261
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03782",
+    "title": "DiRev: Learning Diagnosis for Iterative Prompt Refinement in Video Generation",
+    "authors": [
+      "Hefei Mei",
+      "Longrong Yang",
+      "Shanshan Zhao",
+      "Lunhao Duan",
+      "Qing-Guo Chen",
+      "Zhao Xu",
+      "Weihua Luo",
+      "Shengjie Jin",
+      "Minjing Dong"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Iterative prompt refinement improves instruction adherence and video quality through feedback on generated videos. Some methods obtain detailed reports through costly calls to large models, while others use scalar scores that offer little guidance on what to correct. Even these detailed reports can contain omissions and false positives, leading to ineffective revisions and unnecessary regeneration. We introduce DiRev, which builds supervision from refinement records that link issue reports and prompt revisions to their corresponding videos. For prompt revision, we supervise reasoning traces and revised prompts from selected branches whose final videos pass verification against the original request, and we give greater training weight to revision spans. To broaden diagnostic coverage, we retain reports from all branches and supplement teacher annotations with screened student detections. We apply an adapted Symmetric Cross-Entropy loss to issue content to limit overfitting to false positives. We jointly train a 9B multimodal model for both tasks and then apply diagnostic preference learning with supervised regularization on hard cases. On 100 videos with human-verified reference issues, DiRev achieves a diagnostic F1 of 57.39%, exceeding the teacher's 54.70%. DiRev achieves the highest overall scores with the fewest model calls among the compared iterative methods on FilmBench and T2V-CompBench, using 57.4-90.2% fewer calls on FilmBench.",
+    "abs": "http://arxiv.org/abs/2612.03782v1",
+    "pdf": "https://arxiv.org/pdf/2612.03782v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "DiRev 训练一个 9B 多模态模型，从视频中诊断问题并改写提示词：用「问题报告—改写—成品视频」记录构建监督，只保留最终视频通过验证的分支的推理轨迹和改写，对改写片段加权，并用师生检测筛选与对称交叉熵抑制误报。",
+      "relevance_reason": "其「以最终结果验证筛选推理轨迹、过滤诊断误报、对困难样本做偏好学习」的做法，可供核查 LVR 中轨迹监督的贡献分配与视觉证据筛选，但任务本身是视频生成提示词迭代，与 latent 推理状态关系较间接。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:07:13.749304+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

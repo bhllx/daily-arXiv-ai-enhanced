@@ -1,0 +1,81 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.04263",
+  "input_sha256": "908c26e24623efbc1b8f6dcbd68cb0cfaea3fa32efc2b92f839e638edba6220b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:02:14.302437+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1884,
+        "output_tokens": 570,
+        "total_tokens": 2454,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 346
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.04263",
+    "title": "SparkStreamer: A unified acceleration framework for streaming audio-visual generation",
+    "authors": [
+      "Yuxi Liu",
+      "Zhengyang Huang",
+      "Haiming Sun",
+      "Shikun Ruan",
+      "Tengxu Sun",
+      "Tianle Liu",
+      "Baole Ai",
+      "Ang Wang",
+      "Haoyu Li",
+      "Jiamang Wang",
+      "Lin Qu",
+      "Yixiang Cai",
+      "Zekun Zhang",
+      "Kun Yuan"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Code is open-sourced at https://github.com/AlibabaResearch/SparkDiffusion. Project page: https://sparkdiffusion-ar.github.io/",
+    "summary": "MiniMax-H3, a 33B diffusion model, generates video with stereo sound at a quality smaller models cannot match, but it renders whole clips offline, and its weights do not fit on a consumer card. SparkStreamer is a unified acceleration framework for streaming audio-visual generation: it turns the frozen H3 into a model that generates video and stereo sound chunk by chunk (0.7 s of 24 fps video per 5-latent chunk, 4 denoising steps), from text, a first frame and a camera trajectory, for 20 s video generation. Sparse attention and MXFP8 quantization enter the pipeline as training stages, each placed where streaming makes it learnable, so the released model is the accelerated model. A 20 s rollout generates 22.0x faster than native H3 on four H200 GPUs (33.0 s DiT, 14.6 fps); on four consumer RTX 5090 GPUs without NVLink, a 20 s rollout of the Stage-5 model finishes end to end in 96.62 s (23.3x faster than 50-step native H3 at 2,250 s) with constant per-chunk latency, and a single RTX 5090 runs this full 33B audio-visual model, finishing a 6.6 s request in 126.7 s within 29.1 GiB.",
+    "abs": "http://arxiv.org/abs/2612.04263v1",
+    "pdf": "https://arxiv.org/pdf/2612.04263v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该论文提出 SparkStreamer，把冻结的 33B 音视频扩散模型 H3 改造为按 chunk 流式生成视频与立体声的加速框架，通过将稀疏注意力与 MXFP8 量化作为训练阶段嵌入流水线，在消费级 GPU 上实现显著加速与恒定单块延迟。",
+      "relevance_reason": "其「逐块潜变量去噪 + 把注意力稀疏化与量化安排在可学习位置的分阶段训练」可能为 LVR 中增量式 latent 状态生成与训练期结构改动的贡献分配提供线索，但论文面向音视频生成而非推理，需核查块间状态传递是否具有推理语义。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:02:14.302437+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

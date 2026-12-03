@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03977",
+  "input_sha256": "375e096a97b18a91d6d9b6602aa0f271b20fd99561841fad0a55117335e8c28f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:04:50.068825+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1881,
+        "output_tokens": 450,
+        "total_tokens": 2331,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 237
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03977",
+    "title": "When Low Precision Weakens Adversarial Attacks:Analysis and Targeted Corrections",
+    "authors": [
+      "Erh-Chung Chen",
+      "Che-Rung Lee"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Adversarial attacks induce misclassification through small changes to model inputs. Their success rate is a practical measure of model robustness. Modern GPUs can accelerate these attacks with reduced-precision arithmetic, but numerical errors can weaken the search and lead to inflated robustness estimates, much as obfuscated gradients do. Robustness benchmarks such as RobustBench conventionally run attacks in FP32. We examine why reduced precision weakens attacks and how to retain its speed advantage while preserving attack success relative to FP32. Decomposing the loss gap into evaluation error at a fixed candidate and error from a changed search path shows that rounded decision values discard adversarial examples during the search, and that in BF16 rounding amplified before sensitive normalization layers misdirects it. Guided by this analysis, we compute the values behind the attack's decisions in FP32 while keeping the gradient computation in low precision, and run the operators that feed sensitive normalization layers in higher precision. Successes found during the search usually persist into the final updates, when loss comparisons are also least reliable. Limiting value correction to those updates recovers most of its benefit and retains most of the low-precision speedup. We evaluate attack strength and cost using the gradient-based attacks of AutoAttack on RobustBench models across CIFAR-10, CIFAR-100 and ImageNet, in TF32, FP16 and BF16. The refined schedule runs at close to the native low-precision speed while essentially preserving the attack success rate of the FP32 attack, and correcting every update matches the FP32 attack on almost all evaluated models, which confirms the analysis.",
+    "abs": "http://arxiv.org/abs/2612.03977v1",
+    "pdf": "https://arxiv.org/pdf/2612.03977v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文分析低精度算术为何削弱对抗攻击：将损失差距拆为固定候选点的评估误差与搜索路径偏移误差，指出 BF16 舍入在敏感归一化层前被放大，并据此仅用 FP32 计算决策相关数值、保留低精度梯度，在 AutoAttack 与 RobustBench 上验证成功率与速度。",
+      "relevance_reason": "其「决策关键数值高精度、其余低精度」的混合精度修正方案，以及把误差分解为评估误差与搜索路径偏移的思路，可能可供核查 latent 推理中状态数值精度如何影响证据筛选、路径漂移与停止判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:04:50.068825+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

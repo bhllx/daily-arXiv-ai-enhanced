@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03102",
+  "input_sha256": "8bef13eefaec64faa0ad64462dbd5ed886de16dce56f49be12b89f8fb9a71196",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:15:27.671295+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1908,
+        "output_tokens": 646,
+        "total_tokens": 2554,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 403
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03102",
+    "title": "BiLoopFormer: Reusing a Shared Transformer Stack Forward and Backward for Vision",
+    "authors": [
+      "Zhuoran Zheng"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Looped transformers reuse one block across depth, but they still traverse it in one direction. Making such a model bidirectional is harder than it looks: reversing the token order between passes, the way a bi-LSTM does, is close to a no-op, because self-attention is permutation-equivariant and both passes then compute the same function. What breaks the symmetry is masking. We run the shared stack forward under a prefix mask and backward, in reverse block order, under a suffix mask, so that every token receives a prefix summary and a suffix summary, and concatenate the two pooled states in a bi-LSTM read-out. At matched FLOPs this model carries $3.6\\times$ fewer parameters than a ViT and reaches \\mainCifarOurs\\% on CIFAR-10, against \\mainCifarVit\\% for the ViT and \\mainCifarCnn\\% for a compute-matched ResNet. The masked second sweep is worth \\ablUniGap\\ points over unidirectional looping, while transposed weights and swapped query/value roles both fall short of plain weight tying. On a synthetic underwater-restoration probe it lands within 0.5\\,dB of a compute-matched UNet; on polyp segmentation and two MedMNIST datasets the same pattern holds, with BLF the most parameter-efficient encoder and never the most accurate. We make no claim of state-of-the-art accuracy: at this compute scale the convolutional prior still wins on every dataset, and what bidirectionality buys is parameter efficiency rather than accuracy. The contribution is a cheap way to give a looped transformer two directions, plus an explanation of why the obvious version of it fails.",
+    "abs": "http://arxiv.org/abs/2612.03102v1",
+    "pdf": "https://arxiv.org/pdf/2612.03102v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出 BiLoopFormer：让共享 Transformer 层堆叠先在前缀掩码下正向扫一遍，再按逆块序在后缀掩码下反向扫一遍，使每个 token 同时获得前缀与后缀摘要，并以 bi-LSTM 式读出拼接池化状态；在分类与分割任务上以更少参数比较 ViT 与卷积基线，并说明为何单纯反转 token 顺序近乎无效。",
+      "relevance_reason": "共享权重循环栈与双向掩码扫描提供了「同一组参数多次更新状态、前/后缀摘要累积证据」的可借鉴线索，可供核查 LVR 中循环 latent 状态更新与停止判据的设计，但该文面向视觉编码的参数效率、无显式推理轨迹，联系需进一步确认。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:15:27.671295+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

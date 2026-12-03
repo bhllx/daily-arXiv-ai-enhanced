@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03543",
+  "input_sha256": "4df3bbc11ac60bc68aee48a640c15789a1e846f62376b07b77499f44fa48122f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:09:51.949857+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1854,
+        "output_tokens": 649,
+        "total_tokens": 2503,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 447
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03543",
+    "title": "Meta-Learned Test-Time Adaptation of Latent World Models via Counterfactual Supervision",
+    "authors": [
+      "Riku Inoue",
+      "Yu Mitsuzumi",
+      "Tomoyasu Shimada",
+      "Shogo Sato",
+      "Kazuhiko Murasaki",
+      "Hideo Saito"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "comment": null,
+    "summary": "Latent world models enable closed-loop planning by predicting future states under candidate action sequences, but distribution shifts can degrade these predictions. To mitigate this degradation, test-time adaptation updates the world model using recent executed transitions. However, planning relies on predictions under unexecuted candidate action sequences, and these updates do not necessarily improve those predictions. We analyze this mismatch by comparing predictions before and after each update at the same planning state using identical candidate action sequences. We find that updates reduce candidate prediction error on average, but their benefits weaken and the fraction of degraded predictions increases as candidate actions differ more from the preceding executed action and as prediction horizons increase. A further analysis shows that supervising adaptation with the future observations that would result from executing the candidates improves closed-loop task success. However, these ground-truth futures are unavailable at test time because the candidates have not been executed. They can instead be obtained through simulator branching during training and used as counterfactual supervision. We therefore propose MeTAPlan, which uses this supervision during meta-training to learn how to scale updates computed from executed transitions, separately for each parameter group. At test time, the learned scaling model predicts these scaling factors without requiring ground-truth futures. With AdaJEPA, MeTAPlan improves closed-loop task success over baseline test-time adaptation by 1.1, 3.0, and 5.6 percentage points on unseen object shapes, visual shifts, and unseen maze layouts, respectively.",
+    "abs": "http://arxiv.org/abs/2612.03543v1",
+    "pdf": "https://arxiv.org/pdf/2612.03543v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文分析 latent world model 的测试时自适应对未执行候选动作预测收益不均，并用仿真器分支产生的反事实监督进行元训练，学习按参数组缩放更新量（MeTAPlan），在物体形状、视觉和布局偏移下提升闭环任务成功率。",
+      "relevance_reason": "元学习控制测试时状态/参数更新的幅度、以及为未实际执行的分支分配监督，可能为 LVR 中决定 latent 更新多少与轨迹级贡献分配提供方法线索；但任务是闭环规划而非 VLM 推理，迁移性需核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:09:51.949857+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

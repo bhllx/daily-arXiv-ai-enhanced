@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03299",
+  "input_sha256": "9eb46eb86def7bf731c58e772fa064e6cdb1ba45912ea403fd8a949295c802fa",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:12:24.838720+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1812,
+        "output_tokens": 491,
+        "total_tokens": 2303,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 281
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03299",
+    "title": "Merging RLVR-Trained Experts via Policy-Shift-Guided Spectral Alignment",
+    "authors": [
+      "Geeho Kim",
+      "Minsik Choi",
+      "Kyle Min",
+      "Young Geun Kim",
+      "Bohyung Han"
+    ],
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "comment": "Accepted to NeurIPS 2026",
+    "summary": "We propose Policy-Shift-Guided Spectral Alignment (PSA), a novel model-merging framework for experts independently post-trained using reinforcement learning with verifiable rewards (RLVR). It consolidates these experts into a single model without joint retraining. We first show that existing merging methods fail to preserve RLVR-acquired behaviors by attenuating expert-base log-probability shifts at token positions where an expert diverges from the base model. To address this limitation, PSA formulates a low-rank projection objective that preserves layer outputs along rollout trajectories, identifying expert subspaces active at reasoning-pivotal tokens. Specifically, it constructs a policy-shift-weighted Gram matrix using token-level log-probability differences and uses this matrix to guide the low-rank truncation of each expert update. PSA also polar-orthogonalizes the truncated bases across experts to reduce cross-expert conflict and rescales each retained update to the Frobenius norm of its original task vector before aggregation. Across five Qwen2.5-7B and three Qwen3-1.7B RLVR experts, PSA outperforms existing merging techniques in macro-averaged performance across benchmarks, while retaining expert-induced token-level policy shifts.",
+    "abs": "http://arxiv.org/abs/2612.03299v1",
+    "pdf": "https://arxiv.org/pdf/2612.03299v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 PSA 模型合并框架：用 token 级 log-probability 差异构造策略偏移加权 Gram 矩阵，引导各 RLVR 专家更新的低秩截断，再跨专家极正交化与范数重缩放后聚合，从而在无联合重训下合并多个专家并保留其推理行为。",
+      "relevance_reason": "纯文本 RLVR 专家合并不涉及视觉或多模态状态，但其「按推理关键 token 的策略偏移保留更新子空间」这一线索，可能为 LVR 中关键推理状态的保留、多来源贡献分配与模型合并提供可供核查的方法参考。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:12:24.838720+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

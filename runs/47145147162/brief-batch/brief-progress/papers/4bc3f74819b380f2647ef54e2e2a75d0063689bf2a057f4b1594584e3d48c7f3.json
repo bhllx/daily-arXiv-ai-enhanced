@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03790",
+  "input_sha256": "815212ac6532bae3726722f3d9345c84f110c201610ea3fb9d9d5968974508ba",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:07:09.074688+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1916,
+        "output_tokens": 834,
+        "total_tokens": 2750,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 598
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03790",
+    "title": "PVGT: Pixel-Aware Visual Geometry Transformer for Feed-Forward 3D Reconstruction",
+    "authors": [
+      "Yijing Guo",
+      "Yujiao Shi",
+      "Xuying Zhang",
+      "Modi Jin",
+      "Haoran Li",
+      "Yanwen Ma",
+      "Ming-Ming Cheng",
+      "Haoyang Huang",
+      "Nan Duan"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "26 pages, including supplementary material",
+    "summary": "Feed-forward 3D reconstruction models have made remarkable progress in recovering camera poses and dense geometry from unposed images. However, achieving fine-grained geometric consistency across views remains challenging because multi-view interactions predominantly operate on patch-level representations. We find that simply enlarging the same images by bicubic interpolation reduces depth errors near geometric boundaries, suggesting that patch-level attention underuses pixel-level cues already present in the input. Moreover, refining intermediate 2D matches with these fine-grained cues, as in coarse-to-fine matchers, does not consistently improve reconstruction, even when the matches become more accurate. Motivated by these observations, we propose PVGT, a Pixel-Aware Visual Geometry Transformer that couples a full-resolution pixel stream directly to cross-view attention without enlarging the input or increasing the global token count. Within each patch, PVGT repurposes existing attention heads as spatially anchored channels, pairing each sub-patch cell with one head for bidirectional exchange, in which cell features modulate queries, keys, and values while attention outputs update the cells with cross-view context. Extensive experiments demonstrate that PVGT achieves new state-of-the-art overall performance in both pose and depth across six benchmark datasets, raising mean pose AUC@3$^\\circ$ from 46.5 to 51.5 and reducing mean depth AbsRel from 0.063 to 0.037 over its VGGT-$Ω$ counterpart with only 0.8% additional parameters. We also transfer the core design to the DA3 model, improving its mean pose AUC@3$^\\circ$ from 45.9 to 48.8. Code is available at https://github.com/YijingGuo-June/PVGT.",
+    "abs": "http://arxiv.org/abs/2612.03790v1",
+    "pdf": "https://arxiv.org/pdf/2612.03790v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "PVGT 指出多视图交互若只在 patch 级表示上进行会浪费输入中已有的像素级线索，因而提出像素感知几何 Transformer：把全分辨率像素流直接耦合进跨视图注意力，复用注意力头作为空间锚定通道实现 sub-patch 单元与跨视图上下文的双向交换，在不增大输入和全局 token 数的前提下提升位姿与稠密几何重建。",
+      "relevance_reason": "其「固定 token 预算下把细粒度像素信息经注意力注入中间表示」的设计，可供核查 LVR 内部状态如何保留几何与视觉细节、视觉旁路是否造成信息坍缩；但论文任务是 3D 重建，未涉及推理状态生成与答案使用，迁移仅为可能线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:07:09.074688+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

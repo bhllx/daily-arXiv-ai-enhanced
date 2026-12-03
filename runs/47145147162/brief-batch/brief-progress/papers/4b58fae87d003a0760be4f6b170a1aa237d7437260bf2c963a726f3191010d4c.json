@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03683",
+  "input_sha256": "3f2d47c29231ba28dcb4ad21ddbfd39feb3d10fbfd0e75987df03638ef31d8fe",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:08:25.485306+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1856,
+        "output_tokens": 586,
+        "total_tokens": 2442,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 377
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03683",
+    "title": "Looked Up, Not Reconstructed: Vision-Language Models Retrieve Each Box Coordinate at Its Own Decoding Steps",
+    "authors": [
+      "Bo Zeng",
+      "Chris Biemann",
+      "Xintong Wang"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Vision-language models (VLMs) write a bounding box as plain text, yet how each coordinate is produced remains unclear. Existing work assumes that the box is determined before writing and that coordinates come from an image grid reconstructed from the model's position ids. Intervening only during one coordinate's decoding steps, across fifteen models from four families, we find that neither holds. First, each coordinate is determined as it is written: moving its edge in the pixels shifts the coordinate when shown during those steps, not before, overriding a coarse earlier draft; the precise edge is read while it is written. Second, coordinates are read from the vision encoder, not reconstructed by the language model: with pixels fixed, shifting the vision encoder's positional encoding moves the coordinate as predicted, whereas shifting the language model's position ids leaves it unchanged. While writing a coordinate, attention keys find the edge token by its visual features and values read its position. Pre-decoding attention therefore finds the object but misses its edges, and many wrong edges arise when attention lands on the wrong token; whether a coordinate is accurate thus hinges on this search. Comparing where attention lands with the written coordinate flags failed boxes without the ground-truth box at test time (+0.09-0.12 AUROC over digit confidence), and re-encoding the 30% most suspicious boxes on a finer grid recovers 42-50% of the full Acc@0.9 gain.",
+    "abs": "http://arxiv.org/abs/2612.03683v1",
+    "pdf": "https://arxiv.org/pdf/2612.03683v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "论文通过仅在单个坐标的解码步内干预像素与位置编码，在四个家族十五个 VLM 上检验 bounding box 坐标如何产生，发现坐标是在书写当时从视觉编码器的位置编码中被读取，而非事先确定后由语言模型重建；注意力能否用视觉特征找到正确边缘 token 决定坐标准确性。",
+      "relevance_reason": "直接涉及 VLM 是否在生成过程中即时获取视觉证据、以及注意力检索失败如何造成错误，可为「LOOK」的时机、视觉证据筛选及测试时用注意力落点检测并重编码可疑框提供具体线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:08:25.485306+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

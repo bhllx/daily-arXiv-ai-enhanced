@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.02943",
+  "input_sha256": "d25f0214ff6f10b08a15653da6cbeca1e7bf73f206e07c784705a5dbe58ed11e",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:17:08.429203+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1827,
+        "output_tokens": 453,
+        "total_tokens": 2280,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 238
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.02943",
+    "title": "Trajectory Drift Guides Dynamic Inference for Image Restoration",
+    "authors": [
+      "Qi Yu",
+      "Hanlin Wu",
+      "Xiaohui Sun"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Image restoration is spatially heterogeneous: regions within the same degraded image can differ substantially in content complexity, degradation severity, and recoverable information. However, iterative generative restorers typically apply a shared sampling or decoding schedule to all spatial locations, without adapting regional updates to their evolving restoration states. Existing adaptive approaches often rely on auxiliary learned predictors or architectures explicitly designed for spatially varying computation. We ask whether spatial adaptation can instead be driven directly by intermediate states already produced during inference. To this end, we introduce Trajectory-Drift-Guided Image Restoration (DriftIR), a continuous masked-autoregressive restoration framework with trajectory-guided dynamic inference. At each outer autoregressive round, a conditional diffusion token head generates continuous latent proposals for the currently masked positions and exposes a sequence of predicted-clean estimates during the same sampling pass. We define the temporal variation of these estimates as \\emph{trajectory drift} and use it to guide commit--remask decisions: proposals with lower trajectory drift are committed as visible context, whereas the remaining positions stay masked and receive new proposals in subsequent rounds under updated context. This inference-only policy requires neither policy-specific supervision nor a separately trained confidence or routing model. Extensive experiments show that DriftIR achieves competitive restoration quality against strong existing methods and outperforms static DriftIR inference across all reported quality metrics at comparable inference time.",
+    "abs": "http://arxiv.org/abs/2612.02943v1",
+    "pdf": "https://arxiv.org/pdf/2612.02943v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该文提出 DriftIR：在连续掩码自回归图像修复中，用扩散 token head 同一次采样内预测clean估计的时序变化（trajectory drift）驱动 commit–remask 决策，低漂移位置转为可见上下文，其余保持掩码并重采样，无需额外监督或路由模型。",
+      "relevance_reason": "其“用推理中间状态的内在漂移作为置信/停止信号”与 LVR 中 STOP 决策、动态计算分配及 latent 内容是否被使用的判断有具体可核查的借鉴线索，但任务为图像修复，迁移到多模态推理尚属推测。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:17:08.429203+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

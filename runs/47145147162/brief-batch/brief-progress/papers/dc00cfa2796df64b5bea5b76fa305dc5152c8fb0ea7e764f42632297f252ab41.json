@@ -1,0 +1,83 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03818",
+  "input_sha256": "ff9fdc60997b611c5f43fbd020720ebe6a81e67df647a0381c83532682d4b8ce",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:06:47.350425+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1867,
+        "output_tokens": 521,
+        "total_tokens": 2388,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 343
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03818",
+    "title": "Reconstruct to Retain: Reinforced Visual Token Compression via Semantics-Preserving Rewards",
+    "authors": [
+      "Xinwei Long",
+      "Jiankang Chen",
+      "Bin Wen",
+      "Kaiyu Jiang",
+      "Changyi Liu",
+      "Tianke Zhang",
+      "Haonan Fan",
+      "Yingxin Li",
+      "Haoyu Zhang",
+      "Hongyi Fu",
+      "Jianxiong Wang",
+      "Xu Wang",
+      "Xuanyu Zheng",
+      "Muxi Diao",
+      "Lele Yang",
+      "Tingting Gao"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "25 pages, 11 figures, 13 tables. Includes supplementary material",
+    "summary": "Long-video understanding incurs high inference costs due to visual token redundancy. Visual token compression mitigates these costs by retaining a representative subset of tokens, typically employing attention or similarity as heuristics for importance. Ideally, the retained subset should preserve the visual information contained in the discarded tokens; however, such heuristic scores often fail to align with this objective. Rather than relying on these ad-hoc criteria, a more direct approach is to evaluate information preservation via feature reconstruction, utilizing the reconstruction error as a learning signal to guide token selection. Building on this insight, we introduce Re2Re, which Reconstructs discarded visual features to learn how to Retain optimal visual tokens. We first train a masked feature reconstruction model to predict missing visual features from a visible token subset. Subsequently, we freeze this model to serve as a reward model to train a lightweight selector via reinforcement learning that assigns higher rewards to subsets with lower reconstruction error. At inference, the selector scores all visual tokens in a single forward pass and feeds the selected features directly to the language model. Experiments across diverse model families and video benchmarks show that Re2Re preserves accuracy, even outperforming uncompressed baselines in several settings, while achieving a $4.32\\times$ end-to-end speedup with a marginal compression overhead of 87ms. Furthermore, Re2Re generalizes effectively across model sizes within the same family, enabling plug-and-play selector transfer without retraining.",
+    "abs": "http://arxiv.org/abs/2612.03818v1",
+    "pdf": "https://arxiv.org/pdf/2612.03818v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "提出 Re2Re：先用掩码特征重建模型衡量可见 token 子集对缺失视觉信息的保留程度，再以重建误差为奖励训练轻量选择器，实现长视频视觉 token 压缩。",
+      "relevance_reason": "以重建误差作为「信息是否保留」的学习信号并用于视觉证据筛选，可为 LVR 中视觉细节保留和信息坍缩诊断提供方法线索，但论文本身未研究 latent 推理状态或答案使用。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:06:47.350425+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03678",
+  "input_sha256": "12003bde5bc3865ae12ca1e03cf4aad05b5bf966a0539f6792a770d1a2e756d6",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:08:28.596987+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1951,
+        "output_tokens": 819,
+        "total_tokens": 2770,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 616
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03678",
+    "title": "HealthRouter: Routing Each Image to the Right Collection of Expert Models",
+    "authors": [
+      "Hamza Jasim",
+      "Zangir Iklassov",
+      "Yutong Xie",
+      "Ian Reid"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "comment": "60 pages including appendix, 11 figures. Code, results and data release: https://github.com/Zangir/healthrouter",
+    "summary": "Medical imaging offers dozens of generic, biomedical and specialist foundation models, and no single one is best on every modality, task or image. Existing routers pick one model per domain, or mix every expert through one fixed gate. We introduce HealthRouter, a router that decides for each image which collection of models to run and how to weight them, without task or modality labels at test time. HealthRouter scores candidate collections by their estimated likelihood on similar training images. A confidence-gated harness then calls models in score order and stops once the prediction is confident, so easy images use one model and hard images use several. We contribute (i) per-sample routing over model collections rather than single models or domains, (ii) the harness, which turns accuracy against compute into one dial, and (iii) a routing benchmark on one frozen pool of ten generic, biomedical and in-domain encoders. The benchmark compares HealthRouter with soft and sparse mixture-of-experts gates, dynamic ensemble selection, learned utility and matrix-factorisation routers, modality routers, stacking and ensembles. It spans chest radiography, histopathology, retinal grading and mammography, binary and ordinal tasks, and four external cohorts under four acquisition shifts. In distribution, HealthRouter has the highest or tied-highest macro score of 20 routers and ensembles and significantly outperforms every mixture-of-experts gate, dynamic ensemble selector, learned utility router and modality router, beating soft mixture-of-experts by 0.011 and the best dynamic ensemble selector by 0.038. No method is significantly better on any task, and its harness beats the ten-model ensemble while calling 82% fewer models per image. On external cohorts, HealthRouter's point estimate stays at or above both mixture-of-experts gates under every acquisition shift. We release the code and benchmark.",
+    "abs": "http://arxiv.org/abs/2612.03678v1",
+    "pdf": "https://arxiv.org/pdf/2612.03678v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 HealthRouter，在测试时无需任务或模态标签，为每张图像选择并加权一组专家模型，并用置信度门控按得分顺序调用模型、在预测足够自信时停止，在医学影像路由基准上与多种 MoE、集成选择和路由方法比较。",
+      "relevance_reason": "其按样本动态选择模型集合与「置信即停止」的 harness，可供核查 LVR 中 LOOK/STOP 的计算分配与停止决策线索；但路由对象是独立专家模型而非 latent 推理状态，迁移到 VLM 推理仍需验证。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:08:28.596987+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

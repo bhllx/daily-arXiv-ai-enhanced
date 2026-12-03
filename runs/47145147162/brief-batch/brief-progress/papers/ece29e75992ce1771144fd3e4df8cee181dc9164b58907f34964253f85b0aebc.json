@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03939",
+  "input_sha256": "8c21426f9da6fb29dfdb88a3960967c7099ec43a1c2011c1b9593f4e2cfaf052",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:05:28.427475+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1930,
+        "output_tokens": 841,
+        "total_tokens": 2771,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 619
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03939",
+    "title": "Within-Epoch Augmentation Schedules as a Search Space",
+    "authors": [
+      "Usha Shrestha",
+      "Radu Timofte",
+      "Dmitry Ignatov"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Data augmentation, which manufactures extra training examples by transforming existing ones, appears in nearly every image-classification pipeline. These methods are almost always applied as a stationary policy, one method at one strength held constant throughout training. Where the time axis has been touched for this family it has been through rules that vary one method at a time, mostly fixed by hand in advance. To our knowledge the within-epoch composition and order of these methods has not been treated as a space to search, and no corpus of evaluated schedules exists on which search algorithms can be compared. We ask whether the arrangement of that augmentation, which methods apply at which strengths in which order, changes accuracy enough to repay searching for a good one. We define a schedule as an ordered list of segments and evaluate 571 of them on Imagenette with ResNet-18. Augmentation itself matters in both directions: 94.6% of the schedules beat an unaugmented reference, while the worst falls 14 points below it. Arrangement appears to pay on top of that. The best composed schedule exceeds the strongest single-method policy we tested, the cheap alternative, by 1.8 points, a margin that also carries the strength tuning and the deeper search behind it. Reordering a schedule's segments, holding its methods, strengths and fractions fixed, changes accuracy by 1.9 points on average in single-seed runs, which this design cannot yet separate from seed noise. In a single run of each, TPE search reaches 0.8456 against the 0.8310 random search returns on the same budget of 100 evaluations, and stays first when the winners are re-evaluated at three seeds. An LLM fine-tuned on accuracy-ordered pairs shows no reliable benefit over the same model prompted few-shot at 1.9 times the candidate budget.",
+    "abs": "http://arxiv.org/abs/2612.03939v1",
+    "pdf": "https://arxiv.org/pdf/2612.03939v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该论文把「同一 epoch 内数据增强的分段组成、强度与顺序」定义为一个可搜索的 schedule 空间，在 Imagenette 上用 ResNet-18 评测 571 个 schedule，并比较随机搜索与 TPE，以及用准确率排序样本微调 LLM 作代理的可行性。",
+      "relevance_reason": "把训练期干预的序列与配比当作搜索空间、并在固定评估预算下比较搜索器与排序代理的做法，可能可供核查 LVR 轨迹监督、训练课程与停止/配比分配的设计，但论文本身不涉及 latent 状态或 VLM 推理，迁移性需进一步确认。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:05:28.427475+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

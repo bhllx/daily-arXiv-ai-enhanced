@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03592",
+  "input_sha256": "17ae346871fab0531a0275f6ec3169e2ff956a54ec1d0c03eb51e5c3a7e3ae0d",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:09:24.999434+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1952,
+        "output_tokens": 818,
+        "total_tokens": 2770,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 601
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03592",
+    "title": "GaussLM: Real-Time 2D Gaussian Image Fitting by Learned Levenberg-Marquardt Steps on Exact Per-Gaussian Curvature",
+    "authors": [
+      "Šimon Tibenský",
+      "Marek Vančo",
+      "Gregor Rozinaj",
+      "Ivan Minárik",
+      "Ján Fridrich"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "13 pages, 6 figures, 6 tables. Submitted to IEEE Transactions on Image Processing. Supplementary video available as an ancillary file",
+    "summary": "Explicit 2D Gaussian representations render images at thousands of frames per second, but fitting them to a new image still takes from a second to minutes of first-order optimization, and the fast feed-forward alternatives cannot trade more time for more quality. We present GaussLM, a fitting method that reaches high fidelity within the frame time of live video. With the normalized top-K rasterizer every Gaussian touches only a few hundred pixels, so the 8x8 Gauss-Newton block of each Gaussian can be assembled exactly in a single pass over the image. GaussLM solves a damped system per Gaussian, corrects the overshoot of this block-Jacobi step on overlapping Gaussians by their pixel ownership, and lets a 47.6k-parameter network shared by all Gaussians correct the damping and step length of each of them. Once per fit, the Gaussians that cover the least image are moved to the largest errors. With 30k Gaussians on one RTX 4090, GaussLM fits a 768x512 Kodak image to 31.8 dB in 8.3 ms, 35.6 dB in 16.7 ms, and 38.0 dB in 33.3 ms, 5.3 dB above Adam with the same rasterizer, initialization, and gradient kernel. On three test sets it is 12.4 to 16.6 dB above the strongest iterative baseline in the same 33 ms, and in 17 ms it exceeds that baseline's one-second result by 3.7 to 5.4 dB. Given more steps, it keeps improving and reaches in 0.25 s the quality that Adam reaches in 1.8 s.",
+    "abs": "http://arxiv.org/abs/2612.03592v1",
+    "pdf": "https://arxiv.org/pdf/2612.03592v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "该论文提出 GaussLM，用精确的逐高斯 8x8 Gauss-Newton 曲率做阻尼块求解，并由一个共享小网络学习每个高斯的阻尼与步长，从而在视频帧时间内完成 2D 高斯图像拟合，并支持用更多迭代换取更高保真度。",
+      "relevance_reason": "其「共享网络学习每个基元的步长/阻尼 + 迭代步数换质量」的更新规则，可能为 LVR 中 latent 状态的迭代更新控制与计算量—收益权衡提供概念线索，但任务与表示相距较远，需核查是否可迁移。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:09:24.999434+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

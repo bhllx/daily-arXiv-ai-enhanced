@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.03773",
+  "input_sha256": "84ffc31709348fc05e31aa9be81ad31ec8e3ad9955e2c2e99ba9ff61130405cf",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-03T16:07:19.606621+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1894,
+        "output_tokens": 597,
+        "total_tokens": 2491,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 373
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.03773",
+    "title": "Cross-Phase-Stable Prefix Anchoring with Compensatory Suffix Diffusion for Time-Conditioned DCE-MRI Synthesis",
+    "authors": [
+      "Jiacheng Zhong",
+      "Yifan Xue",
+      "Congyu Zhang",
+      "Yahui Liu",
+      "Jiasong Wu",
+      "Huazhong Shu",
+      "Lotfi Senhadji"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Accepted at AAAI-27",
+    "summary": "Multi-phase dynamic contrast-enhanced magnetic resonance imaging (DCE-MRI) repeatedly observes the same patient before and after contrast-agent administration, resulting in comparatively stable patient-specific information alongside time-varying enhancement. Existing full-target, dense-residual, and learned-factorization approaches account for this asymmetry in different ways, but do not empirically determine which source-derived components can be inherited unchanged and which must be generated for a queried post-contrast phase. We investigate this representation-allocation problem within the residual multi-scale hierarchy of a vector-quantized variational autoencoder (VQ-VAE). Cross-cohort analysis reveals a reproducible coarse-to-fine stability gradient, with early-scale representations providing comparatively stable candidates for a reusable pre-contrast anchor. A controlled oracle analysis further shows that, after fixing this prefix, re-quantizing the remaining target residual constructs an alternative, anchor-compatible suffix that recovers the post-contrast appearance with negligible reconstruction loss. Component-wise decoder sensitivity additionally indicates that the compensatory suffix responds more locally around contrast-enhancing regions. Based on these findings, we propose a prefix-anchored, time-conditioned diffusion framework that directly inherits and fixes the pre-contrast prefix, predicts only the compensatory suffix from the pre-contrast image and elapsed acquisition time, and reconstructs the target by adding the two components and decoding them with the frozen VQ-VAE. Experiments on multi-phase DCE-MRI synthesis demonstrate the effectiveness of the proposed representation-allocation strategy against representative baselines spanning full-target diffusion, image translation, and temporal-dynamics modeling.",
+    "abs": "http://arxiv.org/abs/2612.03773v1",
+    "pdf": "https://arxiv.org/pdf/2612.03773v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究 DCE-MRI 多期合成中的「表示分配」问题：在 VQ-VAE 多尺度残差层级上发现由粗到细的可复用稳定性梯度，进而固定来自增强前图像的 prefix，仅用时间条件扩散生成补偿性 suffix，再相加解码得到目标期图像。",
+      "relevance_reason": "其「哪些 latent 分量可原样继承、哪些需条件生成」的划分与解码器敏感度分析，可供核查 LVR 中跨步/跨深度潜状态复用与局部更新（哪些状态可缓存、哪些须依证据重算）的线索，但领域与推理任务相距较远，属方法借鉴。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-03T16:07:19.606621+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}
