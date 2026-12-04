@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.04689",
+  "input_sha256": "26b21411ca840bb0c3e87fcf2d6ad7079d6e24890e83aaa86ae541a1c0dbfeae",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:50:44.051194+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1903,
+        "output_tokens": 903,
+        "total_tokens": 2806,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 697
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.04689",
+    "title": "SCULPT: Selective Consensus Unlearning via Layer-Scaled Pooled Task-Vectors for Trustworthy Vision Transformers",
+    "authors": [
+      "Martinus Grady Naftali",
+      "Rajshree Rai",
+      "Duy Cao",
+      "Bogdan Iancu",
+      "Natalia Díaz-Rodríguez"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Vision foundation models trained on web-scale corpora can internalize sensitive, proprietary, or potentially hazardous visual concepts. After deployment, suppressing such concepts through full retraining is often computationally prohibitive. Prior work negates fine-tuned task vectors in parameter space, a gradient-free editing step given fine-tuned checkpoints. Existing sign-consensus methods estimate task vectors from multiple models fine-tuned under different hyperparameters, keep only components with consistent signs across models, and unlearn by subtracting the aggregated vector from the original model. Although effective, this rule is overly restrictive: if any model disagrees in sign on a coordinate, that coordinate is discarded. To address this, we introduce SCULPT (Selective Consensus Unlearning via Layer-scaled Pooled Task-vectors), a post-hoc framework for domain-level visual concept unlearning that reuses checkpoint pools from fine-tuning sweeps. SCULPT first applies a per-coordinate signal-to-deviation gate that filters updates relative to trajectory dispersion and prunes low-signal updates from the active voter pool. It then enforces sign consensus among the remaining checkpoints and rescales layer groups of the merged task vector by inverse-norm factors, balancing updates across depth. Across three backbone sizes and eight datasets, SCULPT yields improved forgetting accuracy relative to several baseline unlearning methods while maintaining competitive ImageNet retention. Locked-parameter ablations show that removing directional filtering degrades performance on certain tasks, while removing layer-wise scaling produces different task-dependent failures. These findings support a modular framework in which consensus filtering and layer scaling are selected per task. Code: https://github.com/mgradyn/SCULPT.",
+    "abs": "http://arxiv.org/abs/2612.04689v1",
+    "pdf": "https://arxiv.org/pdf/2612.04689v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出 SCULPT，一个事后视觉概念遗忘框架：复用微调扫描得到的检查点池，用逐坐标信噪门控按轨迹离散度剪除低信号更新，再对剩余检查点强制符号共识，并按层逆范数缩放合并后的任务向量以平衡各深度更新。",
+      "relevance_reason": "论文本身不涉及视觉推理状态，但其「多检查点任务向量的共识筛选＋逐层缩放」可能为 LVR 中合并、剪枝多条 latent 轨迹或适配器更新提供聚合与贡献分配线索，可供核查是否可迁移。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:50:44.051194+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

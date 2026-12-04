@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.05940",
+  "input_sha256": "78f7a54cb8d95db18e955a5a305927783770255b4f6f7b08709e3c30bb6a3400",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:37:21.293980+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1898,
+        "output_tokens": 371,
+        "total_tokens": 2269,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 181
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.05940",
+    "title": "MosaicAttention: Dual-Pooled Sparse Attention for Accelerating Multi-View 3D Geometry Transformers",
+    "authors": [
+      "Zhizhen Pan",
+      "Yufa Zhou",
+      "Rui Ding",
+      "Xiaoling Zhou",
+      "Weize Ma",
+      "Jun Lin",
+      "Pu Zhao",
+      "Xuan Shen"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Preprint Version. Code is available at https://github.com/DDsacu/MosaicAttention",
+    "summary": "Feed-forward multi-view geometry Transformers estimate camera poses and scene geometry from input images in a single forward pass, leveraging global attention to integrate information across views. However, the quadratic computational complexity of global attention poses a substantial bottleneck for long-sequence inference. Block-sparse attention naturally alleviates this computational burden by reducing the number of attention interactions. Existing approaches often flatten visual tokens into 1D sequences and represent each block through only average statistics with uniform sparsity across all layers, which neglects the 2D spatial layout, salient variations within each block, and layer-dependent sensitivity to block removal, leading to inaccurate block-importance estimation and potential performance loss. Based on these limitations, we propose MosaicAttention, a sparse attention framework that integrates spatially structured 2D average- and maximum-pooled representations to enable more reliable block routing. Theoretically, average pooling preserves regional mean attention logits, and max pooling captures complementary variations within regions, supporting their combination as coarse-grained proxies for token-level interactions over 2D visual regions. Building upon these proxies, we calibrate block importance through dense value-weighted output to obtain block priorities and allocate compute budgets based on both block importance and layer-wise sparsification sensitivity. Extensive experiments across multiple geometry Transformers and 3D prediction tasks demonstrate that MosaicAttention achieves competitive accuracy-efficiency trade-offs compared with existing approaches. At 128 input views, it achieves up to 2.81$\\times$ end-to-end inference speedup with 50% sparsity while maintaining competitive performance.",
+    "abs": "http://arxiv.org/abs/2612.05940v1",
+    "pdf": "https://arxiv.org/pdf/2612.05940v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "针对多视图 3D 几何 Transformer 中全局注意力在长序列上的二次复杂度瓶颈，提出 MosaicAttention：用 2D 平均池化与最大池化表示估计稀疏块重要性，并按块重要性与层级稀疏敏感度分配计算预算。",
+      "relevance_reason": "其基于池化代理的块级注意力重要性估计与逐层稀疏敏感度，可能为 LVR 中视觉证据筛选、token 预算分配以及注意力结构对 latent 表示的影响提供可供核查的方法线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:37:21.293980+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

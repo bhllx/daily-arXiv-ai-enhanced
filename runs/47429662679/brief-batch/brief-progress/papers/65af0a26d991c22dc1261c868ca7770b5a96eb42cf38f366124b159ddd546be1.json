@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.04779",
+  "input_sha256": "8b12774b0a745914b69a0dd80bab5c6347a7443285ce599b1ee3cbd3bf3e6449",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:49:58.579841+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1871,
+        "output_tokens": 553,
+        "total_tokens": 2424,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 329
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.04779",
+    "title": "Decoder-Predicted Skip Alignment for Multiscale Dynamics with Advection",
+    "authors": [
+      "Alexander Khrabry",
+      "Igor Kaganovich"
+    ],
+    "categories": [
+      "cs.AI",
+      "physics.plasm-ph"
+    ],
+    "comment": null,
+    "summary": "A central challenge in learning the dynamics of turbulence is its multiscale nature: accurate prediction requires accounting for interactions across features of vastly different scales. Hierarchical multiresolution encoder-decoder architectures, such as convolutional U-Nets or Swin U-Nets, efficiently learn multiscale interactions by processing features at corresponding scale levels while maintaining a computational cost that scales linearly with system size. Skip connections transfer same-scale information from the encoder to the decoder. However, in time-dependent flows, advection transports structures between the input and prediction times. Encoder features derived from the input can therefore become spatially misaligned with decoder features used to reconstruct the future state. Because conventional skip connections fuse features at matching grid indices, this misalignment can hinder the transfer of relevant fine-scale information. We address this spatial mismatch directly by introducing decoder-predicted displacement fields that warp encoder feature maps, spatially aligning them with the decoder features before fusion through skip connections. We tested this proposed skip alignment on two 2D turbulent systems and one 3D system with advection across settings with single-state and multiple future-state predictions, as well as data-supervised and equation-supervised training. Skip alignment substantially reduces rollout error and enables efficient PDE training on Kolmogorov flow without data supervision. For data-supervised Kolmogorov flow forecasting, it reduces model rollout error by up to a factor of four, and an aligned model with 16 hidden channels outperforms an unaligned model with 64 channels.\n  Code for the skip-aligned models is available upon request.",
+    "abs": "http://arxiv.org/abs/2612.04779v1",
+    "pdf": "https://arxiv.org/pdf/2612.04779v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "针对湍流多尺度动力学预测中平流导致编码器特征与解码器特征空间错位的问题，提出由解码器预测位移场，先对编码器特征图做空间 warp 再经 skip connection 融合，并在两个 2D 与一个 3D 湍流系统上验证其降低 rollout 误差、支持无数据监督的 PDE 训练。",
+      "relevance_reason": "其「预测位移并 warp 内部特征以实现跨时刻空间对齐」的思路，可能为 LVR 中跨推理步的视觉证据与缓存状态对齐、缓解位置漂移提供可供核查的方法线索，但需判断能否迁移到 VLM 内部状态。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:49:58.579841+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

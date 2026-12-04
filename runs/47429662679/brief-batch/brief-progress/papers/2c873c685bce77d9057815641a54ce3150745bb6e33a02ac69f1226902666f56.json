@@ -1,0 +1,82 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.05871",
+  "input_sha256": "2c1271a36e8c59267d19ee0ef1d8cc53ecdbfc74bdde98ee588c52d74319d653",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:38:00.567351+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1966,
+        "output_tokens": 672,
+        "total_tokens": 2638,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 431
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.05871",
+    "title": "GenesisPi: Bidirectional Attention and Multi-Teacher Distillation for Embodied Spatial Reasoning",
+    "authors": [
+      "Fan Yang",
+      "Yipu Wang",
+      "Han Wang",
+      "Shurong Zheng",
+      "Zhaowen Li",
+      "Yidong Ma",
+      "Jiang Shao",
+      "Hao Wu",
+      "Chaoyang Zhao",
+      "Ming Tang",
+      "Feng-Long Xie",
+      "Xu Tang",
+      "Feilong Chen",
+      "Xiaolong Zheng",
+      "Jinqiao Wang"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Embodied spatial reasoning requires vision-language models to interleave language with visual grounding primitives such as points, boxes, and trajectories. Autoregressive decoding produces these primitives one coordinate at a time, so each coordinate is committed before the rest of its primitive has been modeled and decoding steps grow with primitive length. Recent methods let these coordinates attend to each other by editing the attention mask. Hybrid backbones such as Qwen3.5, however, interleave gated linear-attention layers with full attention at a 3:1 ratio, and the linear-attention layers carry a recurrent state rather than an attention matrix, so mask editing leaves three quarters of the layers causal. We present GenesisPi, 4B, 9B, and 27B embodied spatial reasoning models built on Qwen3.5. Its Primitive Bidirectional Attention (PBA) edits the mask in full-attention layers and, in Gated DeltaNet layers, rewrites the query of each coordinate position so that it exactly reads the state at the end of its primitive, with no additional parameters or extra recurrent pass. All coordinates of a primitive are then predicted in one parallel step. To unify tasks with different output formats, Spatial Multi-Teacher On-Policy Distillation (Spatial MOPD) first transfers localization knowledge from a grounding teacher through a forward-KL warm-up, then distills task-specialized teachers into one student on its own rollouts. For the 4B model, PBA reduces generation time from 320 ms with autoregressive coordinate decoding to 110 ms (2.9 times) while improving ScanRefer and RefSpatial-Bench by 4.4 and 7.0 points, and extending bidirectionality to linear-attention layers adds 1.3 and 3.5 points over mask editing alone. GenesisPi-27B averages 79.0 across ten spatial understanding and reasoning benchmarks, 6.1 points above GPT 6 Astra.",
+    "abs": "http://arxiv.org/abs/2612.05871v1",
+    "pdf": "https://arxiv.org/pdf/2612.05871v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "GenesisPi 基于 Qwen3.5 构建 4B/9B/27B 具身空间推理模型，用 Primitive Bidirectional Attention 让点、框、轨迹等图元的全部坐标在一个并行步内解码——全注意力层靠改掩码、Gated DeltaNet 层靠重写 query 直接读取图元末端的循环状态——并以空间多教师在策略蒸馏统一不同输出格式的任务。",
+      "relevance_reason": "直接涉及并行生成与状态读写：其「按图元读取循环状态」的机制可供核查内部状态是否承载几何与任务必要信息，以及注意力掩码、缓存和层类型对表示的影响；但并行对象是输出坐标而非内部 latent 推理轨迹，迁移需谨慎。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:38:00.567351+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

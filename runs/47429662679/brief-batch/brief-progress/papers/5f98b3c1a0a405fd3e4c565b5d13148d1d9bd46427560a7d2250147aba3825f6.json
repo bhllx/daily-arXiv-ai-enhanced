@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06022",
+  "input_sha256": "c8b01f8a7e01bae9abdf7186b1ca6b6be51057fbe577637dc660a1d9c70357c5",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:36:42.614786+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1900,
+        "output_tokens": 692,
+        "total_tokens": 2592,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 490
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06022",
+    "title": "CAMP: Selection-Free Test-Time Out-of-Distribution Detection with Vision-Language Models",
+    "authors": [
+      "Hyunwoo Park",
+      "Saerin Lim",
+      "Seoung Bum Kim"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Out-of-distribution (OOD) detection, which identifies test samples outside the in-distribution (ID) classes, is essential for reliable open-world deployment. Pretrained vision-language models enable zero-shot OOD detection using ID class names, and test-time methods further adapt the detector using an unlabeled test stream. However, existing test-time methods typically update their memories or proxies using only high-confidence samples. This selection bias overrepresents easy samples and excludes ambiguous ones, potentially limiting detection performance. To address this issue, we propose covariance-adjusted mean-difference projection (CAMP). Our key observation is that OOD samples shift the stream mean away from the ID mean toward the OOD feature region. CAMP computes the stream mean with equal weights and estimates the ID mean with confidence weights, both from all recent samples. It then adjusts their difference with the ID covariance to suppress variation within the known classes. Finally, each sample is scored by its projection onto this adjusted direction. CAMP requires no additional training or sample selection. Under the ideal condition, its score can be interpreted as a least-squares linear approximation of the density ratio between the stream and ID distributions. Across benchmarks built on ImageNet-1K, CIFAR-10, and CIFAR-100, CAMP achieved the best average performance in six of seven settings against zero-shot and test-time methods. On the ImageNet-1K benchmark, its false positive rate at a 95% true positive rate was 5.30%, compared with 9.98% for the strongest competing method. Further analyses showed that using all samples, rather than only confidently classified ones, improves CAMP's detection performance.",
+    "abs": "http://arxiv.org/abs/2612.06022v1",
+    "pdf": "https://arxiv.org/pdf/2612.06022v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 CAMP：一种无需训练、无需样本筛选的测试时 OOD 检测方法，利用全部近期样本的无权重流均值与置信加权 ID 均值之差，经 ID 协方差调整得到投影方向并对样本打分。",
+      "relevance_reason": "其对「只用高置信样本造成选择偏差」的分析和全样本加权估计统计量的做法，可能可供核查 LVR 中按置信度筛选视觉证据或累积 latent 状态时的偏差；协方差调整后的线性投影打分也可能作为 latent 状态验证的线索，但需人工判断可迁移性。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:36:42.614786+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

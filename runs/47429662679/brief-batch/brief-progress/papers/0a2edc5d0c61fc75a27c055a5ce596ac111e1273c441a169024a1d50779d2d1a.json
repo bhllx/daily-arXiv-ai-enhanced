@@ -1,0 +1,79 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.05381",
+  "input_sha256": "77ba43bf35d441462cac5a035ed1bbd57ce81f31d7134090276f7e207fc97d94",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:42:40.093267+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1806,
+        "output_tokens": 923,
+        "total_tokens": 2729,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 701
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.05381",
+    "title": "CLoSe-WAM: Closed-Loop Self-Correction for World-Action Driving Models",
+    "authors": [
+      "Fengcheng Yu",
+      "Dhruv Parikh",
+      "Thang Vu",
+      "Maulik Bhatt",
+      "Yu Zeng",
+      "Junjie Ye",
+      "Igor Vasiljevic",
+      "Rowan Thomas McAllister",
+      "Charles C Ochoa",
+      "Yue Wang",
+      "Vitor Campagnolo Guizilini"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "comment": null,
+    "summary": "Driving world-action models (WAMs) jointly generate future video and vehicle trajectories. A WAM trained on human driving logs sees the outcomes of the driver's actions but receives no feedback on its own plans. We introduce CLoSe-WAM, which uses closed-loop self-correction to improve both the plans it generates and how closely the vehicle follows them. During training, the WAM drives in scenes reconstructed from real logs until a privileged teacher takes over. This slow loop trains the WAM on both the teacher's recovery trajectory and the video rendered along it. In a second round, we train on counterfactual pairs of drives through the same scene. For example, the teacher demonstrates how to respond both when a lead vehicle brakes and when it keeps moving. At deployment, the fast loop compares requested turns with measured heading changes and increases the lateral displacement of the next plan when the vehicle consistently turns less than requested. This calibration requires neither retraining nor a controller model. On the NavSafe closed-loop benchmark, our 16B model achieves a mean driving score of 75.8 across three evaluation seeds, setting a new state of the art for both world-action models and end-to-end planners.",
+    "abs": "http://arxiv.org/abs/2612.05381v1",
+    "pdf": "https://arxiv.org/pdf/2612.05381v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "提出 CLoSe-WAM，用慢环训练（在重建场景中由教师接管，学习教师恢复轨迹及沿途渲染视频，并加入同一场景下的反事实驾驶对）与部署时快环的航向偏差校准，使驾驶 world-action 模型在闭环中自我纠错。",
+      "relevance_reason": "部署时以「请求转向 vs 实测航向」的偏差修正下一步计划且无需重训，可能为 LVR 的测试期 latent 状态校正与再推理触发提供线索；反事实成对轨迹监督可供核查如何训练纠错型 latent 轨迹，但领域与视觉推理相距较远。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:42:40.093267+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

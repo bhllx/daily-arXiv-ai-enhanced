@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.05368",
+  "input_sha256": "ac32a00bf02d929dc3dc01d99fe249ba619ad4a6111416ae147085caccd9ca8d",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-04T21:42:45.997734+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1953,
+        "output_tokens": 675,
+        "total_tokens": 2628,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 473
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.05368",
+    "title": "Don't Roll the DiCE: Diffusion Certificates for Error Detection in Single-Shot Fringe Projection Profilometry",
+    "authors": [
+      "Rhys G. Evans",
+      "Siddhartha Mishra",
+      "Sam Van der Jeught"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Single-shot fringe projection profilometry recovers a 3D shape from a single camera image, making it attractive for inspecting moving parts, but a single image leaves the fringe order ambiguous. Algorithmic single-shot methods resolve this ambiguity robustly but lose accuracy. Hybrid pipelines resolve it with a deep network and also return a label-free trust mask marking pixels considered reliable. We audit this mask for a single-shot system in which a fine-tuned Depth Anything V2 network predicts a coarse depth and the wrapped phases of four superimposed fringe carriers, and a ray-wise matcher combines both into the final depth. On real scans of unseen objects, 7.4% of the trusted pixels are more than 5 mm off, and three quarters of these lie in coherent patches that the neighbour-consistency test behind the trust mask cannot detect. We show that these errors are wrong minima of the four-carrier phase cost, typically 10-35 mm from the true depth, and that starting the matcher from the network's triangulated projector coordinates, rather than its coarse depth, removes about a third of them without retraining. We then compare detectors for the remaining errors: fringe-quality maps, matcher statistics, regressor uncertainty, supervised error predictors, and DiCE, a label-free diffusion certificate: a conditional diffusion model of depth given the fringe image, trained only on correct pairs. Error predictors are the most accurate detectors in distribution (AUROC 0.98 vs 0.96 on unseen objects). DiCE, however, needs no error labels and ranks error severity best. It also catches error types no error model anticipated, and it meets a conformal risk target when the calibration object changes, at 1.6 times the coverage of the ensembles, the only other detectors that do. On a second scanner, where the pipeline fails, it flags three times as many wrong pixels as the best label-free predictor.",
+    "abs": "http://arxiv.org/abs/2612.05368v1",
+    "pdf": "https://arxiv.org/pdf/2612.05368v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文审计单帧条纹投影轮廓术混合管线的「可信掩码」，指出未检出误差多为四载波相位代价的错误极小值，并比较多种误差检测器，提出仅用正确样本训练的深度条件扩散模型 DiCE 作为无标签误差证书。",
+      "relevance_reason": "其「仅用正确配对训练的扩散模型作无标签误差评分」以及可信掩码的成块失效分析，可能为 LVR 中判断 latent 视觉状态是否可靠、何时停止或重取样提供可核查的借鉴，但任务与状态结构差异较大。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-04T21:42:45.997734+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}
