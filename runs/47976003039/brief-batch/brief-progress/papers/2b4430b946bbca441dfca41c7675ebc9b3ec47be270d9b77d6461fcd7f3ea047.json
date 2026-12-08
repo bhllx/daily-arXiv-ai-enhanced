@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06501",
+  "input_sha256": "0ac2a3474cd8e5d23488a8be77758ffdaf532add2bfcb17d09abf0016e9027c9",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:21:42.766045+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1962,
+        "output_tokens": 501,
+        "total_tokens": 2463,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 251
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06501",
+    "title": "SpatialCell-JEPA: do pathology foundation-model cell embeddings already encode neighborhood context?",
+    "authors": [
+      "Sunho Park",
+      "Max Van Belkum",
+      "Minji Kim",
+      "Jean R. Clemenceau",
+      "Seock-Jin Chung",
+      "Yoon Ho Choi",
+      "Sung Hak Lee",
+      "Tae Hyun Hwang"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "A cell in tissue is best understood in its spatial context. We set out to use that context to improve cell typing in hematoxylin and eosin (H&E) images. Borrowing the prediction objective of joint-embedding predictive architectures (JEPA), we train a predictor to estimate a cell's frozen foundation-model embedding, with a heteroscedastic noise term, from its spatial neighbor cells, and evaluate on patient-held-out cell typing across twelve Visium HD slides. It did not improve typing: the neighbor-derived estimate types cells as well as the cell's own embedding (macro-F1 0.619 vs. 0.616, logistic probe, 56 $μ$m crop); in all eight probe and crop settings their difference stays within $\\pm$0.011 at 90% confidence, and a predictor trained on a second foundation model differs by -0.0022. Two measurements on the main foundation model point to why. The predictor's attention is local: it uses about seven of its 36 context cells, at a weighted mean distance within the half-width of the crop the embedding was computed from. A cell-only embedding, with the encoder allowed to see only the patches on and around the cell, types worse and knows little more about its neighbors' types than its own type implies; adding back the neighborhood estimate, computed with the target masked out of its neighbors' crops, restores the typing score. Local differences remain. Grouping cells by how many of their eight nearest neighbors share their reference type (a diagnostic, as it uses reference labels), the estimate types worse than the cell's own embedding where no neighbor shares the type, and better, under a nonlinear probe, where all do. The estimate is thus a reading of the neighborhood, not a copy of the cell. As far as cell types can show, the main foundation model's cell embedding already carries its neighborhood context; a separate reading of the neighbors changes typing locally rather than globally.",
+    "abs": "http://arxiv.org/abs/2612.06501v1",
+    "pdf": "https://arxiv.org/pdf/2612.06501v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该论文借鉴 JEPA 的预测目标，用空间邻近细胞的冻结病理基础模型嵌入训练带异方差噪声的预测器，在 12 张 Visium HD 切片上做患者留出细胞分型，结果未提升（macro-F1 0.619 vs 0.616），并辅以预测器注意力局部性、裁剪范围与邻居同型比例的分析，指出嵌入本身已含邻域语境。",
+      "relevance_reason": "其「用邻居预测目标嵌入」并检验增量信息、探测注意力集中度与非线性格点效应的做法，可能为 LVR 中 latent 状态是否只是复读目标表示、预测器信息坍缩与视觉旁路贡献的诊断提供可核查的测量思路，但领域与任务相距较远，需较多迁移判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:21:42.766045+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07603",
+  "input_sha256": "3d32fb06bb72738d95329b625cc9bd654b02203fc0e876e058b06e9cb2210218",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:09:58.851654+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1889,
+        "output_tokens": 781,
+        "total_tokens": 2670,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 568
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07603",
+    "title": "Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving",
+    "authors": [
+      "Runguo Li",
+      "Dezhen Lu",
+      "Lingxiang Gao"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL",
+      "cs.DC"
+    ],
+    "comment": "15 pages, 7 figures, 5 tables (ICML 2027 allows arXiv preprints during review but the work must not be advertised as an ICML submission: do not mention ICML here or in the PDF until decisions are out.) Runguo Li is the corresponding author",
+    "summary": "Hybrid language models replace most attention layers with linear-attention or state-space layers that carry a fixed-size recurrent state. In serving, this state is the scarce resource: prefix caching needs copies of it, and engines either reserve several full-precision state slots per request, which caps concurrency while memory sits idle, or compress the running state, which costs up to 11 points of reasoning accuracy. We show that this dilemma comes from giving one precision to two different uses of the state. A running state is rewritten at every token, so its rounding errors accumulate in proportion to a head's memory length; a resting state, held as a snapshot or a cached prefix, is rounded once, and we prove that the recurrence contracts this error and bounds it per output channel when the state is quantized along its value axis. StateTier therefore runs exact and rests compressed: each request owns a single fp32 running state, every resting copy is an int8 checkpoint allocated on demand, and one elastic memory pool is shared by running states, checkpoints and the KV cache. On production hybrid models from two architecture families, StateTier preserves fp32 accuracy and delivers up to 2.2x the serving throughput of the best exact configuration of SGLang, with no calibration data and no memory split to tune.",
+    "abs": "http://arxiv.org/abs/2612.07603v1",
+    "pdf": "https://arxiv.org/pdf/2612.07603v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "针对混合线性注意力/状态空间模型的推理服务，论文区分每个 token 都被重写的 running state 与一次性快照的 resting state，主张前者保持 fp32、后者按需存为 int8 checkpoint 并共享弹性显存池，从而兼顾精度与吞吐。",
+      "relevance_reason": "其「running state 舍入误差随记忆长度累积、resting state 量化误差被递归收缩约束」的区分，可能为 LVR 中 latent 状态的精度分配、状态缓存复用与信息坍缩提供可核查线索；文中报告压缩导致约 11 点推理精度下降也值得对照。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:09:58.851654+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

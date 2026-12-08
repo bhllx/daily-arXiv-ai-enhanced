@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06446",
+  "input_sha256": "991af15136b40c0f54f62bbd4ed5b7c4e0d66a3e1adb013a521346888e558686",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:22:09.971132+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1907,
+        "output_tokens": 568,
+        "total_tokens": 2475,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 333
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06446",
+    "title": "Scaling Parallel Spiking Language Models on WikiText-2: Benchmarking StateLeaky and Two Higher-Order Extensions",
+    "authors": [
+      "Glenn Grant Richards",
+      "Aidan Pinero",
+      "Jose Antonio Alvarez"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL",
+      "cs.NE"
+    ],
+    "comment": "6 pages, 6 figures, 3 tables. Code and results: https://github.com/arpinero/ECE210-Project",
+    "summary": "Spiking neural networks (SNNs) promise sparse, event-driven computation, but training them on language has been limited by sequential backpropagation through time. StateLeaky, a reset-free leaky integrate-and-fire layer that trains as a parallel convolution, removes this bottleneck. We benchmark it on WikiText-2 against parameter-matched Transformer and GRU baselines, and we add two parallelizable extensions: ComplexStateLeaky, which uses oscillatory complex eigenvalues, and SecondOrderStateLeaky, which cascades two leaky filters and reads out both states. A grid of 109 runs covers three model sizes (1.9M to 17.5M parameters), five context lengths (128 to 2048), and two ablations under an identical 40M-token budget. At the small scale, StateLeaky trails the GRU by 49 test perplexity points and the Transformer by about 2 points at context 512, but it degrades by 7% from context 128 to 2048 while the Transformer degrades by 50%. Neither extension improved on StateLeaky. The dual-state readout was the best second-order design, and zero-frequency initialization restored StateLeaky-level quality for the complex model. Estimated energy per token is 13% to 18% below the Transformer, mostly because the sequence mixer is cheaper, not because of spike sparsity. Models were still improving when the budget ended, so all findings are fixed-budget comparisons rather than converged results.",
+    "abs": "http://arxiv.org/abs/2612.06446v1",
+    "pdf": "https://arxiv.org/pdf/2612.06446v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "在 WikiText-2 上小规模基准测试可并行卷积训练的免重置 LIF 层 StateLeaky，与参数量匹配的 Transformer、GRU 对比，并提出复特征值（ComplexStateLeaky）与双泄漏滤波级联读（SecondOrderStateLeaky）两种扩展，共 109 组固定 40M token 预算的运行，覆盖三种规模与 128–2048 上下文。",
+      "relevance_reason": "纯文本、无视觉，但「并行训练的状态更新层＋多状态读出＋上下文长度退化更缓」可为 LVR 中并行生成/更新 latent 推理状态及长度泛化提供方法线索，其状态内容是否承载任务必要信息尚待核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:22:09.971132+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

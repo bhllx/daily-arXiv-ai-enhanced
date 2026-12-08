@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07748",
+  "input_sha256": "bb0ddd11595680b675de08a57eceaf3fca221bfc6533523df07c90c63315acbe",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:08:31.380531+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1908,
+        "output_tokens": 389,
+        "total_tokens": 2297,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 196
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07748",
+    "title": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+    "authors": [
+      "Yuyang Zhang",
+      "Yuxin Li"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "24 pages, 9 figures, 9 tables. Code: https://github.com/dwe-lab/DWC",
+    "summary": "On-policy distillation (OPD) trains a student language model on its own rollouts with teacher supervision, mitigating train-inference mismatch. Standard OPD evaluates full-vocabulary KL at every token and, inheriting the episode loop of reinforcement learning, waits for every rollout to finish before updating. Yet neither constraint is inherent to OPD: a small set of sampled candidates suffices for teacher supervision, and causal teacher feedback depends only on the current prefix, allowing updates without waiting for completion. We introduce Distillation Without Completion (DWC), which decouples OPD updates from both full vocabularies and full rollouts to improve token training efficiency without degrading quality. On the vocabulary side, DWC computes restricted forward KL over a student-sampled candidate subset, eliminating dense output projections for both teacher and student. On the rollout side, DWC submits fixed-length windows early, trims long tails via stochastic boundary stopping, and reuses recomputed prefixes for cheap extra supervision. Across multi-update windows, lagged synchronization with sync-boundary termination avoids cross-version KV-cache rebuilds. On a single H100, DWC raises supervised token throughput by 29.1% over Full OPD (3,634 vs. 2,814 obs/GPU-s), completes math reasoning distillation 1.61x faster (3.32 vs. 5.36 h), and lifts six-benchmark macro-average accuracy from 53.41% to 55.02%. Code is available at https://github.com/dwe-lab/DWC.",
+    "abs": "http://arxiv.org/abs/2612.07748v1",
+    "pdf": "https://arxiv.org/pdf/2612.07748v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 DWC，通过仅在学生采样的候选词子集上计算前向 KL、提前提交固定长度窗口并复用前缀，将 on-policy distillation 从全词表与完整 rollout 中解耦，以提升 token 训练效率。",
+      "relevance_reason": "纯文本 LLM 的 on-policy 蒸馏与部分 rollout 监督可为 latent 推理轨迹的训练和贡献分配提供效率线索，但其不涉及视觉状态或推理期 latent 生成，需核查是否可迁移到多模态轨迹监督。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:08:31.380531+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

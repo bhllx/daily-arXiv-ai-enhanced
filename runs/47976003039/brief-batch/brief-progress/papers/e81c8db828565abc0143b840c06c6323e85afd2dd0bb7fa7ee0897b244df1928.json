@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07265",
+  "input_sha256": "337bb5ee6720099944df23d28d0b58ac26b56f5935e62a4f1767bac2569ece58",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:13:11.945471+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1910,
+        "output_tokens": 670,
+        "total_tokens": 2580,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 486
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07265",
+    "title": "Confidently Wrong: Auditing Plausibility Bias in GUI Grounding Verifiers",
+    "authors": [
+      "Muhammad Rashid",
+      "Ilkin Masimov",
+      "Bin Kang"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "comment": "16 pages, 8 figures. Accepted to WACV 2027. Code and probing protocols: https://github.com/Rashid0002/confidently-wrong",
+    "summary": "GUI grounding models map instructions to on-screen coordinates, letting agents operate software directly from pixels. Because an incorrect click can be irreversible, a learned verifier that screens a predicted location before the agent acts has become a common safeguard. We audit this safeguard and find it rests on a flawed assumption: existing grounding verifiers judge plausibility, not correctness. On ScreenSpot-Pro an off-the-shelf verifier accepts 64.7% of plausible-but-incorrect predictions, and for four of five grounders it rejects fewer than half of all wrong clicks. A probe that holds correctness fixed while varying visual plausibility localizes the failure: the verifier separates a correct target from the grounder's own second choice by 15.2 points on text elements but by only 0.9 points on icons. The safeguard fails wherever the right and wrong elements look alike, which is the defining condition of professional software. The defect is installed by supervision, and we remove it: training the same 2B model against plausible-yet-wrong negatives raises held-out AUROC from 0.770 to 0.801 on GUI-AIMA and from 0.870 to 0.904 pooled over five grounders under a leakage-free protocol, recovers the confident errors self-referential signals miss (0.765 against 0.567), and yields +1.83 points through a correctness-gated correction layer. We release code, per-fold splits, and probing protocols at https://github.com/Rashid0002/confidently-wrong.",
+    "abs": "http://arxiv.org/abs/2612.07265v1",
+    "pdf": "https://arxiv.org/pdf/2612.07265v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "审计 GUI grounding 验证器，发现其判断的是视觉合理性而非点击正确性，在相似图标上尤其失效；随后用「看似合理但错误」的负样本重训 2B 验证器，并加入 correctness-gated 修正层。",
+      "relevance_reason": "直接关联多模态推理中的视觉证据筛选与验证/停止决策：其探针揭示的 plausibility shortcut 可供核查 LVR 内部状态是否也只保留显眼却错误的视觉线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:13:11.945471+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

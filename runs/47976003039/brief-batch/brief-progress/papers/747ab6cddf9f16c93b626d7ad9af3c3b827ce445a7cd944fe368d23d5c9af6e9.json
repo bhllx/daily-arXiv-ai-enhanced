@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06640",
+  "input_sha256": "20fdaa844391a07b7d50b1242967136d57f29fa3b53ecc00731ae3f18189f916",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:20:13.901689+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2021,
+        "output_tokens": 583,
+        "total_tokens": 2604,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 368
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06640",
+    "title": "Differentiation-Fourier Duality:Frequency-Resident Training for Fourier Neural Operators",
+    "authors": [
+      "Xinyang Wen"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.DC",
+      "cs.PF"
+    ],
+    "comment": "21 pages, 4 figures, 10 tables",
+    "summary": "Fourier neural operators (FNOs) are a standard tool for learning surrogates of partial differential equations, yet training them is limited by GPU memory and memory bandwidth rather than arithmetic. Every spectral layer moves several full-resolution tensors through high-bandwidth memory (HBM), and automatic differentiation keeps full-resolution activations of every layer until the backward pass. We observe that the gradient of a truncated spectral layer is itself a truncated spectral computation: the adjoint of the truncated real DFT is the truncated inverse DFT and vice versa, up to a diagonal Hermitian weight on the retained modes. The backward pass can therefore stay in the truncated spectrum and leave it only inside tiles held in on-chip memory. We build DFD on this observation: fused GPU kernels in which the truncated transforms are FP16 matrix products on Tensor Cores, the forward and backward passes share the same tiled transforms, only truncated spectra and layer inputs are stored, and spatial pre-activations are recomputed tile by tile on chip. On the nine 2D datasets of The Well, on A100 and H200 GPUs, DFD is 2.4-3.5x faster than the neuraloperator library. Frequency residency and the fused adjoint backward make the Fourier layers 1.54-1.58x faster than the same transforms under automatic differentiation and cut the memory they keep for the backward pass from 7.1 to 4.2 activation sizes. On four stacked Fourier layers at $1024^2$, a DFD training step is 16x faster with 22x less memory than FP32 PyTorch; fusion accounts for 2.5x of the time and 6x of the memory. With head-only checkpointing, DFD trains the full model 2.3-3.3x faster than neuraloperator in FP32 with 3.5-3.8x less memory, and fits 3.4-3.8x larger batches. On 2D Navier-Stokes, DFD matches the final test error of FP32 training to within 0.2% on three seeds and reaches it 3.7x sooner in wall-clock time.",
+    "abs": "http://arxiv.org/abs/2612.06640v1",
+    "pdf": "https://arxiv.org/pdf/2612.06640v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出 DFD：利用截断实 DFT 与其伴随互为截断逆 DFT 的性质，使 FNO 训练的前向与反向都停留在截断频谱域，并以融合 GPU kernel 分块计算，减少 HBM 访存与反向激活存储，从而加速 PDE 代理模型训练。",
+      "relevance_reason": "「状态保持在截断频谱域、只存紧凑频谱与层输入、按块重算空间激活」的表示与计算组织方式，可能为 LVR 中低维 latent 工作区的存储与反向传播提供可核查的工程线索，但其本身不研究视觉或多模态推理。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:20:13.901689+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

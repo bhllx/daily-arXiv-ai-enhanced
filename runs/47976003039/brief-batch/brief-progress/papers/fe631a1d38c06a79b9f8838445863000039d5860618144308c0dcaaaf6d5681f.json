@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07792",
+  "input_sha256": "2522c5630583ff38fad55112fbf58760829046ecf707db53903883eb05981954",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:08:13.075455+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1915,
+        "output_tokens": 726,
+        "total_tokens": 2641,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 503
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07792",
+    "title": "HaarSAE: A Concept Is a Neighbourhood, Not an Atom",
+    "authors": [
+      "Andrzej Bedychaj",
+      "Adam Wróbel",
+      "Łukasz Struski",
+      "Marek Śmieja",
+      "Marcin Kurdziel",
+      "Jacek Tabor"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "Accepted to AAAI-27 (Main Technical Track). Including supplementary material. Code: https://github.com/gmum/HaarSAE",
+    "summary": "Sparse autoencoders (SAEs) report which dictionary atoms are active as a flat list of indices. Visual concepts, however, are often carried by neighbourhoods of correlated atoms, so two images of the same concept can activate disjoint index sets. We show that the dictionary of a flat top-$k$ SAE can be organised during training into a fixed binary tree with semantic locality, at negligible reconstruction cost and without altering the forward pass, decoder, sparsity rule, or inference code. HaarSAE identifies atoms with the leaves of the tree and adds a single Haar-wavelet proximity loss between the post-ReLU activation profiles of sibling atoms. The weight of this loss is reverse-annealed, strong early in training and exactly zero at the end. The final objective is therefore plain reconstruction, so any surviving structure is a property of the learned dictionary rather than a test-time constraint. On ImageNet ViT features, HaarSAE matches the flat baseline ($Δ$FVU $\\approx 0.001$) while grouping atoms into compact tree regions whose nearby atoms are semantically related. Downstream, co-active atoms within a subtree jointly carry class evidence. Subtree-aggregated features retain almost all class information, ablating one active subtree damages classification more than ablating the same number of random atoms, and two images of a class agree on subtrees far more than on individual leaves. A multi-seed control shows that what the training adds over merely reordering a flat SAE into correlation clusters is the semantic alignment of these neighbourhoods, which we propose as a natural unit for interpretation and probing.",
+    "abs": "http://arxiv.org/abs/2612.07792v1",
+    "pdf": "https://arxiv.org/pdf/2612.07792v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "HaarSAE 在 flat top-k SAE 训练中加入兄弟原子激活间的 Haar 小波近邻损失（权重反向退火至零），把字典原子组织成语义局部性的固定二叉树；在 ImageNet ViT 特征上重建几乎无损，且子树级聚合保留大部分类别信息、消融单个子树比消融同等数量随机原子更损伤分类。",
+      "relevance_reason": "其「概念是邻域而非单个原子」的字典组织与子树聚合，可能为核查 LVR 内部视觉状态是否以共激活邻域携带任务必要信息提供探针与消融单位，属可借鉴线索而非已验证的推理期机制。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:08:13.075455+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

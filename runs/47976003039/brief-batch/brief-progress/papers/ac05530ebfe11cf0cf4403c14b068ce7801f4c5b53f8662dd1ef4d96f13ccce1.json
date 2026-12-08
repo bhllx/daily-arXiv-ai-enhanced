@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07596",
+  "input_sha256": "1d99f03ad434cdf1d70a8c10c79c18a75b7851a79c54b60372808872ea7913d8",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:10:06.032356+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1790,
+        "output_tokens": 734,
+        "total_tokens": 2524,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 527
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07596",
+    "title": "MOST: Model Merging via Orthogonal Space Transformation",
+    "authors": [
+      "Hongbo Chen",
+      "Zhekai Du",
+      "Zhifei Liao",
+      "Fengling Li",
+      "Jingjing Li"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "16 pages, 5 figures, including appendices A-D",
+    "summary": "The proliferation of parameter-efficient fine-tuning (PEFT) methods has made it practical to maintain large collections of task-specific adapters built on a shared backbone. Model merging offers a training-free approach to combining these adapters into a unified model, but is frequently hindered by task interference among weight updates. Existing methods operate on task updates in a task-agnostic space without questioning whether it is well-suited for merging. We argue that the choice of merging space is itself a critical but overlooked factor in merging quality. To this end, we introduce Merging via Orthogonal Space Transformation (MOST), which optimizes the merging space by minimizing a novel element-wise overlap objective over orthogonal transformations, encouraging each position in the transformed space to be dominated by at most one task. We solve this objective via Riemannian gradient descent on the orthogonal group. This procedure applies to weight updates produced by any PEFT method without modification. Sparsification and merging are then performed in this optimized space before inverting the transformation. Extensive experiments demonstrate that MOST outperforms existing model merging methods in aggregate performance across multiple benchmarks and tasks.",
+    "abs": "http://arxiv.org/abs/2612.07596v1",
+    "pdf": "https://arxiv.org/pdf/2612.07596v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文研究 PEFT adapter 的模型合并问题，提出先在正交变换后的空间中最小化一种逐元素重叠目标（用正交群上的黎曼梯度下降求解），再做稀疏化与合并，以缓解任务间权重更新的干扰。",
+      "relevance_reason": "「用正交变换使每个位置至多由一个任务主导」的解耦目标，可能可供核查是否能用于分离 latent 推理状态中不同功能或假设的贡献、或合并多任务 VLM 适配器；但该方法完全在权重空间且无推理期状态，与 LVR 主线联系较远。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:10:06.032356+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

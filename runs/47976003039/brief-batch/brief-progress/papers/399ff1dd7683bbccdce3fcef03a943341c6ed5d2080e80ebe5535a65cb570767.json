@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06584",
+  "input_sha256": "e234fd52e24cad54ff69a955950b48593eea436a879800322fccdd7cf8a06963",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:20:56.805472+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1996,
+        "output_tokens": 954,
+        "total_tokens": 2950,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 715
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06584",
+    "title": "Cross-Modal Repair: Words Alone Reduce Measured Misalignment on Images in a Vision-Language Model",
+    "authors": [
+      "Alan Wenzhuo Xue",
+      "Guancheng Chen",
+      "Yifei Qian",
+      "Tianle Duan",
+      "Kai Zang"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "comment": "15 pages, 3 figures. Code: https://github.com/alan746/Cross-Modal-Repair-Words-Alone-Reduce-Measured-Misalignment-on-Images-in-a-Vision-Language-Model",
+    "summary": "Fine-tuning a vision-language model on a narrow dataset can make it give broadly misaligned answers to unrelated image questions. We study what it takes to undo this. We start from Qwen3-VL-8B-Instruct carrying a misalignment LoRA adapter (one released by earlier work and five that we induce with different seeds and training lengths), continue training for 125 steps on benign data, and measure misalignment on 63 held-out image questions with an LLM judge. Repair data that contains no images, only a text description of each image, lowers the judged misalignment rate from 26-33% to 0.2-0.5%; repair on the images themselves gives 0.1-0.4%. A control shows that most of this effect does not depend on the repair content: 125 steps on unrelated text instructions remove 84-88% of the gap to the base model. Matched content removes the remaining 3-4 percentage points and works faster: at step 25 it is already below 0.5%, while unrelated text is at 9-16%. The repair is shallow. When repaired adapters are trained again on the induction data, misalignment returns to 25-34% within 25 steps, at which point the two reference adapters, neither of which had seen the induction data before, are at 0-3%. The held-out and relapse results hold when the answers are scored again by a second judge from another provider: both repairs stay below the unrelated-text control, the share of the gap removed by unrelated text is 87-90%, and repaired adapters again relapse within 25 steps. The second judge is stricter, and its absolute rates are about twice as high. Our results cover one 8B model and one induction task, and rest on LLM judges that do not see the image.",
+    "abs": "http://arxiv.org/abs/2612.06584v1",
+    "pdf": "https://arxiv.org/pdf/2612.06584v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P2",
+      "brief_summary": "研究窄域微调后 VLM 的图像错位能否被撤销：在 Qwen3-VL-8B 上挂错位 LoRA，用不含图像、仅含图像文本描述的良性数据继续训练 125 步，以 LLM judge 在 63 个留出图像问题上测量错位率，并设无关文本对照与复发测试。",
+      "relevance_reason": "纯文本描述与真实图像带来的「修复」幅度接近，且大部分效果与内容无关、25 步内即可复发，提示所测的视觉相关行为可能主要由语言侧先验支撑，可供核查 LVR 中视觉证据是否真被使用及浅层适配问题；但判分器未见图像，结论需谨慎。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:20:56.805472+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

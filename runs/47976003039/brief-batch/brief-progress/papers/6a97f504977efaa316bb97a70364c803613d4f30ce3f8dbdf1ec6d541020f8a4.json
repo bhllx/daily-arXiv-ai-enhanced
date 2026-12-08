@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06332",
+  "input_sha256": "283230415fc28e85aa0b12bbdf0fa30e6d531aa70f93c13cfb75f246048ffde9",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:23:01.425819+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1842,
+        "output_tokens": 540,
+        "total_tokens": 2382,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 297
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06332",
+    "title": "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding",
+    "authors": [
+      "Zezhen Ding",
+      "Zean Han",
+      "Ruihan Lin",
+      "Jiheng Zhang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "13 pages, 4 figures",
+    "summary": "Autoregressive large language model decoding advances one token per target-model step, leaving little parallel work within each request. Speculative decoding improves utilization by drafting multiple future tokens and verifying them together. However, the situation changes in large batches. Vanilla decoding already provides substantial parallelism across requests. Longer drafts then add work to the shared verification pass, while their marginal benefit becomes smaller. This makes draft-length selection a batch-level cost-reward tradeoff rather than an independent per-request choice. This work introduces \\textbf{\\textsc{CoRe-Draft}}, a cost-reward framework for draft length routing in batched speculative decoding. At each verification iteration, \\textsc{CoRe-Draft} estimates the latency of each candidate batch action from workload features, and estimates each request's expected token progress from the draft model's token probabilities. It then solves a fractional optimization problem that chooses draft lengths for all active requests, jointly deciding both the size of the verification workload and its allocation across the batch. End-to-end evaluations across multiple target models and diverse datasets show that \\textsc{CoRe-Draft} improves over a fixed 16-token draft-length policy on average for all target models at batch size 32, with \\(12.2\\%\\)--\\(44.6\\%\\) throughput gains.",
+    "abs": "http://arxiv.org/abs/2612.06332v1",
+    "pdf": "https://arxiv.org/pdf/2612.06332v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 CoRe-Draft，一个面向批量投机解码的草稿长度路由成本-收益框架：每次验证迭代用负载特征估计各候选批次动作的时延，用草稿模型 token 概率估计各请求的期望进展，再解一个分数优化问题，联合决定验证负载规模与其在批次内的分配；在 batch size 32 下相对固定 16-token 策略取得 12.2%–44.6% 吞吐提升。",
+      "relevance_reason": "其按请求估计边际收益并联合分配验证计算的做法，可能为 LVR 中动态计算预算分配与「何时继续思考/停止」的决策提供参考线索，但草稿长度选择与 latent 推理状态本身无直接关联，迁移可行性仍需核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:23:01.425819+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

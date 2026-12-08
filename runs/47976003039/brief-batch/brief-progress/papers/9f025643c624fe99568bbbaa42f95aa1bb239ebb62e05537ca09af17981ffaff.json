@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06572",
+  "input_sha256": "8d376a4804750329d90a22cd8be2085ecb73cca3b32fed5a04aaca6e1a0d49d8",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:21:01.795967+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1910,
+        "output_tokens": 656,
+        "total_tokens": 2566,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 436
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06572",
+    "title": "Pair-Decoupled Rotary Position Embeddings: Resolving Cross-Image Phase Collisions and 2D Collapse in Vision-Language Models",
+    "authors": [
+      "Rishabh Patil"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Accepted at the AAAI 2027 Workshop on Geometric and Spatial Reasoning in Vision-Language Models (GSR-VLM). 10 pages, 5 figures",
+    "summary": "Multimodal Rotary Position Embeddings assign one static coordinate vector to each token before self-attention. On integer patch grids, this per-token map cannot jointly preserve shift-invariant planar intra-image offsets, prevent cross-image spatial phase collisions, and keep sequence position growth independent of image resolution. Resetting spatial coordinates per image (MRoPE-I and HoPE) induces strong cross-image attention collisions at matching patch locations, whereas flattening intra-image grids (Pure-1D, Circle-RoPE, and Vanilla-1D) degrades gridline-free matrix lookup on pretrained Vision-Language Models by over 60 percentage points. We introduce Span-Scoped Pair-Decoupled RoPE (PD-RoPE), a block-structured per-pair rotary operator applying spatial-temporal offsets within each visual span and scalar entity timestamps advancing by +1 per image across spans and text. Under atomic visual prefill, PD-RoPE preserves exact 1x KV-cache memory and zero decode overhead, while our single-pass fused Triton kernel beats compiled FlexAttention on multi-image prefill and runs within 6% to 14% of FlashAttention-2 on 8:1 grouped-query attention. Across multi-seed pure-text LLM grafts, PD-RoPE-LTA and PD-RoPE+ match VideoRoPE and M-RoPE-Interleaved inside the trained window at 14x cursor compression and outperform unscaled baselines once rotary positions overflow the trained horizon.",
+    "abs": "http://arxiv.org/abs/2612.06572v1",
+    "pdf": "https://arxiv.org/pdf/2612.06572v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文剖析多模态 RoPE 的每 token 静态坐标困境：逐图重置空间坐标会引发跨图像同位置相位碰撞，展平二维网格则严重破坏预训练 VLM 的矩阵查找；据此提出按视觉片段分块的成对解耦 RoPE（PD-RoPE），并给出保持 1x KV-cache、零解码开销的融合 Triton 实现。",
+      "relevance_reason": "不直接研究 latent 推理，但其对位置编码、跨图像注意力碰撞与 KV-cache 结构的分析，可供核查多图情境下 latent 视觉状态的位置表示、缓存组织及位置溢出对长度泛化的影响。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:21:01.795967+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07124",
+  "input_sha256": "c77ed00b8002676c34bd1852756bbdbb930feb80a49156681ec1f5150fe2e476",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:14:39.634714+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1879,
+        "output_tokens": 595,
+        "total_tokens": 2474,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 383
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07124",
+    "title": "ReMind: Selective Memory Access for Streaming Video Understanding",
+    "authors": [
+      "Yi Lu",
+      "Yutong Feng",
+      "Tong Bu",
+      "Zhebo Wang",
+      "Zhaofei Yu",
+      "Ge Li"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Streaming video understanding requires vision-language models (VLMs) to interpret continuous video streams in real time, answering queries about both the current scene and past events. Existing methods focus on retaining richer historical memory, but unconditionally feeding it to VLM context causes two forms of interference: unnecessary history degrades real-time perception when recent frames already suffice, and irrelevant content amongst retrieved frames obscures key evidence when past recall is needed. Inspired by selective attention and working memory mechanisms in human cognition, we propose ReMind, a selective memory access framework that decides whether history is needed and which recalled observations to use. When recent observations suffice, ReMind answers directly; otherwise, it retrieves candidates from multimodal episodic memory, selects query-relevant historical frames, and assembles them with event captions and intact recent observations into a compact working memory for answering. As a prototype to validate this workflow, the base ReMind uses a single frozen VLM to execute all stages in a generative manner. To accelerate query routing and evidence selection, ReMind-J introduces Jev for direct routing and parallel frame selection. Experiments on OVO-Bench and StreamingBench across three VLM backbones demonstrate enhanced real-time perception and historical tracing capability, with ablations confirming the benefits of both adaptive routing and post-retrieval selection. On OVO-Bench with Qwen3-VL-8B, ReMind-J achieves an approximately $4\\times$ speedup over generative ReMind with comparable accuracy, while its fine-tuned variant, ReMind-JS, reaches 78.50% Overall accuracy at lower mean answer latency than the baseline.",
+    "abs": "http://arxiv.org/abs/2612.07124v1",
+    "pdf": "https://arxiv.org/pdf/2612.07124v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "提出 ReMind 选择性记忆访问框架：先判断近期观测是否足够，不足时从多模态情节记忆中检索并按查询筛选相关历史帧，与事件描述和完整近期帧组装成紧凑工作记忆；ReMind-J/J-S 用专门模块加速路由与并行帧选择。",
+      "relevance_reason": "其「是否需要历史」的自适应路由与检索后证据筛选，直接对应 LOOK/STOP 决策、视觉证据筛选和工作记忆组织；但状态以帧拼接与文本生成承载而非 latent，需核查该门控与选择机制能否迁移到 latent 推理的计算分配与证据获取。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:14:39.634714+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

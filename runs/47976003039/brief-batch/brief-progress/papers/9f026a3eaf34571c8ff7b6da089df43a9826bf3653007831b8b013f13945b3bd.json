@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06804",
+  "input_sha256": "2dad07c5efe89e9d48c54cfe51bc6ae54251cdc16a41ebb0db9c538040bfc7b4",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:18:07.174015+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2006,
+        "output_tokens": 401,
+        "total_tokens": 2407,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 212
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06804",
+    "title": "Faster Mask-Aware Label Assignment for YOLO Instance Segmentation without Changing a Single Bit",
+    "authors": [
+      "Hao-Ting Lee"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.PF"
+    ],
+    "comment": "15 pages, 12 tables, 2 algorithms. Code and logs: https://github.com/darkstar1227/bit-exact-mask-assigner",
+    "summary": "Mask-aware label assignment in Ultralytics YOLO decodes and compares predicted masks, creating large temporaries. We describe a crop-window method with bit-identical output to the original on the same hardware and software stack. It preserves the operands, shape and chunking of the logit matrix product. It uses exact counts after thresholding and cropping, restricted to box windows or computed by a dense route when needed. The supported domain requires boolean ground-truth masks and grids of at most 2^24 pixels. Grid coordinates must be exactly representable in the box data type, and autocasting must be disabled outside CUDA. Other inputs use the original method. Synthetic timings use an RTX 5080 at 640 px and batch 8 with automatic mixed precision. Large calls take 5.6 ms versus 7.8 ms for the current Ultralytics implementation and 12.8 ms for the original. Small calls take 2.0 versus 6.1 and 9.9 ms, respectively. The peak allocation increase for large calls falls from 780 to 553 MiB relative to the current implementation. The equality claim does not extend across machines. GB10 tests find no mismatches in 615 suite runs and 1680 adversarial calls. An earlier chunking scheme failed 33 of 90 cancellation-prone CUDA tests. Replayed Common Objects in Context (COCO) calls from yolo26n-seg at this setting take 1.88 ms versus 3.42 ms for the current implementation and 5.33 ms for the original. Three-epoch fine-tuning matches metrics and checkpoint tensors. A separate upstream implementation on SpaceNet 7 reduces replay time from 7.59 to 3.12 ms, with identical outputs, losses and checkpoints. Every route uses five host synchronizations per call. At 224 px, batch 8 with automatic mixed precision, small calls take 1.175 times as long as the current implementation.",
+    "abs": "http://arxiv.org/abs/2612.06804v1",
+    "pdf": "https://arxiv.org/pdf/2612.06804v1",
+    "AI": {
+      "category": "EXCLUDE",
+      "priority": "NONE",
+      "brief_summary": "该文针对 Ultralytics YOLO 实例分割中的 mask-aware label assignment，提出基于裁剪窗口的等价计算路径，在保持输出逐比特一致的前提下降低时间与显存峰值，并在 COCO、SpaceNet 7 上验证速度与训练等价性。",
+      "relevance_reason": "属检测/分割标签分配的底层算子与显存优化，不涉及内部推理状态、视觉证据筛选或停止决策，也未给出可供 LVR 借鉴的状态或监督机制线索，故排除。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:18:07.174015+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,92 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.07395",
+  "input_sha256": "15ad0e8b3f394cec14adb756f31b80464a61e5294ccbac3ff868c417a6394e59",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:12:05.773705+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1900,
+        "output_tokens": 712,
+        "total_tokens": 2612,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 460
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.07395",
+    "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+    "authors": [
+      "Xunhao Lai",
+      "Vito Zhang",
+      "Yufeng Yang",
+      "Weiqi Xu",
+      "Xiaoyu He",
+      "Xiaolong Li",
+      "Yanxi Wu",
+      "Haichao Zhu",
+      "Qingliang Zhang",
+      "Da Chen",
+      "Zihang Ma",
+      "Xingyi Han",
+      "Yulong Ao",
+      "Songquan Zhu",
+      "Jinkai Hu",
+      "Zhaowu Pan",
+      "Zekun Li",
+      "Jiayao Li",
+      "Ziyao Ren",
+      "Simin Xiong",
+      "Jingkai Zhou",
+      "Haohai Sun",
+      "Pengyu Zhao"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": "52 pages, 29 figures",
+    "summary": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.",
+    "abs": "http://arxiv.org/abs/2612.07395v1",
+    "pdf": "https://arxiv.org/pdf/2612.07395v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 MSA2，一种与 GPU 硬件特性协同设计的稀疏注意力：主分支用共享 KV 的 MQA 扩大 query 头数与头维以提升算术强度，索引分支以低精度矩阵乘与 max 归约对块打分并用可学习 softmax pooling 压缩 key，配合两层 lookahead 将索引与 KV 加载移出关键路径，同时给出稀疏注意力、Top-k 与 KL 损失的高效 kernel 及上下文并行训练系统。",
+      "relevance_reason": "该文的块级稀疏选择与可学习索引器压缩可能是「视觉证据筛选」与长视觉上下文下 KV 成本控制的借鉴线索，lookahead 索引也或可供核查「预测式状态选择」的可行性，但原文未涉及多模态推理，联系需较多迁移核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:12:05.773705+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

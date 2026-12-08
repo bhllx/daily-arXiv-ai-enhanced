@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.06486",
+  "input_sha256": "6968d27dd46d9c61887af617fd02fb6a6ae426d75b7949359466dc0677770ebf",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-08T03:21:51.702657+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1941,
+        "output_tokens": 713,
+        "total_tokens": 2654,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 463
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.06486",
+    "title": "MemCWM: Memory for Revisits in Code World Models",
+    "authors": [
+      "Duy Le Dinh Anh",
+      "Tingting Liao",
+      "Dequan Yang",
+      "Xuezhi Liang",
+      "Guangyi Liu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "27 pages, 13 figures, 21 tables. Project page: https://leduy99.github.io/MemCWM Code: https://github.com/leduy99/MemCWM",
+    "summary": "A code world model keeps its world as code and renders it with a video model through a proxy of depth and semantic classes. Structure persists in the code, but appearance exists only in the frames the renderer generated, and the renderer sees only a few seconds of them: when the camera returns to a facade, the proxy says where it is, but not what it looked like. A code world model needs no estimated geometry to remember: the proxy gives depth for every pixel, and the camera is part of the state. MemCWM lifts each pixel of the frame being rendered with its proxy depth, projects it into keyframes the renderer generated, and keeps the colour where a keyframe saw the same surface. The result is written into the reference channel the renderer already reads: no added attention tokens, no trainable module, no per-scene optimization. A revisit gate shows memory only on surfaces that have left the recent past or are now seen from much farther. We build it into a causal, four-step renderer on LTX-2.3 and render CARLA-Revisit with ground truth for both visits. There, memory lowers the renderer's LPIPS to its own first visits from .542 to .474 at 8% extra cost and keeps it closer to ground truth than every runnable baseline. Reading memory through the coarse proxy does nearly as well as through exact depth, and memory does better than doubling the renderer's history at about a seventh of the extra time. Back at the start of a walk round a block, memory restores the close view the renderer drew two minutes earlier, which its recent, distant views of the place could not keep.",
+    "abs": "http://arxiv.org/abs/2612.06486v1",
+    "pdf": "https://arxiv.org/pdf/2612.06486v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "MemCWM 在 code world model 中为「重访」加入记忆：用代理深度把待渲染像素投影到历史关键帧并取回颜色，写入渲染器已有的 reference 通道，并用重访门控只在表面离开近期视野或视角变化较大时启用；在 LTX-2.3 因果渲染器与 CARLA-Revisit 上把 LPIPS 从 .542 降到 .474，额外开销约 8%。",
+      "relevance_reason": "其「以粗糙深度代理检索历史帧、并按时间与视角距离门控记忆注入」的做法，可能为 LVR 中视觉证据的保留与筛选、何时调用历史状态提供可核查线索；但该工作属视频世界模型渲染，未涉及 latent 推理状态本身。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-08T03:21:51.702657+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}
