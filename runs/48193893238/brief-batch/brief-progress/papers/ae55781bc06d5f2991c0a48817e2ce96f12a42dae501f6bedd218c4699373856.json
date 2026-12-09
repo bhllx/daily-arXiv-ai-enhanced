@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09092",
+  "input_sha256": "7a62e579eef4f99dbc5aa5c980bf8b8be2d390546df9edad3ee27694b5e080b7",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:40:50.837407+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1960,
+        "output_tokens": 624,
+        "total_tokens": 2584,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 414
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09092",
+    "title": "Emptying Input Columns at a Fixed Weight Count: A Pre-Specified Placebo Test in Pruned Transformer Encoders",
+    "authors": [
+      "Vishwaksena V. Dingari",
+      "Anthony J. Scriffignano",
+      "Narahara C. Dingari"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "26 pages, 2 figures. Code, registration texts and per-run data in the ancillary files",
+    "summary": "Recent work treats input columns that a pruner empties, so that no kept weight reads the input (\"channel corruption\"), as harmful and designs pruning scores to avoid them. We test a narrow form of this claim at a fixed kept-weight count per matrix. One MNLI checkpoint each of DistilBERT, BERT and RoBERTa was pruned to 50-70% sparsity by magnitude or Wanda scores and repaired so that no row or column was empty. An isolate arm then emptied a random 5% of each matrix's input columns, and a placebo removed as many approximately score-matched weights elsewhere; both had a short recovery (96 optimizer steps). Under a rule fixed in a self-timestamped registration (all deviations reported), 8 of 18 model-selector-sparsity configurations had a mean harm above 1 accuracy point with a 95% interval above zero, but no lower bound exceeded 1. An exploratory follow-up showed that the contrast is a bundle: on attention-output and feed-forward-output matrices, emptying a column also strands the upstream row that writes it, about 2% of the kept weights. Reallocating that budget cut the mean harm from 0.98 to 0.17 points, in an arm without its own placebo. A second exploratory follow-up, registered after both studies, applied the arms only to the query, key, value and feed-forward input matrices, where nothing is stranded: averaged over each model's configurations, emptying the chosen columns rather than leaving each its top weight changed accuracy by less than 0.5 points in every model, with no consistent sign; all three estimates were positive, but no interval excluded zero. Because equal kept counts can hide unequal usable counts, we recommend that pruning controls report kept weights in units read by no weight or by one.",
+    "abs": "http://arxiv.org/abs/2612.09092v1",
+    "pdf": "https://arxiv.org/pdf/2612.09092v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "在固定保留权重数量的前提下，对 DistilBERT、BERT、RoBERTa 的 MNLI checkpoint 做幅度或 Wanda 剪枝，用预注册的 placebo 对照检验「清空输入列」是否真比等量删除其他权重更有害，并进一步拆解出上游行被闲置这一混杂因素。",
+      "relevance_reason": "其「固定预算＋预注册安慰剂对照＋偏差拆解」的因果归因设计，可能为检验 latent 内容是否被答案实际使用、以及消融实验中贡献分配的对照设置提供评价思路，可供核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:40:50.837407+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

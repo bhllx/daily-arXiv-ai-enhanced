@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11019",
+  "input_sha256": "87368999107c35edf0327851390a0eddebd71294230e7717e5395072de263614",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:22:15.909419+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1828,
+        "output_tokens": 491,
+        "total_tokens": 2319,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 276
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11019",
+    "title": "CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring",
+    "authors": [
+      "Wenkai Chen",
+      "Tianshu Li",
+      "Wenyong Huang",
+      "Yichun Yin",
+      "Lifeng Shang",
+      "Chengwei Qin"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": null,
+    "summary": "Standard LLM agent evaluation relies on costly live rollouts that primarily capture coarse-grained agentic capabilities and are impractical for unadapted base models. Recent work replaces rollouts with static trajectory scoring via next-token prediction, yet still struggles with fine-grained capability diagnosis and evaluation efficiency. To bridge this gap, we introduce Capability-Aware Trajectory Scoring (CATS), a zero-rollout framework for efficient, fine-grained capability diagnosis across both instruction-tuned and base models. CATS localizes distinct capability spans offline in verified teacher trajectories, projects them onto each candidate model's tokens, and aggregates their next-token rank signals to quantify each capability. To bound prefill cost and improve efficiency, CATS employs span-anchored \\emph{First-$k$} selection to evaluate the union of each capability's earliest $k$ evidence turns, scoring roughly one-tenth of turns while preserving diagnostic fidelity. On multi-turn agent tasks, CATS recovers the exact rollout ranking of seven cross-family instruction-tuned models and aligns closely across ten capabilities (macro Spearman $ρ= 0.975$), cutting total evaluation compute by over $30\\times$. Across pre-training base checkpoints, it tracks capability-specific emergence and predicts downstream agentic potential, supporting practical pre-rollout screening.",
+    "abs": "http://arxiv.org/abs/2612.11019v1",
+    "pdf": "https://arxiv.org/pdf/2612.11019v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 CATS 零 rollout 评测框架：在已验证教师轨迹上离线定位各能力对应的片段，映射到候选模型 token 上并以 next-token rank 聚合量化能力，同时用 First-k 选段降低 prefill 开销，在文本多轮 agent 任务上复现 rollout 排序并大幅减少评测算力。",
+      "relevance_reason": "其「片段级能力定位＋按 token 排名打分＋稀疏选段」流程可供核查是否能迁移到 VLM 推理轨迹中，用于在不做完整生成的情况下诊断某类推理（如证据获取或停止）对应片段是否被模型有效使用。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:22:15.909419+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

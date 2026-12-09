@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08138",
+  "input_sha256": "d89b13e0d837853c8d035e528f885fe482940dd392d3deed610e3c89dee8d78c",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:52:13.958834+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2042,
+        "output_tokens": 535,
+        "total_tokens": 2577,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 296
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08138",
+    "title": "Why Looking Again Works: A Causal Audit of Training-Free Visual Tool Use",
+    "authors": [
+      "Aidan Andrews"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": "40 pages, 5 figures, 12 tables. Code, preregistrations, locks and analyses: https://github.com/aidanandrews22/why-looking-again-works",
+    "summary": "Letting a vision-language model crop the image and look again often raises its accuracy, but a tool call changes more than the pixels: the model writes a query, may get text back, and takes an extra turn. Some audits of trained tool-use agents find the returned pixels largely redundant. We ask what carries the gain in a training-free pipeline, where a planner VLM asks a separate grounding model for a region and gets the crop back, and then why. Our method is frozen replay: the planner's history up to its tool call is fixed, and only what the tool returns changes. All hypotheses and primary analyses were preregistered.\n  On 85 held-out V* attribute questions, the crop raised a Gemma-4-31B planner from 0.53, with the full image returned again, to 0.79; a shifted crop and a black image gave no gain over answering directly. A replication on ZoomBench and TreeBench (1,181 items) with three planners and two grounders finds the same on ZoomBench: the crop's pixels beat the full image by 7-17 points for every planner, while the planner's call text and the grounder's text add nothing. In checks added after these results, replaying Qwen3.8's short pre-call reasoning adds no accuracy, and a non-Qwen grounder keeps the gain but shrinks it to 4-5 points. On TreeBench the effect is small and not established.\n  Study 3 splits the crop's ZoomBench gain into a pointer, clutter removal, compaction (the target filling the frame) and pixel information. In every arm, compaction is the largest share: the same pixel information, enlarged to fill the frame, recovers 7-15 points. The crop's extra detail adds nothing, and raising Gemma's visual budget fourfold does not shrink the gap. Inside Qwen2.5-VL-7B, isolating or steering the language model's attention to the target does little, while target tokens encoded without their surround add 3.6-4.8 points over shifted ones, which points to the vision encoder.",
+    "abs": "http://arxiv.org/abs/2612.08138v1",
+    "pdf": "https://arxiv.org/pdf/2612.08138v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P0",
+      "brief_summary": "用「冻结回放」对无训练的视觉工具调用做因果审计：固定 planner 调用前的历史，只改变工具返回内容，在 V*、ZoomBench、TreeBench 上把「再裁一次再看」的增益分解为指针、去杂乱、紧凑化（目标填满画面）与像素信息四项，并进一步用注意力隔离和编码器分析定位来源。",
+      "relevance_reason": "直接针对 LOOK 类视觉证据调用的收益来源，结论是增益主要来自目标放大填满画面的紧凑化而非新增视觉细节，放大视觉预算也不缩小差距且线索指向视觉编码器，这对「视觉细节保留于内部状态」的假设构成可能的反例，值得优先核对其实验设置与推广边界。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:52:13.958834+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

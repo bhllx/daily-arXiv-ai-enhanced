@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08794",
+  "input_sha256": "82de7cc648c4458c4abdb07ac10200ca3224154df195fde90930fe36ef8884b0",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:44:14.767686+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1887,
+        "output_tokens": 687,
+        "total_tokens": 2574,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 463
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08794",
+    "title": "The Canvas Reads the Tail: Diagnosing and Fixing Stopping in Masked-Diffusion VLMs for Table-to-LaTeX",
+    "authors": [
+      "Qingtao Xia",
+      "Siyao Cheng",
+      "Jiahua Bao",
+      "Jie Liu"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.CL"
+    ],
+    "comment": "14 pages, 8 figures, 11 tables",
+    "summary": "Masked-diffusion vision-language models generate responses within a preallocated canvas of mask tokens, making termination sensitive to the available generation space. We investigate this sensitivity in table-to-LaTeX generation with LLaDA-V and identify the padding-tail distribution used during supervised fine-tuning as a major factor. A strong canvas-dependent bias in predicted termination is already present before the first denoising step. Across 300 validation tables, the descriptive canvas readout slope decreases from 0.86 for LLaDA-V without task-specific fine-tuning to 0.31 with short-tail fine-tuning and 0.04 with long-tail fine-tuning. We introduce Canvas-Decoupled Tail (CDT), a simple data-preparation recipe that randomizes the padding extent without modifying the model architecture or decoding algorithm. Across three training seeds, CDT improves TEDS-Struct by an average of 33.4 points over a short-tail baseline (38.4, 31.0 and 30.9 per seed), approaching the performance of the original model given the oracle answer length. An oracle-length intervention recovers 31.6 of the 35.7 points associated with long-tail training. A capped long-tail variant also improves TEDS-Struct by 39.6 points on 1,000 tables from two additional data sources. Despite improved termination, multi-row header flattening (22% to 92% across long-tail seeds) and substantial seed variance persist, separating length-related generation failures from structural recognition errors.",
+    "abs": "http://arxiv.org/abs/2612.08794v1",
+    "pdf": "https://arxiv.org/pdf/2612.08794v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "论文研究 masked-diffusion VLM（LLaDA-V）在预分配 mask 画布上生成 table-to-LaTeX 时终止预测对 padding 尾部分布的敏感性，指出 SFT 的尾部长度分布是主因，并提出随机化 padding 长度的数据准备方法 CDT，在不改架构与解码的前提下缓解长度相关的生成失败。",
+      "relevance_reason": "直接触及 STOP 决策与长度泛化：论文显示终止偏置在首个去噪步之前即由画布读出决定，并可通过监督尾部分布改变，为核查停止信号是否可由内部状态读出、以及结构识别错误与长度失败如何分离提供了具体度量与线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:44:14.767686+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

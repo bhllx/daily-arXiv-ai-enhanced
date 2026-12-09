@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08388",
+  "input_sha256": "8b966f00703a8c6525ef04db5473b37b5fdd27cf2699c63070b8d9f687a9c4cd",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:49:04.990292+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1778,
+        "output_tokens": 675,
+        "total_tokens": 2453,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 458
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08388",
+    "title": "Muon can fail silently on small blocks",
+    "authors": [
+      "Jinhua Wang",
+      "Leo Brunswic",
+      "Biswa Sengupta"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": null,
+    "summary": "We identify silent failures of the Muon optimizer on small blocks, such as single attention heads or experts; these failures can pose as architectural effects. Muon orthogonalizes each update with a few polynomial steps, often in bfloat16, and on small blocks rounding can exceed the iteration's safety margin and make it diverge. Unguarded, the iteration failed in 6 of 8 pre-registered runs of a hybrid linear-attention model with per-head blocks. Half of the failed runs ended with a normal loss: normalized queries and keys can hide a blown-up block. No pre-registered run with a more precise fp16 iteration or a slightly wider margin failed. In our runs, Muon on whole matrices removed the failure from attention heads, whose blocks then merge into one large matrix, but not from experts, which stay small. Orthogonalizing a layer's expert output matrices jointly did not make failures detectably rarer in a pre-registered test. One such failure made our architecture search wrongly conclude that a linear-attention layer needs a lower bound on its decay; we give a checklist against such failures.",
+    "abs": "http://arxiv.org/abs/2612.08388v1",
+    "pdf": "https://arxiv.org/pdf/2612.08388v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "该论文报告 Muon 优化器在小块（单个注意力头或专家）上会因 bfloat16 舍入超出迭代安全边际而静默发散，且部分失败运行仍呈现正常 loss；作者比较 fp16、更宽安全边际与整矩阵/联合正交化等设置，并给出排查清单。",
+      "relevance_reason": "与 LVR 机制无直接关系，但其「数值失败伪装成架构效应、污染架构搜索结论」的现象可供核查：若在按头/按专家划分的 latent 模块上训练，类似静默失败可能被误读为表示或推理设计的优劣。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:49:04.990292+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

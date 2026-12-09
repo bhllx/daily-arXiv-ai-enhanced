@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08012",
+  "input_sha256": "1743580a5b300c7355fea7f89aa49efceebc052a1df586af475ea026fb00bbdb",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:53:26.977107+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2005,
+        "output_tokens": 779,
+        "total_tokens": 2784,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 549
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08012",
+    "title": "State Tokens for Learning Agents: Steering Values After Training",
+    "authors": [
+      "Baris Kanber"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "25 pages, 7 figures. Code and all result data: https://github.com/bariskanber/state_tokens",
+    "summary": "State tokens are special tokens whose semantics are propositions about the model's relation to the task - epistemic (ABSTAIN: unanswerable-for-me), evaluative (CARE: another party's welfare is at stake), or parametric (a value dial k) - fixed by constructed supervision: the truth condition is experimenter-controlled, not estimated from text. In a toy environment where every hidden quantity is known, we show sparse preference tuning (pairs on the ~20% of games where experts disagree) is unanchored: badly off in level (k*=4.7 where 0.5 was specified; r=0.50) and improved by label corruption. In nonlinear worlds it is safe but broken: most harm-avoidant, matching the intended expert on only 36% of decisions (explicit: 97%). The same objective with dense supervision calibrates like cloning (r=0.96): in this controlled setting, supervision coverage, rather than the objective's form, separates calibrated values from unanchored ones - and sparse tuning silently destroys an audit readout on the same pipeline (97% to 50%, reporting stakes everywhere). What coverage cannot buy is control after training: one state-conditioned model tracks its dial at inference (r=0.96), steering harm from 77% to 2-9% without retraining, retaining a partial steering lever under optimization pressure, and reporting a stake readout verifiable against ground truth (99.7% in distribution; 31% on out-of-distribution stakes). A DistilBERT bridge on the same text-rendered games replicates the core mechanisms: a learned dial token steers at inference (r=0.92), more precisely than a matched text instruction (r=0.71); the coverage law replicates; and a naive audit reads its own conditioning token until the report channel is separated from the control channel. We claim nothing about phenomenal experience, transfer beyond this bridge, or solved safety problems. Code and results: https://github.com/bariskanber/state_tokens",
+    "abs": "http://arxiv.org/abs/2612.08012v1",
+    "pdf": "https://arxiv.org/pdf/2612.08012v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出「state tokens」——用实验者构造的监督固定真值条件，编码 ABSTAIN、CARE、值刻度 k 等关于模型与任务关系的命题；在隐藏量已知的玩具环境与 DistilBERT 文本桥接上比较稀疏与稠密偏好监督对价值校准、审计读数的影响，并检验训练后推理期状态条件控制。",
+      "relevance_reason": "其状态条件 token 可在推理期被调节、并可与真值对照审计，加上「监督覆盖度而非目标形式决定校准」及控制通道与报告通道分离的观察，可能为核查 LVR 中 latent 状态是否被真正使用、监督信号如何塑造状态语义提供线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:53:26.977107+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

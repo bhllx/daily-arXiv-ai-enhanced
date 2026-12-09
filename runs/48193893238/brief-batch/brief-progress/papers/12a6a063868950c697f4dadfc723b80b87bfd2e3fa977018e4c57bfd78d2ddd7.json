@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08480",
+  "input_sha256": "8011034d47993b18b525db6ad32dc778359a493e1af52f3c758af0e1d52d5fae",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:47:25.719221+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1838,
+        "output_tokens": 654,
+        "total_tokens": 2492,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 413
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08480",
+    "title": "SN-Bridge: Stabilizing Off-Policy LLM Reinforcement Learning via Joint Self-Normalization",
+    "authors": [
+      "Zehua Liu"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "comment": null,
+    "summary": "Decoupled asynchronous reinforcement learning for large language models separates rollout engines from distributed learners, introducing policy staleness, training--inference mismatch from differing engines and low-bit quantization, and discrete expert routing divergence in Mixture-of-Experts (MoE) models. Existing off-policy stabilizers trade stability against target alignment: importance sampling targets the learner policy but produces heavy-tailed ratios requiring proximal recomputation and clipping, whereas additive score centering preserves unit weights and baseline-shift invariance but anchors updates to the stale rollout policy. Analyzing weighted-and-centered logit updates, we show that exact baseline-shift invariance holds if and only if the multiplicative weight and additive baseline are locked by one nonnegative measure---explaining clipped-IS drift and why scale-normalized bounded weights require rollout information beyond a single scalar probability. We introduce Self-Normalized Shadow Bridge (\\texttt{SN-Bridge}), which draws $M$ i.i.d.\\ shadow tokens alongside each emitted token and jointly self-normalizes bridge weights and the empirical baseline over the resulting exchangeable set. For every finite $M$, \\texttt{SN-Bridge} is the exact logit gradient of a sampled-selection objective, simultaneously yielding zero baseline-shift drift, bounded per-token logit updates, and loss-path log-partition cancellation without full-vocabulary softmax or loss-side backward TP collectives.",
+    "abs": "http://arxiv.org/abs/2612.08480v1",
+    "pdf": "https://arxiv.org/pdf/2612.08480v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文从带权与中心化的 logit 更新出发，证明基线平移不变性需要乘性权重与加性基线由同一非负测度锁定，并提出 SN-Bridge：为每个输出 token 采样 M 个 shadow token，在可交换集合上联合自归一化桥权重与经验基线，从而同时获得零基线漂移、有界单 token logit 更新且无需全词表 softmax，用于稳定异步离策略 LLM 强化学习。",
+      "relevance_reason": "与视觉推理无直接关联，但其针对陈旧 rollout 策略的自归一化重要性权重与有界更新，可供核查 LVR 在缓存或异步生成 latent 轨迹做 RL 训练时的离策略校正、贡献分配与训练稳定性问题。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:47:25.719221+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

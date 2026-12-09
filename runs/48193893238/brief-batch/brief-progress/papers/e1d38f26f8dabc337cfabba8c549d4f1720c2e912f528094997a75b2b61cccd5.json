@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11048",
+  "input_sha256": "1ac3f0df13eef86123672c1b8e305d9c9eaeebd9b897ddae3f44d10658db17af",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:22:04.708704+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1911,
+        "output_tokens": 744,
+        "total_tokens": 2655,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 560
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11048",
+    "title": "Contrastive Influence Score for Improving Midtraining on Multimodal Understanding",
+    "authors": [
+      "Siyu Chen",
+      "James",
+      "Auden",
+      "Steveyves",
+      "Yonglong Tian"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "26 pages. Code: https://github.com/FFishy-git/hy_influence_VLM",
+    "summary": "Multimodal midtraining extends a pretrained checkpoint with further image, video and audio data. Influence-based selection ranks training samples by how closely their gradients align with a reference gradient on high-quality held-out data. Applying this approach to multimodal midtraining raises two challenges: reference gradients are biased by side information such as media, prompts and answer formats, and score levels differ across task categories, so global ranking distorts the data composition. We address these challenges with contrastive influence scoring and bucketed filtering. For each reference sample, we construct a corrupted answer with the same media, prompt and format. Subtracting the corrupted-answer gradient from the correct-answer gradient cancels their shared bias. Under the paper's assumptions, this contrastive reference is proportional to the negative gradient of the two-answer Group Relative Policy Optimization (GRPO) objective, so high-scoring training samples imitate a GRPO update. Bucketed filtering ranks samples within each task category and retains the same share of each bucket's model-input tokens. The contrastive reference changes score correlations with judged correctness from negative to positive across all six multimodal domains; ranking within buckets further improves agreement while preserving the data composition. We apply the filter to image data during midtraining of the mixture-of-experts model MM-35B-A3B. Across 20 image benchmarks, the fitted unfiltered learning curve requires about 1.7 times as many updates to match the filtered run's performance at 60 updates. On the dense model MM-8B, keeping the top half and top quarter yields about 4% and 9% lower image benchmark perplexity, respectively.",
+    "abs": "http://arxiv.org/abs/2612.11048v1",
+    "pdf": "https://arxiv.org/pdf/2612.11048v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出对比影响分数与分桶过滤：用同一媒体、提示和格式构造错误答案梯度以抵消共享偏置，再按任务类别分桶筛选多模态 midtraining 样本，并在 MoE 与 dense 模型上验证。",
+      "relevance_reason": "其基于梯度的样本贡献排序与对照去偏思路，可能为 LVR 轨迹训练中的数据筛选和贡献分配提供可核查线索，但论文本身未涉及 latent 推理状态或推理期机制。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:22:04.708704+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

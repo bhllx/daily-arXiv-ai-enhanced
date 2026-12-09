@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10927",
+  "input_sha256": "7f2041f87ea814d66b6c66e4e3587c85d93b37c077a78f9e58d85333eef3fa14",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:23:22.615428+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1944,
+        "output_tokens": 986,
+        "total_tokens": 2930,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 768
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10927",
+    "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
+    "authors": [
+      "Yanxi Xu",
+      "Geng-Ming Jiang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "38 pages, 4 figures. Revised and extended version of the preprint previously deposited on Zenodo (DOI: 10.5281/zenodo.24791768)",
+    "summary": "Staged pretraining changes the data mixture at known boundaries, but the optimizer's momentum still summarizes the previous mixture. We study what this stale momentum does under Muon when a data source is removed. Its share of the update input decays geometrically, but its effect on the update lasts far longer: ten updates after a web-to-Python switch at width 2048 the stale part is about a third of the input yet changes the update by about the update's full norm, whereas under normalization alone its effect would stay at its input share. In our main configuration Muon also forgets the removed web text more than AdamW at equal progress on code. We trace the persistence to Muon's orthogonalization: finite Newton-Schulz iteration saturates the response to strong stale directions, so the stale contribution stays long while the stale input shrinks, and a proposition for orthogonal blocks makes the linear and saturated regimes precise. Interventions support this account. In four models, shrinking the stored momentum is much weaker than shrinking its contribution to the update, and a pre-registered counterfactual that changes only how fast the stale contribution's length decays recovers about 60% of the benefit of clearing. In practice, clearing only Muon's matrix momentum at the switch, a known zero-cost operation, lowers endpoint web loss by about 0.13 nats per token without hurting code loss and holds on public checkpoints from 360M to 7B parameters, most clearly when a source is removed completely. Automatic detection of the switch failed, so the remedy applies at known boundaries. The main claims rest on pre-registered tests; Appendix A lists every registered decision, including the failed ones.",
+    "abs": "http://arxiv.org/abs/2612.10927v1",
+    "pdf": "https://arxiv.org/pdf/2612.10927v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "研究分阶段预训练在已知边界切换数据源时，Muon 残留的旧数据动量如何持续影响更新：量化其衰减、用正交化的线性与饱和区解释持久性，并通过清空矩阵动量等干预加以验证，显示在切换点清零可降低 web loss。",
+      "relevance_reason": "把动量视为跨阶段携带的陈旧状态，并明确区分「状态存量」与「对更新的贡献」、用反事实改变衰减速度来评估干预，这一视角可能为 latent 推理状态残留影响的诊断与边界处重置提供可供核查的类比框架，但原文不涉及视觉或多模态推理。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:23:22.615428+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

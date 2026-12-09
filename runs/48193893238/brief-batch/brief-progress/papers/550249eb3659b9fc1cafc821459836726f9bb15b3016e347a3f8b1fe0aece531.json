@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09152",
+  "input_sha256": "49862a715064da25058511d7fe8702ad675ef69648ee4e20cda7f34434bd6610",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:40:14.183843+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1869,
+        "output_tokens": 638,
+        "total_tokens": 2507,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 449
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09152",
+    "title": "LoopHR: Efficient High-Resolution Image Generation via Detail-Aware Loop Allocation",
+    "authors": [
+      "Chao Liu",
+      "Yinhan Zhang",
+      "Yi He",
+      "Yue Ma",
+      "Anyi Rao",
+      "Yeying Jin"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "High-resolution text-to-image generation aims to synthesize images far beyond the training resolution of a diffusion model from a text prompt alone. Existing training-free methods either run a large backbone on the whole canvas, which leaves its trained token grid and pays quadratic attention at the target size, or fuse predictions over native-resolution windows. The latter keeps every call native, yet suffers from layout inconsistency, because each window sees only its own crop, and content-blind computation, because a clear sky and dense texture receive the same network depth. We observe that a higher resolution mostly adds detail to a fixed layout, and that a lower-resolution image already shows where this detail is needed, which suits a looped transformer: its shared blocks can run a different number of times per window, and extra loops refine texture rather than layout. We thus present LoopHR, a training-free sampler that generates high-resolution images with a compact frozen Looped-DiT, keeping every network call at its native resolution. To resolve layout inconsistency, a time-aligned reference trajectory supplies a shared composition through a resolution cascade, and decaying low-pass guidance holds the windows to it early in sampling while leaving the high frequencies free later. To resolve content-blind computation, detail-aware loop allocation lets flat windows follow the reference and gives the full depth only to windows whose loops have not converged. On Aesthetic-4K, LoopHR achieves a lower Patch-FID at 4K than training-free methods built on FLUX and SDXL backbones over ten times larger, while running faster with less memory.",
+    "abs": "http://arxiv.org/abs/2612.09152v1",
+    "pdf": "https://arxiv.org/pdf/2612.09152v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 LoopHR，一种免训练的高分辨率文生图采样器：用紧凑的冻结 Looped-DiT 在原生分辨率窗口上生成，以时间对齐的参考轨迹和衰减低通引导保持整体布局，并按各窗口循环是否收敛来分配计算深度。",
+      "relevance_reason": "其「按循环收敛程度分配深度」的机制可供核查 LVR 中循环计算与动态停止／计算分配的成本控制线索，但其针对图像生成，未涉及视觉推理状态或证据使用。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:40:14.183843+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10995",
+  "input_sha256": "eb5d444ee20a2ff2e012f422f0231f4aba7517c52bb9d4c3069a5fa7192f535a",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:22:37.063065+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1822,
+        "output_tokens": 627,
+        "total_tokens": 2449,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 423
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10995",
+    "title": "One Model, Every Size: Training-Free Compression with Weight Tiles as Random Points",
+    "authors": [
+      "Haoyi Yang",
+      "Simon Kohaut",
+      "Devendra Singh Dhami",
+      "Kristian Kersting"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "comment": "22 pages, 5 figures, 15 tables",
+    "summary": "Foundation models are released in only a few sizes per family, while deployment budgets vary continuously. We show that a single pretrained model can be compressed without any training to a continuum of sizes whose quality tracks the natively trained models of its family. TileWeaver cuts every linear layer into small weight tiles, keeps the most important ones and replaces each remaining tile with a pointer to its nearest neighbour in a large pool of candidates. The method rests on one observation: trained weight tiles behave like independent Gaussian points, so the replacement error depends only on the number of candidates. A sufficiently large pool of candidate tiles therefore makes every replacement cheap, and the fraction of kept tiles sets the model size continuously. The pool can be the kept tiles themselves or be generated from a seed; the generated pool is at least as good in perplexity, stores nothing, and lets one stored model serve every size. Across diverse model families, scales and architectures, varying the target size traces smooth curves over a wide range of sizes. At equal memory, the compressed models come close to or exceed the smaller natively trained models of the family and outperform training-free structured compression methods by a wide margin. With dedicated GPU kernels, they can be executed efficiently from the compact format.",
+    "abs": "http://arxiv.org/abs/2612.10995v1",
+    "pdf": "https://arxiv.org/pdf/2612.10995v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 TileWeaver：将线性层权重切成小 tile，保留重要 tile，其余用指向候选池中最近邻的指针替代；基于「训练后 tile 近似独立高斯点、替换误差仅取决于候选数」的观察，实现免训练、连续可调尺寸的压缩。",
+      "relevance_reason": "与 LVR 主线无直接关系，但其「大候选池 + 最近邻指针」的免训练离散化与误差随池规模变化的分析，可能可供核查 latent 状态/缓存离散化与压缩时的码本规模、信息保真权衡。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:22:37.063065+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

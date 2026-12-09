@@ -1,0 +1,79 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08704",
+  "input_sha256": "b22f9e021d392b3d55cdd443e94e03ba0f88e69db405b9fa125529ba8dd05378",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:45:00.432852+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1898,
+        "output_tokens": 541,
+        "total_tokens": 2439,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 334
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08704",
+    "title": "RouteUp: Routing-Aligned Upcycling of Diffusion Transformers into Mixture-of-Experts Models for Visual Generation",
+    "authors": [
+      "Chengyan Deng",
+      "Song Fei",
+      "Jianhong Han",
+      "Wei Li",
+      "Yushuai Song",
+      "Jin Ding",
+      "Dingning Liu",
+      "Haowei Ren",
+      "Xue Zhou",
+      "Jie Hu",
+      "Wenming Yang",
+      "Li Yu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Diffusion Transformers (DiTs) lead visual generation, but scaling dense DiTs raises computational cost along with capacity. Mixture-of-Experts (MoE) decouples capacity from computation, yet training generative MoEs from scratch is costly, making upcycling dense DiTs attractive. Whether a DiT can be upcycled at its original activated FFN width to match a long-trained dense model with few continued training steps remains underexplored. We find that the training-sampling mismatch flips expert assignments, causing larger velocity prediction deviations in the MoE than in the dense model, which we term routing exposure bias. To address both challenges, we propose RouteUp. It first upcycles the DiT via Function-Preserving Grouped Conversion, which splits each dense FFN into a shared expert and groups of replicated slices, one selected per group, matching the dense activated width and reproducing its output at initialization. Building on this, Cross-State Routing Alignment counters routing exposure bias by aligning rollout-state routing with confident reference-state decisions. However, its gains fade later in training, so we introduce Staggered Expert Untying, which delays independent specialization of one group to sustain these gains. On ImageNet $256\\times256$, RouteUp outperforms continued dense training, from-scratch MoEs, and prior upcycling methods across SiT-S/B/L, reaching dense-level FID on SiT-B with about $10\\times$ fewer continued steps. We also improve text-to-image generation on two architectures, PixArt-$Σ$ and i1-1B. We will release the code and model weights after acceptance.",
+    "abs": "http://arxiv.org/abs/2612.08704v1",
+    "pdf": "https://arxiv.org/pdf/2612.08704v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该论文研究如何将稠密 DiT 在保持原激活宽度下转换为 MoE，提出保持函数不变的分组转换、跨状态路由对齐以纠正「路由暴露偏差」，以及错峰专家解绑，并在 ImageNet 与文生图任务上验证。",
+      "relevance_reason": "其「路由暴露偏差」——训练与采样状态不一致导致专家分配翻转——以及用参考状态路由对齐 rollout 状态的做法，可能可供核查 LVR 中动态计算或 THINK/STOP 决策在训练与推理状态间的分配稳定性问题，但需较多迁移判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:45:00.432852+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

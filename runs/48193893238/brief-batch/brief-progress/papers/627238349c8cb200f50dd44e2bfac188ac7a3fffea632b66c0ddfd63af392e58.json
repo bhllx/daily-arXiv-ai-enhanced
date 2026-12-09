@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09934",
+  "input_sha256": "3a62f6225851c5f8ab1394c38735521c334468be2c7812f9f715482e1d6aca2b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:33:32.413956+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1898,
+        "output_tokens": 199,
+        "total_tokens": 2097,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 42
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09934",
+    "title": "MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment",
+    "authors": [
+      "Yunfeng Wu",
+      "Liwei Xu",
+      "Zihao He",
+      "Songhua Liu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "We propose Ascend-H3, a full-stack acceleration framework for MiniMax-H3 on NPU, involving sparse kernel designs, generation pipelines, parallelism strategies, etc. First, Video Sparse Attention (VSA) accelerates attention on GPU through dynamic block selection, but its GPU-oriented tiling yields scattered KV accesses and fragmented tiles on Ascend NPUs, limiting Cube utilization. To address these drawbacks, we redesign the VSA kernel to process selected KV blocks in groups and pack fragmented blocks into dense tiles suited to the NPU's Cube units. Second, we identify a trade-off in conventional coarse-to-fine generation: mild refinement can preserve the draft's layout while failing to recover fine structures that native high-resolution generation can produce, whereas stronger refinement can disrupt the original composition. We argue that a self-contained coarse layout is necessary for the refinement stage to recover high-resolution detail with only fine-grained corrections. To bring the best of both worlds, we therefore propose (1) cross-resolution distribution-matching distillation to improve coarse layouts under the guidance of a native high-resolution teacher, and (2) a Bezier-inspired refinement mechanism that restores fine details while preserving the draft's composition. Moreover, we improve inference efficiency through device-count-aware communication scheduling, layer pruning, quantization, and AdaLN precomputation. Experiments on a single Ascend 910B NPU show that Ascend-H3 achieves 24.7x and 66.3x speedups over MiniMax-H3 for 124- and 345-frame videos, respectively. Ascend-H3 also runs on a Huawei smartphone NPU and outperforms recent state-of-the-art baselines in generation quality.",
+    "abs": "http://arxiv.org/abs/2612.09934v1",
+    "pdf": "https://arxiv.org/pdf/2612.09934v1",
+    "AI": {
+      "category": "EXCLUDE",
+      "priority": "NONE",
+      "brief_summary": "面向 MiniMax-H3 视频生成模型在昇腾 NPU 上的部署加速，重构稀疏注意力 kernel、粗到精生成流程、并行与量化等工程优化。",
+      "relevance_reason": "属于视频生成的推理系统优化，未涉及多模态推理状态表示、证据获取或停止决策，也无状态更新与监督方面的可借鉴线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:33:32.413956+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

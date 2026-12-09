@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09540",
+  "input_sha256": "a0026393988eb2599c0cf237f4e35afa1f18cbaf33715ec9b6ac62b2a3056e00",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:37:00.517417+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1854,
+        "output_tokens": 509,
+        "total_tokens": 2363,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 296
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09540",
+    "title": "A Crop Is a Camera Change: Auditing Preprocessing-Induced Geometry Drift in Feed-Forward 3D Reconstruction",
+    "authors": [
+      "Tingshuo Zhang",
+      "Yibo Liu",
+      "Shukai Zhang",
+      "Jinshen He"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.GR"
+    ],
+    "comment": "Accepted to 3DV 2027. 8 pages, 3 figures, 5 tables. Supplementary material included as an ancillary file",
+    "summary": "AI systems can now take a handful of photos of a scene and work out where each photo was taken from and what the scene looks like in 3D. Before the photos reach such a system, they are routinely cropped or resized to fit its input. This seems harmless, but it is not: cropping a photo changes its geometry, as if it had been taken with a different camera. We test whether two leading systems account for this. They handle centered crops well, but when each photo is cropped off-center at a different position, their estimate of which way each camera is pointing becomes 3-5 degrees less accurate. The cause is where the picture sits in the frame, not the content that was cut away: keeping every pixel and only shifting the picture makes the errors even larger. To measure this fairly, we build a simple procedure that records every crop and compares the results in the original photo's coordinates. The fix is equally simple: undoing the recorded crop before the photos go into the system recovers most of the lost camera accuracy, without retraining. Comparing the system's answers under different crops also reveals when it has gone wrong, without knowing the correct answer. In short, a crop is a camera change and should be treated as one.",
+    "abs": "http://arxiv.org/abs/2612.09540v1",
+    "pdf": "https://arxiv.org/pdf/2612.09540v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文审计前馈 3D 重建系统在输入裁剪/缩放下的几何漂移，发现非中心裁剪会使相机朝向估计退化 3–5 度，并提出记录裁剪并在送入模型前撤销裁剪的无训练修正流程。",
+      "relevance_reason": "该工作本身不涉及 VLM 的 latent 推理，但「同一输入在变换下输出不一致即暴露错误、且无需真值」的自一致性检验，可能为 LVR 中视觉证据可靠性与答案是否真正使用视觉信息的诊断提供核查线索；同时提示预处理导致的内参/几何偏移可能污染视觉状态表征。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:37:00.517417+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

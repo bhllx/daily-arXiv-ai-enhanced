@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11630",
+  "input_sha256": "9d4346d0ae644bdb6862d4563a6a571fbe0424ea239c4b48bc10caf78d3c514d",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:16:09.769534+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2036,
+        "output_tokens": 575,
+        "total_tokens": 2611,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 374
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11630",
+    "title": "Certified Training Removes Low-Weight Failures of Neural Quantum Error Correction Decoders",
+    "authors": [
+      "Kazi Mahathir Rahman",
+      "Kazi Yeasir Arafat"
+    ],
+    "categories": [
+      "cs.LG",
+      "quant-ph"
+    ],
+    "comment": "47 pages, 10 figures. Code and data: https://github.com/ZynoTech-Intelligence/certified-qec-decoders",
+    "summary": "A surface code of distance d promises to correct every set of up to t = floor((d-1)/2) faults, which is why its logical error rate falls like p^(t+1). Neural decoders are judged by average error rates, which cannot show whether they keep this promise. We check it exactly: counting a fault as one mechanism of the circuit's detector error model, we enumerate every set of one and two faults. Under circuit-level noise, the graph neural network (GNN) decoders of Lange et al. fail on 27 of 1.4 million fault pairs at d=5 and on 8 of 18.1 million at d=7, and NVIDIA's pre-decoders fail on hundreds of pairs at d=5. In direct stratified simulation, this makes the d=7 GNN worse than matching below p ~ 2.4x10^-4, about four times below the noise of today's hardware, so the requirement is forward-looking. Attacks miss such failures: on the d=5 GNN, the best of seven searches finds 81% of the failing pairs. Certified training is adversarial training whose inner maximisation is exact enumeration and whose stopping rule is the certificate. It removed every pair failure of the GNN in 5 of 5 seeds at d=5 (the full guarantee) and 3 of 3 at d=7 (pairs only; triples are not certified), and of NVIDIA's pre-decoders in 3 of 4 runs (at up to 5.5% more held-out failures). Plain fine-tuning left 30 or more failing pairs in every completed seed. At d=7 the deployable fix is a lookup guard that provably handles every set of up to three faults: with it, the released GNN has 0.50 times matching's logical error rate at p = 2x10^-4 (95% interval 0.45 to 0.55), and pair-certified training lowers this slightly (0.46 to 0.47), significantly for some seeds only. Certified training is the fix when the network must stand alone.",
+    "abs": "http://arxiv.org/abs/2612.11630v1",
+    "pdf": "https://arxiv.org/pdf/2612.11630v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "该文精确枚举量子纠错电路的单个与两个故障组合，揭示GNN解码器在低权重故障对上的具体失败，并提出以精确枚举为内层最大化的「认证训练」及可证明的查找表守卫来消除这些失败。",
+      "relevance_reason": "「平均误差掩盖最坏情况失败」与把精确枚举当作内层对抗优化的做法，可能可供核查 latent 推理中失败模式枚举、最坏情况监督与停止判据的设计；但与视觉多模态推理相距较远，迁移价值需自行判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:16:09.769534+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

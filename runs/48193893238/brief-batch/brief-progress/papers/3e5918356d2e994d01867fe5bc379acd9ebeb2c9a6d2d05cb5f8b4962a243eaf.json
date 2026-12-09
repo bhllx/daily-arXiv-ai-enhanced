@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11252",
+  "input_sha256": "b992ee879f0b4f23e1f5ed36778c28d679f58c7dac5cd1c839006c70db037e30",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:19:54.946097+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1984,
+        "output_tokens": 571,
+        "total_tokens": 2555,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 362
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11252",
+    "title": "miniREM: a few-pass EM algorithm for Gaussian mixtures",
+    "authors": [
+      "Eyal Weiss"
+    ],
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "comment": "48 pages, 7 figures, 16 tables. Code, protocol and run records: https://github.com/eyal-weiss/minirem",
+    "summary": "Expectation-maximization (EM) for Gaussian mixtures reads the whole dataset at every iteration, and standard practice needs tens to hundreds of such passes. GPU implementations make each pass faster without reducing their number. However, online EM, the mini-batch alternative, is in no widely used library after a quarter of a century, because its batch and step sizes must be tuned per problem. We propose miniREM (mini-batch revival EM), which fits a diagonal Gaussian mixture in a few passes, whose number is its only setting. miniREM takes its batch and step sizes, unchanged, from the formulas of e-means, a few-pass replacement for k-means. Where e-means removes small clusters and reuses them to split large ones, miniREM removes a component and reuses it to split another only if the estimated gain in log-likelihood of the split exceeds the estimated cost of the removal. Both are computed from the responsibilities at no extra pass. We show that this cost approximates the loss of likelihood when the other components are held fixed and is not determined by the size of the component, so a rare component that alone explains some of the data is kept unless a split elsewhere gains more. We evaluate on embeddings with up to ten million rows and on classical benchmarks, all run only after method and protocol were fixed (one is a new setting of a dataset from the design). On them, miniREM reaches the held-out likelihood of exact EM at scikit-learn's stopping rule in two to five passes by the median over seeds, over ten times fewer than EM takes (up to ten passes when a confidence bound is required). On them, every existing method that we ran, including tuned online EM, is behind miniREM at equal passes. On the datasets used in the design, it needs up to twenty by the same median. miniREM supports diagonal covariances only and has no convergence guarantee. Code, protocol, and run records are public.",
+    "abs": "http://arxiv.org/abs/2612.11252v1",
+    "pdf": "https://arxiv.org/pdf/2612.11252v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "miniREM 提出少遍数的批量 EM：批量与步长直接取自 e-means 公式而免调参，并仅当估计的似然增益超过移除代价时才删除组件去分裂别处，从而在 2–5 遍内逼近精确 EM 的留出似然。",
+      "relevance_reason": "其免调参的在线责任度更新与「增益超过代价才改动结构」的准则，可能可供核查 LVR 中 latent 槽位分配、计算量投入与停止决策的类比线索，但方法与多模态推理无直接关系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:19:54.946097+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08130",
+  "input_sha256": "7d8d974d480a44a21a80409cf690ec514c69db7cc769930021b5cd7411920592",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:52:32.187842+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1810,
+        "output_tokens": 890,
+        "total_tokens": 2700,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 663
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08130",
+    "title": "LSLoRA: Leakage Suppression SVD-Based Low-Rank Adaptation for Reduced Forgetting",
+    "authors": [
+      "Alessio Quercia",
+      "Luca Scharr",
+      "Qin Wang",
+      "Arya Bangun",
+      "Ira Assent",
+      "Hanno Scharr"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Pre-training on general data and adapting to specific tasks is central to machine learning, but fine-tuning all parameters becomes increasingly costly as models grow. This motivates low-rank adaptation methods such as LoRA, which fine-tune a low-dimensional subspace of each weight matrix. Although SVD-based initialization of these subspaces has been widely studied, existing strategies are inconsistent, and forgetting can follow a U-shaped pattern when adapting from leading to minor singular vectors due to noise spilling into frozen components. In this work, we formally characterize this forgetting behavior as spectral leakage: unintended updates to components outside the selected adaptation subspace. We propose LSLoRA, a plug-and-play method for SVD-based LoRA that suppresses spectral leakage by constraining updates to a subspace constructed from orthonormal bases of the weight matrix. LSLoRA includes two suppression strategies: Zero Suppression (ZS) and Expected Forgetting Suppression (EFS). In a comprehensive empirical evaluation on a variety of Computer Vision tasks, LSLoRA maintains competitive target-task performance while substantially reducing forgetting on the original task, often by more than 60%, with only minor computational and memory overhead. Compared to competitors, it achieves superior performance-forgetting trade-offs.",
+    "abs": "http://arxiv.org/abs/2612.08130v1",
+    "pdf": "https://arxiv.org/pdf/2612.08130v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文把 SVD 式 LoRA 初始化中「更新溢出到所选子空间之外」的现象形式化为 spectral leakage，提出即插即用的 LSLoRA，用权重矩阵正交基构造适应子空间，并给出 Zero Suppression 与 Expected Forgetting Suppression 两种抑制策略，在多个 CV 任务上以较小计算与显存开销显著降低原任务遗忘。",
+      "relevance_reason": "该工作不涉及视觉推理或 latent 状态生成，但其「将参数更新限制在正交子空间、抑制泄漏以保留原有能力」的约束思路，可能可供核查用于 VLM 推理适配时保护视觉证据相关内部表示、避免更新破坏既有状态。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:52:32.187842+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11112",
+  "input_sha256": "bc148da068a7f01b151941aa3d523bb997aaeb5a0398bbb6e7616a931d1aaaff",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:21:23.438630+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1844,
+        "output_tokens": 991,
+        "total_tokens": 2835,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 740
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11112",
+    "title": "ActionTTT: Geometry-Grounded Test-Time Training for Driving Action Models",
+    "authors": [
+      "YiZhan Qu",
+      "Ziming Liu",
+      "Di Yang",
+      "Qinghong Sun",
+      "Leichen Wang",
+      "Hao Sun",
+      "Guangyu Gao",
+      "Junliang Xing"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "comment": null,
+    "summary": "Pretrained driving models, including end-to-end planners, vision-language-action models, and world action models, can generate ego trajectories that appear plausible yet conflict with the estimated obstacle geometry in a test scene. While trajectory-obstacle conflicts can be measured before execution without labels, obstacle penalties alone do not specify road-compliant, intent-preserving trajectory corrections. Existing test-time training methods often rely on indirect objectives rather than explicit geometric clearance feedback, and traditional test-time optimization can push trajectories off the road because it lacks scene priors. We propose ActionTTT, a geometry-driven test-time training framework that freezes the pretrained action model, retains its original decoder for a reference trajectory, and adds a lightweight TTT trajectory head on the backbone features. Crucially, offline training supervises the post-update trajectory with ground-truth driving examples by backpropagating through a single network parameter update, teaching the head how to translate geometric feedback into trajectory-scene-consistent corrections. For camera-only input, DepthTTT lifts 2D images to 3D metric obstacle points through a one-step depth-head update under odometry-scaled reprojection. PointAhead forecasts 4D time-indexed obstacle points, aligning geometric feedback with future waypoints and accounting for space vacated by moving traffic. On NAVSIM and Bench2Drive, ActionTTT reaches state-of-the-art performance and reduces closed-loop collisions.",
+    "abs": "http://arxiv.org/abs/2612.11112v1",
+    "pdf": "https://arxiv.org/pdf/2612.11112v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "面向驾驶动作模型提出 ActionTTT：冻结预训练模型并保留原解码器给出参考轨迹，在骨干特征上增加轻量 TTT 轨迹头，离线通过对「单步参数更新后」的轨迹施加真值监督来学习把几何反馈转成轨迹修正；相机输入下用 DepthTTT 一步深度头更新得到 3D 障碍点，并由 PointAhead 预测 4D 时序障碍点。",
+      "relevance_reason": "驾驶规划属较远领域，但其「以几何反馈触发单步状态更新，并反传训练更新后的输出」可能为 LVR 中 latent 状态更新的训练与监督提供线索，4D 时序障碍点与未来路点对齐也值得核查是否类似预测工作区中的证据筛选。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:21:23.438630+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

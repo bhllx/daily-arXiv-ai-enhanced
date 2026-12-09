@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08226",
+  "input_sha256": "b05aa58fcd209eecd5173a2e879f45b2404b13efcce620240f6197e0e062d7df",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:50:57.205495+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1994,
+        "output_tokens": 537,
+        "total_tokens": 2531,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 309
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08226",
+    "title": "SlipWM: A Transmission-Aware World Model for Robotic Colonoscopy",
+    "authors": [
+      "Tuan-Anh Le",
+      "Anh Mai Vu",
+      "Son Thai Ly",
+      "Vishal M. Patel",
+      "Farshid Alambeigi",
+      "Hien Van Nguyen"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.RO"
+    ],
+    "comment": "27 pages, 9 figures; main paper 12 pages including references, supplementary material from page 13",
+    "summary": "A world model can follow a command faithfully and still be wrong about a flexible robot: between the motor that pushes the insertion tube of an endoscope and the camera at its tip lies a hidden transmission state, such as roller slip, shaft buckling or tip contact, that decides whether a push moves the tip at all. We study this problem on a public robotic colonoscopy dataset that records commands, motor encoders, endoscopic video and an electromagnetically (EM) tracked tip, and use the tracker as physical ground truth for what each command did. In 21% of the seconds in which the robot pushes at full command, the tip moves less than 2 mm while the motor turns at its usual speed. We propose SlipWM, a world model that infers the hidden state from a few seconds of optical flow, encoders and commands, and samples the future in two stages with diffusion: first the image motion the camera will see, then the tip trajectory given it. Because its first stage needs no tracker, it adapts to a new acquisition set from episodes without EM; when stalls are rare in training and no such episodes exist, slip augmentation, counterfactual stalls made from recorded pushes, supplies the missing regime. Used as a virtual sensor that needs no tip tracker at deployment, it predicts stalls one second ahead on held-out episodes with an AUC of 0.93 (0.88 for new stalls), ahead of a classifier with the same encoder and of optical-flow and privileged EM baselines. Models trained on acquisition sets in which stalls are rare predict tip advance for most stalls in other sets; a fine-tuned 4B-parameter video world model does so for 76% of them with the EM history as input and 86% without it. With episodes of the new sets without EM, SlipWM predicts advance for 29% of the stalls, against 43% for the video model, and raises the stall AUC on held-out episodes of these sets from 0.82 to 0.92.",
+    "abs": "http://arxiv.org/abs/2612.08226v1",
+    "pdf": "https://arxiv.org/pdf/2612.08226v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文研究机器人结肠镜中隐藏传动状态（滚轮滑移、轴屈曲、尖端接触）导致指令与实际尖端位移脱节的问题，基于公开数据集提出 SlipWM，用数秒光学流、编码器与指令推断该隐藏状态，并以扩散两阶段采样先预测相机可见的图像运动、再预测尖端轨迹，兼作无需电磁跟踪的虚拟传感器。",
+      "relevance_reason": "其「从视觉流推断不可观测内部状态并据此预测未来」与 LVR 中潜在状态承载证据、分阶段生成状态的做法概念相通，但任务是机器人控制而非多模态推理，可供核查如何类比视觉证据筛选与信度/停滞判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:50:57.205495+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

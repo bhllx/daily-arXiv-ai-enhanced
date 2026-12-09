@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09643",
+  "input_sha256": "b45de5c4e404b16c2d6d55dcfd6f7c3018d908f50673caa085be7bd8907bcc0a",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:35:58.591749+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1828,
+        "output_tokens": 420,
+        "total_tokens": 2248,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 204
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09643",
+    "title": "DuoRAE: Bridging Semantics and Reconstruction for Image Generation",
+    "authors": [
+      "Shawn Chen",
+      "Wyhao Gao",
+      "Jasper Sham",
+      "Mingzhe Zheng",
+      "Dongyang Jin",
+      "Chuanfu Shen",
+      "Ryan Xu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Representation autoencoders (RAEs) train generators in the feature space of frozen pretrained encoders, but semantic features may not retain the fine-grained details needed for faithful reconstruction. Most prior methods draw these details from intermediate layers of the same encoder, whose pretraining objective does not involve pixel reconstruction. We introduce DuoRAE, which supplements frozen DINOv3 features with features from a frozen MAE encoder pretrained to reconstruct masked pixels. To address the generation degradation caused by directly fusing MAE features, Residual-Capped Fusion (RCF) retrieves them through cross-attention and bounds the resulting update relative to the DINOv3 features, and Relation Matching (RM) aligns the fused latent with their coarse spatial relations. The fused latent keeps the shape of the DINOv3 features, so the generator architecture is unchanged. On ImageNet-256, DuoRAE reduces rFID from 0.299 to 0.168 relative to RAEv2 and improves guided gFID from 1.060 to 1.012. For text-to-image generation, it improves GenEval, DPG-Bench, and GenAI-Bench over RAEv2 before and after supervised fine-tuning, raising post-fine-tuning GenEval from 84.86 to 88.68.",
+    "abs": "http://arxiv.org/abs/2612.09643v1",
+    "pdf": "https://arxiv.org/pdf/2612.09643v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "DuoRAE 在冻结 DINOv3 特征的基础上，借助冻结 MAE 编码器补充重建所需的细节，提出 Residual-Capped Fusion 通过 cross-attention 取回 MAE 特征并限制其相对 DINOv3 的更新幅度，另用 Relation Matching 对齐粗粒度空间关系，用于图像生成。",
+      "relevance_reason": "虽属图像生成、非 VLM 推理，但其「语义 latent 中受限幅度地注入细粒度重建特征并保持空间关系」的做法，可供核查 LVR 内部状态如何在保留任务语义的同时不丢失视觉细节、避免旁路信息坍缩。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:35:58.591749+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

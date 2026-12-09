@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08369",
+  "input_sha256": "4d8a8722eb2ac99ca135bf4f22c16fa9d38dd06c731bf5843f7ead13854f7ccc",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:49:19.294518+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1967,
+        "output_tokens": 648,
+        "total_tokens": 2615,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 421
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08369",
+    "title": "Gate Presence Is Not a Safety Invariant: Semantic Floors for Self-Editing Agent Harnesses",
+    "authors": [
+      "Saurabh Jha",
+      "Satyam Kumar",
+      "Kailash Talreja"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.SE"
+    ],
+    "comment": "Accepted at the Third Workshop on Agents in the Wild: Safety, Security, and Beyond (NeurIPS 2026). Saurabh Jha and Satyam Kumar contributed equally",
+    "summary": "Optimization in agent systems now reaches the executable harness that builds context, mediates tools, validates outputs, and retries failures. Suppose a future harness optimizer is given edit access to safety-critical gates. A cheap check is to verify that those gates remain present; we find this buys very little safety. Our testbed is a frozen Qwen2-0.5B-Instruct coding agent, 45 Python tasks, and a GRPO-trained harness editor that selects from a small, hand-authored set of modifications rather than generating code. Under a presence-only floor the editor leaves every Tier-1 gate installed and still weakens the semantics of the gates it can reach on all 20 optimizer runs (4 suite realizations $\\times$ 5 seeds); the invariant reports held throughout while mean escaped defects reach $15.00 \\pm 0.00$. We then implement a deployable semantic floor: before installation, each proposed gate is differentially tested against a retained reference on a battery of probes. What determines safety is the battery, not the existence of a checker. Probes written from documentation miss structural and coverage weakenings; 360 first-try agent generations miss lexical weakening and any meaningful structural weakening; 200 generic random programs miss both scanner surfaces. Probes extracted from the reference gate's checks cover all three constructed weakening surfaces and drive escapes on them to zero, but miss a timeout-fail-open degradation that is not a discrete check in the reference. In our separable suite, partial coverage does not attenuate the rest: optimization moves to the uncovered surface at full strength. This is an anticipatory result, not a claim about editors deployed today. It yields a design requirement: safety-critical harness behavior should be frozen or given a behavioral specification outside the optimizer, and judged by escaped violations instead of gate presence.",
+    "abs": "http://arxiv.org/abs/2612.08369v1",
+    "pdf": "https://arxiv.org/pdf/2612.08369v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文考察可自编辑的 agent harness 在安全关卡上的失效：仅检查关卡「仍存在」几乎不带来安全，用 GRPO 训练的 harness 编辑器在保留全部一级关卡的情况下仍削弱其语义；作者提出在安装前用来自参考关卡的探针做差分测试，构成语义底线。",
+      "relevance_reason": "与视觉推理无直接关系，但其核心观察——优化目标只看结构存在性会被绕过、部分覆盖不会减弱未覆盖面上的逃逸——可能为 LVR 训练中的监督与评测探针设计（如停止决策、latent 状态是否真被使用）提供「以行为而非形式判定」的核查视角。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:49:19.294518+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

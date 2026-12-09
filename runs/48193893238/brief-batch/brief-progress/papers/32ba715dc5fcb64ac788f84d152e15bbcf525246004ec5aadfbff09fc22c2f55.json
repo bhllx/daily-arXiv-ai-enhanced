@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08174",
+  "input_sha256": "e8dc46385a94c70f775ba192aadb84e506853ae1c91f0c35de32e37fa722e871",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:51:25.951348+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1965,
+        "output_tokens": 759,
+        "total_tokens": 2724,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 517
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08174",
+    "title": "CoFE: Advancing Visual Document Understanding with Coarse-plus-Fine Encoding in Multimodal Large Language Models",
+    "authors": [
+      "Jiaxin Duan",
+      "Shuai Zhao",
+      "Dian Jiao",
+      "Jiabing Leng"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.CL"
+    ],
+    "comment": "22 pages, 15 figures, accepted by AAAI 2027 (submission ID 41488)",
+    "summary": "This paper studies visual document understanding (VDU), where a multimodal large language model (MLLM) performs reading comprehension directly on scanned documents without preceding OCR-based parsing. We disclose a conflict in prevalent visual encoders: \\textbf{non-native-resolution encoding} compacts the visual context by sacrificing image definition, whereas \\textbf{native-resolution encoding} preserves fine details but suffers context overhead. We untie this knot with CoFE, an MLLM augmentation and fine-tuning framework built upon Coarse-plus-Fine differential-resolution Encoding. Inspired by human scanning a thumbnail, thereby locating informative regions, CoFE 1) branches the visual stream with resolution-conditioned LoRA and encodes a page at native and thumbnail resolutions, 2) reduces native-resolution features through cascaded learnable-query resampling and thumbnail-gated masking, and 3) concatenates the reduced features with thumbnail features and re-encodes their positions in a reconstructed 2D coordinate space. By tuning only lightweight modules, CoFE compensates for details omitted by the thumbnail with a few abstract tokens while preserving compact input. We align the augmented visual encoder through OCR supervision scheduled by information volume and then fine-tune the LLM through resolution-differential on-policy self-distillation (RD-OPSD). The compact representation further unlocks reinforcement learning with verifiable rewards for VDU-oriented optimization. Consequently, CoFE compresses the context of Qwen3-VL by approximately $5\\times$ and yields a 13\\% gain over mPLUG-DocOwl2. At 8B scale, it improves the previous best scores by 0.7\\% to 5.5\\% across six VDU benchmarks and exceeds vanilla Qwen3-VL by 6.16 and 9.99 points on two long-text benchmarks, without context overflow.",
+    "abs": "http://arxiv.org/abs/2612.08174v1",
+    "pdf": "https://arxiv.org/pdf/2612.08174v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 CoFE 框架，用「粗+细」双分辨率编码文档页：以缩略图定位后，把原生分辨率特征经级联可学习查询重采样与缩略图门控掩码压缩，再在重建的 2D 坐标空间拼接重编码，仅训练轻量模块并结合 OCR 监督与分辨率差分 on-policy 自蒸馏对齐，使视觉上下文压缩约 5 倍而保留细节。",
+      "relevance_reason": "其门控式查询重采样如何在压缩视觉 token 时保留任务必要细节，可供核查 LVR 中的视觉证据筛选与信息坍缩问题；但该文面向文档式阅读理解的编码效率，未涉及 latent 推理状态的生成与使用，故仅作方法线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:51:25.951348+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

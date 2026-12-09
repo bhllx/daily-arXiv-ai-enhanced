@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09044",
+  "input_sha256": "ac9e9d7b3920e5a62b78bed6e79986163914a049264cfbc2c1a58ca7b17008e7",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:41:19.689434+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1959,
+        "output_tokens": 756,
+        "total_tokens": 2715,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 539
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09044",
+    "title": "R-OPSD: Realizable On-Policy Self-Distillation for Diffusion Models",
+    "authors": [
+      "Cheng Wan",
+      "Xiaoyan Cong",
+      "Zhiqi Li",
+      "Zhexiao Xiong",
+      "Yiyang Fan",
+      "Ajinkya Kale",
+      "Qingyu Zhao",
+      "Huijuan Huang"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "comment": "35 pages, 15 figures, including supplementary material. Project page: https://r-opsd.github.io/",
+    "summary": "Reward fine-tuning of text-to-image models is judged by the reward it optimizes, yet a rising trained reward cannot tell a better image from one that the reward model overrates. Measured with held-out evaluators and against the base model's image from the same noise, the on-policy self-distillation method DiffusionOPSD, which raises the trained reward fastest, hacks its rewards: on SD3.5-M 37-93% of its final images gain on the trained reward and lose on a held-out evaluator, and a 16-pixel lattice appears. We trace this hacking to the target: DiffusionOPSD takes the best reward step in a Euclidean ball in latent space, which prices all directions alike, including those along which the base model's images do not vary. Pricing a step instead by the divergence from the base model that fitting it requires, we show that the best step is the reward's gradient multiplied by the base model's posterior covariance, the first-order prediction of the reward-tilted model. Realizable on-policy self-distillation (R-OPSD) estimates this direction with paired denoising passes of the frozen base model, without backpropagating through it; R-OPSD+ adds a band limit against the lattice and a diversity term. On two backbones and six rewards, R-OPSD and R-OPSD+ hack fewer images than DiffusionOPSD at the same trained reward in 8 and 7 of 10 settings (on PickScore with SD3.5-M: a third fewer for R-OPSD, half as many for R-OPSD+). R-OPSD keeps DiffusionOPSD's trained reward with 16% more time per update, and both score higher on held-out DeQA in nearly every setting.",
+    "abs": "http://arxiv.org/abs/2612.09044v1",
+    "pdf": "https://arxiv.org/pdf/2612.09044v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文研究文生图扩散模型奖励微调中的 reward hacking：指出 DiffusionOPSD 在潜空间欧氏球内取奖励最优步，会放大奖励模型偏好的伪特征；改用基模型后验协方差加权的最优方向，提出免反传的 R-OPSD 及带限、多样性改进版。",
+      "relevance_reason": "其“用基模型后验协方差判断潜空间哪些方向真实可实现”的度量思路，可能为 LVR 中区分 latent 状态更新是否真正承载任务信息、以及诊断验证信号被表面特征劫持提供概念参照，可供核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:41:19.689434+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

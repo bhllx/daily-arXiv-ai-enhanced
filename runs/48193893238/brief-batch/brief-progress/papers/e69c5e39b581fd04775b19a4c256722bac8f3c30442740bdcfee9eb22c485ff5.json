@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11121",
+  "input_sha256": "b68e27e60ee546ff1dd9a8d2769ea64df32f0a59f9d405380d92e4abef845f0b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:21:10.489556+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1877,
+        "output_tokens": 702,
+        "total_tokens": 2579,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 491
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11121",
+    "title": "Later-Use Memory: Attention While Watching Decides What a Streaming Video Model Keeps",
+    "authors": [
+      "Rena Gao",
+      "Yue Dai",
+      "Ming-Bin Chen"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.MM"
+    ],
+    "comment": null,
+    "summary": "People remember what they see without knowing what they will later be asked. A model watching a video stream with limited memory faces the same problem, since it must decide what to keep before any question arrives. We ask whether a pretrained model already signals what is worth keeping through the attention it pays while watching. We introduce Later-Use Memory, a training-free rule that scores each visual token by the attention it receives in the first few seconds after it appears, fixes that score, and keeps the highest-scoring tokens. On LVBench, a benchmark of hour-long videos, it improves accuracy on Qwen3.5-2B and 9B by at least five percentage points over keeping a random selection of tokens and over our implementation of DeltaS at the same memory size. Two choices make the score work. Each token is scored only over those first few seconds, not by attention from all later frames, because attention between frames fades quickly and an accumulating score drifts towards recent tokens. The kept tokens are also stored only in the first half of the standard attention layers, which the model mainly reads when answering. The method helps most on questions about brief visual moments. Compared with keeping every token on 9B, it falls short mainly on evidence from half an hour to an hour back. These results suggest that, at least for this model family on hour-long video, a model's own attention gives a usable signal for deciding what to keep before any question arrives. Our code is available at https://github.com/RenaGao/streaming_memory_training",
+    "abs": "http://arxiv.org/abs/2612.11121v1",
+    "pdf": "https://arxiv.org/pdf/2612.11121v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "论文研究流式视频模型如何在问题到来前决定保留哪些视觉 token，提出免训练的 Later-Use Memory：用 token 出现后最初几秒内获得的注意力打分并固定，保留高分 token，并在 LVBench 上以 Qwen3.5 模型比较其与随机保留和 DeltaS 的效果。",
+      "relevance_reason": "与视觉证据筛选及内部状态中任务必要视觉细节的保留直接相关；其「边看边用早期注意力决定记忆」的规则可供核查能否作为 LVR 的免训练证据选择基线，以及早期注意力是否足以预测后续问题所需信息。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:21:10.489556+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

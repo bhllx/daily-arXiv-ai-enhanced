@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08683",
+  "input_sha256": "0aaa77a390b92f827d0b98c0c0529b687ea291fa13d7ba0a569b080aaf19c73d",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:45:20.115858+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1910,
+        "output_tokens": 664,
+        "total_tokens": 2574,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 477
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08683",
+    "title": "Universal Neuralese: Cross-Family KV-Cache Communication for Multi-Agent LLM Swarms",
+    "authors": [
+      "Ayan Bandyopadhyay"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "18 pages, 3 figures, 7 tables",
+    "summary": "In multi-agent LLM systems, workers usually communicate with the coordinator in English, which then needs to be decoded token by token. Direct internal state transfer avoids the decoding process but it is unclear how much information can be transferred between models of different families. We demonstrate that frozen models from three families can send messages to a fourth via its KV cache without producing any output words, with accuracy within a point of English summaries on 8-way code routing tasks. To achieve that, we train one translator for a single sender and add additional senders using closed-form orthogonal Procrustes rotation per layer without any gradient-based training. We discovered that KV handoff is 16.6 to 19.4 times faster than generating English summaries under a matched coordinator protocol. The pure KV-swarm does not perform as well as English on a more difficult version of the problem where all identifiers are stripped. We discovered that our Words-Before-KV (WBK) technique, which sends 16 words copied from the input ahead of a scaled KV cache, significantly outperforms English on this harder task (85.60% vs 77.04%) at 15.9 times lower latency. WBK also outperforms 16 copied words without KV on a strictly untouched 717-problem replication set. However, the KV cache does not provide statistically significant improvements over 16 copied words on Wikipedia retrieval, code generation and math word problems. Our findings suggest that, at least at 1B-1.7B scale, cross-family KV transfer is quite good for routing and adds to copied words on stripped code, but loses too many details for effective retrieval and synthesis.",
+    "abs": "http://arxiv.org/abs/2612.08683v1",
+    "pdf": "https://arxiv.org/pdf/2612.08683v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "研究跨模型家族的 KV-cache 直接通信：先为一个发送者训练翻译器，再用逐层闭式正交 Procrustes 旋转接入其他发送者，并在代码路由、检索、代码生成与数学题上对比英文摘要和复制词。",
+      "relevance_reason": "其「路由够用、检索与综合丢失细节」的量化结果可供核查 LVR 中 latent 状态的信息承载、视觉旁路与信息坍缩；论文无视觉任务，借鉴属推测。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:45:20.115858+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

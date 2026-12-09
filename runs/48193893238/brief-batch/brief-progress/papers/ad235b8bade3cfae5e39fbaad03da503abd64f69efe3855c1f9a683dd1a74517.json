@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08494",
+  "input_sha256": "f0e2373a7b7feff5d7d0397975376a88115a377c86c1505e66a76a9ea6704d83",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:47:12.312304+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1983,
+        "output_tokens": 900,
+        "total_tokens": 2883,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 666
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08494",
+    "title": "Small Lifters Suffice: Virtual Cameras and Online Learning for Cross-Dataset 3D Human Pose Lifting",
+    "authors": [
+      "Guanhua Zhu",
+      "Dan Yan",
+      "Yinong Chen",
+      "Jian Tao",
+      "Xudong Zhang",
+      "Wei Yin",
+      "Chenxi Yuan"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "3D human pose lifting is close to saturated on Human3.6M, yet models that score well in-domain lose much of their accuracy on a new dataset, and many of them have millions of parameters and use future frames, which rules out on-device, real-time use. We study what actually matters once the camera, subjects and motions change. Across a 4x4 cross-dataset matrix (Human3.6M, MPI-INF-3DHP, 3DPW and an occupational lifting dataset), we find that (1) model size is not the bottleneck: shrinking GraphMLP 16x and VideoPose3D 39x changes cross-dataset error by only +2.1 and -1.1 mm, while making each online update 10-37x cheaper; and (2) what matters is the training data and learning from the deployed stream. Training with randomly sampled virtual cameras, 2D noise and bone-length augmentation lowers cross-dataset error by 28-69 mm for all six public lifters we retrain. After deployment, label-free online learning from reprojection, bone-length and calibration-free cross-view consistency, with a shared adaptable skeleton adjacency and parameters carried across videos, lowers it by a further 11-52 mm for every lifter we adapt when synchronized views are available, without any 3D label, and brings the mean error of knee, hip, elbow and shoulder angles down to 4-9 degrees. Small lifters adapt in 5-51 ms per frame on a single CPU thread, and with one camera, virtual views recover part of the multi-view gain. Building on the most accurate lifter, GraphMLP, we add a short history and a velocity head for short-horizon forecasting; this 0.63M causal variant attains the lowest cross-dataset error among the models we retrain (85.5 mm), and sharing one block across its passes keeps this accuracy with 0.23M parameters. Code will be made publicly available.",
+    "abs": "http://arxiv.org/abs/2612.08494v1",
+    "pdf": "https://arxiv.org/pdf/2612.08494v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究跨数据集 3D 人体姿态提升中真正起作用的是什么：在 4x4 跨数据集矩阵上发现模型规模并非瓶颈，虚拟相机与骨长增强、以及部署后基于重投影与跨视角一致性等无标签在线自适应带来主要增益，并给出共享 block、仅用短历史的因果小模型。",
+      "relevance_reason": "其无标签在线自适应把重投影、骨长和跨视角一致性当作几何证据来筛选与纠错，且多次传递共享同一 block、强调小模型与低在线更新成本，可能为 LVR 的视觉证据使用、循环共享计算与推理成本权衡提供可核查线索；但任务是姿态回归而非 latent 推理，迁移属推测。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:47:12.312304+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

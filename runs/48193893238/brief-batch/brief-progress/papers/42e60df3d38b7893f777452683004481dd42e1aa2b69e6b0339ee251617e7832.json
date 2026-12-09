@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10865",
+  "input_sha256": "608424764f10c37ac510294181700ad838405c1d74b483c0fef71c1b6988bad8",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:24:06.096200+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1831,
+        "output_tokens": 757,
+        "total_tokens": 2588,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 564
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10865",
+    "title": "Structure-from-Motion by Looping a Feedforward Transformer",
+    "authors": [
+      "Linfei Pan",
+      "Samuel Rota Bulò",
+      "Nikhil Keetha",
+      "Duncan Zauss",
+      "Yuchen Zhang",
+      "Manuel Lopez-Antequera",
+      "Peter Hedman",
+      "Peter Kontschieder",
+      "Johannes Schönberger"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Project page, code, and weights: https://facebookresearch.github.io/loopmap/",
+    "summary": "Feedforward 3D reconstruction models predict cameras and geometry in a single pass: unlike classical Structure-from-Motion, they cannot refine their estimates, and their accuracy drops on more difficult problems. We trace this degradation to their fixed depth: in a controlled study, trained transformers propagate pose information only locally through the graph of overlapping views, and the depth they need grows linearly with the view-graph radius. We propose a simple, architecture-agnostic recipe that loops a pretrained feedforward model, adding depth at test time by reusing its weights and letting the model correct its own estimate, with the image encodings re-injected at every iteration as an anchor. Trained at random depths with the memory of a single pass, it stays stable far beyond its training horizon and adapts its iterations to each input. Applied to VGGT-$Ω$, the recipe yields LoopMap, which outperforms all feedforward and optimization-based baselines in camera and geometry accuracy across 23 datasets on average, with margins that grow on hard view graphs and long sequences. Iterating improves accuracy even on the easiest view graphs, and the same model also reconstructs scenes incrementally, hierarchically, or across sessions without being trained for it. We release model weights and code.",
+    "abs": "http://arxiv.org/abs/2612.10865v1",
+    "pdf": "https://arxiv.org/pdf/2612.10865v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "将预训练的前馈三维重建 Transformer 在测试时循环复用同一组权重，每轮重注入图像编码作为锚点，并以随机循环深度训练，使其在训练深度之外仍能稳定迭代、按输入自适应调整迭代次数。",
+      "relevance_reason": "其「循环复用权重以加深计算＋每轮重注入视觉编码」的做法，可供核查 LVR 的 loop 式 latent 状态更新、视觉证据锚定与信息漂移抑制，以及随机深度训练对应的长度泛化和自适应停止线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:24:06.096200+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

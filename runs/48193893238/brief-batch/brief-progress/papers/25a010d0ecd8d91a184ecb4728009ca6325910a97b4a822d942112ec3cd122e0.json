@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09655",
+  "input_sha256": "9581dfa367685d0ff98e141e5037543c28e8f4262abf72285baaed4ca135d5b1",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:35:55.225867+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1867,
+        "output_tokens": 522,
+        "total_tokens": 2389,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 320
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09655",
+    "title": "Judge Before You Train: Selecting Label-Correct Synthetic Data with a VLM",
+    "authors": [
+      "Liav Hen",
+      "Omer Sela",
+      "Avi Ben-Cohen",
+      "Kfir Karmon",
+      "Yochai Zvik",
+      "Sagie Benaim",
+      "Inbar Huberman-Spiegelglas"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Image generation models are increasingly used to produce training data for classification tasks in which real data is scarce. Yet generated images do not always show the class they were generated for, and a classifier trained on them learns from the wrong examples. Such failures are common in fine-grained recognition, where classes differ by subtle cues and only a few real shots are available. Existing methods improve the generator or its prompts, but train on every image they sample. We instead select which generated images to train on. We sample a pool larger than the training budget, and greedily select the subset that jointly maximizes label correctness and visual diversity. To judge label correctness without a classifier of the target classes, which is the model we aim to train, we leverage vision-language models (VLMs), which bring broad prior knowledge. An off-the-shelf VLM is already a strong judge, and contrasting in-context examples drawn from the few real shots make it stronger. We show that a classifier trained with our selected images outperforms one trained on a random selection of generated images. On top of two few-shot generators, our selection improves the mean accuracy of three classification backbones in every setting, by 0.4-2.0 points with 5 real shots, and by 3.1 points with 2 for a ResNet-50. It also improves VLMs fine-tuned as the classifiers, by up to 4.7 points. The fewer the real shots, the more selection helps, and a selected subset often outperforms larger pools.",
+    "abs": "http://arxiv.org/abs/2612.09655v1",
+    "pdf": "https://arxiv.org/pdf/2612.09655v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究生成图像用于少样本分类训练时的标签噪声问题：先用现成 VLM 配合少量真实样本的对比 in-context 示例判断生成图标签是否正确，再从大候选池中贪心选出兼顾标签正确性与视觉多样性的训练子集，实验显示优于随机选取。",
+      "relevance_reason": "以 VLM 作为带视觉证据的正确性判定器并据此做子集筛选，可能为 LVR 中的视觉证据筛选与推理轨迹验证提供可核查线索，但其目标是训练数据选择而非推理期 latent 状态生成与使用。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:35:55.225867+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

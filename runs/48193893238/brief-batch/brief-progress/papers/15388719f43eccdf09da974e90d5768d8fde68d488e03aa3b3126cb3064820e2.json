@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10487",
+  "input_sha256": "73f7b2e98202bcd360be61c9edcfc958df8f88bfb677a74ca8cab78b14d7488f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:27:57.316524+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1870,
+        "output_tokens": 761,
+        "total_tokens": 2631,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 532
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10487",
+    "title": "Where Should the Next Sample Go? A Marginal-Gain Policy for Budgeted Self-Consistency",
+    "authors": [
+      "Siyang Wang",
+      "Ziwei Wang",
+      "Dongjin Wang",
+      "Honggang Liu",
+      "Ruixun Zhang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Self-consistency improves language-model reasoning by voting over sampled answers, but uniform sampling spends the same number of samples on every question. We study budgeted self-consistency: a batch of questions shares one token budget, and after every response a controller decides which question receives the next sample. The one-step value of a sample is the signed change in vote correctness, since a new answer can correct the leader or overturn a correct one, and it factors into the probability that the leader changes and the conditional benefit of that change. We predict this gain with a ridge model on three prefix features (sample count, vote margin, and whether the latest answer agrees with the leader), divide it by a running token-cost forecast, and sample greedily. Adding seven further vote and length features does not lower cost: the ten-feature predictor needs more tokens at 20 of 24 transfer targets, and we show that a predictor with lower squared error can be a strictly worse allocator. Across twelve source-to-target transfers over seven answer pools from Qwen2.5-1.5B and Qwen2.5-7B, the policy reaches matched accuracy with 29.8% fewer tokens than uniform sampling and, on average, 12.7% to 24.9% fewer than five adaptive baselines (Blend-ASC and PETS-Online, respectively). At matched accuracy, the ten-feature predictor requires more tokens than the three-feature predictor at 20 of 24 transfer targets.",
+    "abs": "http://arxiv.org/abs/2612.10487v1",
+    "pdf": "https://arxiv.org/pdf/2612.10487v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "论文研究预算受限的 self-consistency：一批问题共享 token 预算，用基于采样数、票差和最新答案是否与领先者一致的岭回归模型预测下一次采样的边际收益，再除以 token 成本预测并贪心分配采样；文中还指出平方误差更低的预测器可能是更差的分配器。",
+      "relevance_reason": "其「边际收益 / token 成本」的贪心调度思路与「预测误差小不等于分配好」的观察，可供核查 LVR 中何时继续采样、THINK/LOOK 增量是否值得以及停止决策的收益估计；但原论文仅限文本投票场景，迁移到 latent 状态与视觉证据获取仍需验证。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:27:57.316524+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

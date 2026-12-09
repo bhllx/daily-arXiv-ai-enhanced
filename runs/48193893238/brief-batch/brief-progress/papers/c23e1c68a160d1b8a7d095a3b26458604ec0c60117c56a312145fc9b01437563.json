@@ -1,0 +1,82 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08694",
+  "input_sha256": "fd8aee3b3e152c87888aeb76dc0c853c001d5c7912ed475ddc39035b1ce727b0",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:45:13.064837+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1844,
+        "output_tokens": 577,
+        "total_tokens": 2421,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 355
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08694",
+    "title": "FRESH: Keeping Residual Caches Fresh to Track Full Attention in Sparse Diffusion Transformers",
+    "authors": [
+      "Chengwu Long",
+      "Lichen Ma",
+      "Yu He",
+      "Wenxiao Fan",
+      "Luohang Liu",
+      "Xiaoan Liu",
+      "Yuexiao Ma",
+      "Jinsen Su",
+      "Yu Guo",
+      "Fei Wang",
+      "Jinbao Xue",
+      "Xiawu Zheng",
+      "Ke Zhang",
+      "Junshi Huang",
+      "Rongrong Ji"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Attention consumes the majority of the computational time in video DiT. Sparse attention can reduce this cost while discarding the collective contribution of unselected tokens, and thus inevitably degrades the generation quality. Residual reuse recovers this contribution by caching the difference between the outputs of full and sparse attention at the refresh step and adding it back at subsequent reuse steps. We point out that, with residual reuse, the difference between the recovered output and the full attention output at the reuse step equals the difference between the cached residual and the current residual. We observe that refresh requirements vary across attention heads and prompts, and that shrinking the cached residual reduces reuse error. These observations motivate FRESH, which improves residual reuse in two complementary dimensions: adaptively allocating a limited refresh budget and shrinking the residual to be reused. Head-wise Refresh estimates each head's reuse error using a small set of probe queries and allocates a shared refresh budget online according to these errors. Residual Shrinking uses current cluster means to estimate the unselected tokens' contribution at every step and caches the remaining residual to reduce reuse error. On Wan2.1, HunyuanVideo, and MiniMax-H3, FRESH improves PSNR over MC-Sparse by 1.02--2.41 dB while achieving 1.47$\\times$--1.71$\\times$ denoising speedups over full attention.",
+    "abs": "http://arxiv.org/abs/2612.08694v1",
+    "pdf": "https://arxiv.org/pdf/2612.08694v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该论文针对视频 DiT 中稀疏注意力复用残差缓存带来的误差，指出复用误差等于缓存残差与当前残差之差，进而提出按注意力头用少量 probe query 估计误差并在线分配刷新预算，同时收缩待复用残差，从而在保持生成质量的同时加速去噪。",
+      "relevance_reason": "其「用 probe 估计各 head 的缓存复用误差、据此动态分配刷新预算」的思路，可能为 LVR 中 latent 缓存/复用状态的有效性判断与重算、停止决策提供可核查的方法线索；但论文本身面向视频生成加速，并不研究多模态推理，联系需较多迁移判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:45:13.064837+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

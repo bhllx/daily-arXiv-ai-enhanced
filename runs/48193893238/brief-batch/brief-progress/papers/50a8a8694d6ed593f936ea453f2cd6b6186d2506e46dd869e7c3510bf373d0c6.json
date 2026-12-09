@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10231",
+  "input_sha256": "e717c2b0b8675da4d3487f0f6e66e9bc85fa4d019af772ee15c715e9e61d07d9",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:31:06.398249+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1862,
+        "output_tokens": 683,
+        "total_tokens": 2545,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 483
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10231",
+    "title": "Graph2Hyper: On-the-Fly Predictor Synthesis with One Hypernetwork for Drifting Graph Streams",
+    "authors": [
+      "Yue Hou",
+      "Shangzhe Li",
+      "Junran Wu",
+      "Yingke Su",
+      "Ke Xu"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "Accepted by AAAI 2027 (The 41th Annual AAAI Conference on Artificial Intelligence)",
+    "summary": "Graphs encountered in practice rarely arrive as a single static snapshot. Instead, they are observed as a stream of tasks whose distributions drift over time, and a deployed model is expected to integrate each new task while preserving what it has already learned. A common remedy is to attach a separate classification head to every incoming task. Such a remedy is wasteful in computation and leaves cross-task regularities unexploited. We propose Graph2Hyper, a lean framework that replaces the per-task head paradigm with a single hypernetwork that synthesizes task-conditioned predictors on the fly, conditioned on the current graph alone. The hypernetwork pairs a frozen, task-shared layer that retains cross-task knowledge with a lightweight task-conditioned layer that captures task-dependent variation. To condition this synthesis, we summarize each task into a task signature obtained by pooling propagated node representations, and accumulate signatures into a compact signature bank that supports rehearsal-free signature matching at inference. To further sharpen within-task discrimination, we introduce class anchors that act as dynamic, task-aware biases on node representations through a learnable mapping. We theoretically show that hypernetwork-mediated parameter sharing is functionally equivalent to interpolating across per-task heads, and that this interpolation tightens the continual generalization bound. Extensive experiments demonstrate that Graph2Hyper attains state-of-the-art accuracy while keeping the trainable parameter budget nearly constant as the task stream grows.",
+    "abs": "http://arxiv.org/abs/2612.10231v1",
+    "pdf": "https://arxiv.org/pdf/2612.10231v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文针对分布漂移的图流式任务，用单个 hypernetwork 依当前图的池化表示生成 task signature，据此即时合成任务条件预测器，并以签名库做无回放的签名匹配，辅以 class anchors 增强任务内区分。",
+      "relevance_reason": "把输入压缩成紧凑签名再条件化生成模块参数，可能为 LVR 中「将视觉证据摘要为状态并动态产生推理模块」提供状态抽象与参数条件化的线索，但场景属图持续学习，需核查可迁移性。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:31:06.398249+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10203",
+  "input_sha256": "3d9956c9895a630c41d90dc9914540b44a722a7eb19d274d149ef46334b94114",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:31:20.487727+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1880,
+        "output_tokens": 187,
+        "total_tokens": 2067,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 0
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10203",
+    "title": "YOYO: Training-Free Revisable Visual Token Compression for Video LLMs",
+    "authors": [
+      "Rui Yang",
+      "Yiran Qiao",
+      "Linlin Hou",
+      "Wuche Liu",
+      "Jing Ma"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Video large language models (Video LLMs) process hundreds of visual tokens per frame, making long-video inference expensive even with sparse frame sampling. Visual token compression reduces this cost but may obscure fine-grained evidence needed for question answering, and most existing methods rarely revisit the original features once tokens are merged or pruned. We propose YOYO, a training-free fold-then-unfold framework that makes early compression decisions revisable. RedundancY-aware fOlding compresses visual tokens across frames while preserving their correspondence to the original features. At an intermediate decoder layer, querY-guided unfOlding uses question-conditioned attention to selectively recover these features. Recovered tokens replace less-attended visual tokens without increasing the active visual-token count. Cache-assisted catch-up processes only the recovered tokens through the skipped decoder layers using cached keys and values, avoiding recomputation of the existing sequence. Across four video understanding benchmarks, YOYO outperforms strong training-free baselines at matched FLOPs on both LLaVA-OneVision and Qwen2.5-VL, achieving the highest average accuracy at every evaluated budget on Qwen2.5-VL. On LLaVA-OneVision, it retains 97.5% of the uncompressed average accuracy at a 5% visual-token prefilling FLOPs budget that includes catch-up, and on LongVideoBench it surpasses the uncompressed model using only 9.4% of the visual-token prefilling FLOPs, with a $2.33\\times$ speedup in time to first token.",
+    "abs": "http://arxiv.org/abs/2612.10203v1",
+    "pdf": "https://arxiv.org/pdf/2612.10203v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出免训练的视频 LLM 视觉 token 压缩框架 YOYO：先按冗余折叠视觉 token 并保留与原特征的对应关系，再在中间解码层用问题条件注意力「展开」回收相关特征，借助 KV 缓存只补算恢复 token 经过的后续层。",
+      "relevance_reason": "并非研究 latent 推理状态本身，但「折叠—按问题回取—局部补算」的机制可供核查视觉证据筛选、动态计算与缓存对状态表示的影响。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:31:20.487727+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

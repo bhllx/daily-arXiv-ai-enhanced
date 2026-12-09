@@ -1,0 +1,78 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09375",
+  "input_sha256": "c4a521b619987afc2d46b8e635f8db33d0b00aa0138d2585c36de2d32c5406d3",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:38:36.526209+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1915,
+        "output_tokens": 647,
+        "total_tokens": 2562,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 463
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09375",
+    "title": "VCompactor: Learning Compact Vision Tokens for Frozen VLMs",
+    "authors": [
+      "Yikang Ding",
+      "Yongsen Mao",
+      "Zhehan Tan",
+      "Yudong Liu",
+      "Hao Jiang",
+      "Huafeng Shi",
+      "Xu Yang",
+      "Xiaoqiang Liu",
+      "Guoxin Zhang",
+      "Yuan Liu",
+      "Pengfei Wan"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Vision-token compression is essential for efficient VLM inference, yet pushing it to extreme budgets creates a fundamental tension: fewer tokens reduce inference cost but may discard fine-grained visual information needed for accurate answers. Visual inputs contain redundancy, and most existing methods exploit it by selecting representative encoder tokens or merging visually similar ones. Under extreme compression, however, these operations remain constrained by the content and granularity of the original tokens, making it difficult to consolidate information distributed across patches and frames. We therefore introduce VCompactor, a learnable compactor that maps dense visual features to a configurable number of compact tokens for a frozen VLM. Rather than deciding which existing tokens to retain, VCompactor learns what each compact token should encode from the VLM's responses to the full visual sequence. To preserve both the visual content and how the frozen VLM uses it, we design three complementary learning objectives: reconstructing the original visual features, aligning the model's layer-wise responses, and matching its final output distributions. VLM weights remain frozen, and the compact tokens directly replace the original vision-token sequence at inference. Across four frozen VLMs and diverse benchmarks, VCompactor consistently outperforms evaluated compression baselines at matched token budgets. On LLaVA-OneVision-7B, it preserves $96.4\\%$ of the original accuracy at $\\sim100\\times$ compression and retains $94.5\\%$ at $\\sim200\\times$. The video-trained compactor also transfers to image understanding without image-specific training. These results show that extreme vision-token compression is not merely about removing redundancy, but about learning compact visual representations that a frozen VLM can read. Our code is available at https://github.com/KlingAIResearch/VCompactor.",
+    "abs": "http://arxiv.org/abs/2612.09375v1",
+    "pdf": "https://arxiv.org/pdf/2612.09375v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "提出 VCompactor，将密集视觉特征映射为可配置数量的紧凑 token，并通过原始特征重建、逐层响应对齐和最终输出分布匹配来训练，在冻结 VLM 上实现极端视觉 token 压缩。",
+      "relevance_reason": "直接关系到压缩后视觉细节与任务必要信息能否保留、以及冻结 VLM 是否真正使用这些紧凑表示，可供核查信息坍缩与视觉证据保留；但方法本身不涉及 latent 推理状态的生成或更新。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:38:36.526209+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

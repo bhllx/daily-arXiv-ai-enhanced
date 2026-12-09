@@ -1,0 +1,75 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08657",
+  "input_sha256": "bc298e77d84b23eae3b1b244d6b60bf04ad05a6a31680d188c107e039cce3129",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:45:33.648685+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1893,
+        "output_tokens": 648,
+        "total_tokens": 2541,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 426
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08657",
+    "title": "OVGGT++: Stable KV-Cache Retention for Constant-Cost Streaming Visual Geometry",
+    "authors": [
+      "Si-Yu Lu",
+      "Po-Ting Chen",
+      "Hui-Che Hsu",
+      "Sin-Ye Jhong",
+      "Shang-Lin Li",
+      "Wen-Huang Cheng",
+      "Yung-Yao Chen"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "comment": null,
+    "summary": "Reconstructing 3D geometry from streaming video requires continuous inference under bounded resources, yet recent geometric foundation models built on all-to-all attention are confined to short, offline sequences by their quadratic cost. Meanwhile, causal-attention variants accumulate an ever-growing key-value cache that exhausts memory within a few hundred frames. Token-level cache eviction bounds this cost, but as eviction proceeds, the retained history fragments token by token, and the model loses the stable, frame-coherent geometric references on which long-horizon prediction depends. We present OVGGT++, a training-free streaming framework that bounds both memory and compute to a fixed budget regardless of sequence length by coupling two complementary retention mechanisms. Self-Selective Token Caching scores each token by its FFN-residual magnitude and compresses the cache at the token level while remaining fully compatible with FlashAttention. Frame-Coherent Retention Anchor preserves a small set of complete anchor frames, where the earliest frames stay pinned as a stable coordinate core while a few dynamic slots are re-selected for viewpoint coverage as the stream explores, keeping the anchored geometry stable without freezing. To scale beyond bounded scenes to street-level trajectories, a long-horizon optimization backend stitches constant-cost chunk predictions via robust similarity alignment, loop closure, and decoupled seam smoothing. To measure end-to-end inference stability over ultra-long horizons, we contribute BLS-20K, a benchmark evaluating sustained inference within bounded scenes. Across indoor, outdoor, ultra-long, and driving benchmarks, OVGGT++ processes arbitrarily long videos within a constant VRAM envelope while improving reconstruction accuracy over purely token-level eviction at equal total memory.",
+    "abs": "http://arxiv.org/abs/2612.08657v1",
+    "pdf": "https://arxiv.org/pdf/2612.08657v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "提出 OVGGT++，一个免训练的流式视觉几何框架：用 FFN 残差幅度对 token 打分做缓存压缩，并保留少量完整「锚定帧」维持帧级几何一致性，使显存与计算在任意长度视频下保持固定预算，另给出长时序拼接后端和 BLS-20K 基准。",
+      "relevance_reason": "其「按重要性打分压缩 KV 缓存 + 保留完整锚定帧」的保留策略，可供核查能否迁移为 VLM 长程推理中视觉证据筛选与固定缓存预算下的 latent 状态维持；但任务是几何重建而非推理生成，联系需较多验证。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:45:33.648685+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

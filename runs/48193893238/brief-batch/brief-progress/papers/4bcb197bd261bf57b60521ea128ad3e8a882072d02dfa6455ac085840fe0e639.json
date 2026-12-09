@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08976",
+  "input_sha256": "be2eb49ec3de70eb7a9797d7d7114fa1fc3de1cc790cf8cd1b8ba8156a6f465b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:42:08.331249+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1839,
+        "output_tokens": 546,
+        "total_tokens": 2385,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 356
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08976",
+    "title": "Transport KL: Sampler-Side Regularization for Off-Policy Language Model Reinforcement Learning",
+    "authors": [
+      "Ximeng Meng",
+      "Han Yang",
+      "Tianpei Yang"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "In asynchronous reinforcement learning (Async RL) for large language models (LLMs), samplers generate rollouts while the trainer updates the model. This overlap reduces delays caused by long responses. However, the off-policy lag introduced by asynchronous execution, together with differences between samplers and trainers even under identical weights, frequently induces training-inference mismatch (TIM), which can lead to training collapse in severe cases. Existing off-policy regularization methods mitigate this issue by penalizing the divergence between trainer policies or between the current trainer and historical samplers, but the model's actual generation behavior is governed by how the sampler responds to updated weights. These trainer-side constraints fail to capture the shift. To address this, we define Transport KL, a sampler-side proximal penalty that constrains the current sampling distribution relative to the historical sampling distribution that generated the data. Specifically, we propose Hidden-Calibrated Transport (HCT) to estimate the current sampling distribution. HCT uses the hidden-state difference between the sampler and trainer at the source weight version. It combines this difference with the trainer's hidden-state shift across weight versions. The estimate is differentiable within the training computation graph, so it can be used to compute the Transport KL penalty. Transport KL serves as a standalone regularizer compatible with other off-policy optimization algorithms. In our experiments, Transport KL outperforms other KL regularization baselines.",
+    "abs": "http://arxiv.org/abs/2612.08976v1",
+    "pdf": "https://arxiv.org/pdf/2612.08976v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "针对异步 RL 训练中的训练-推理不匹配，提出采样端近端惩罚 Transport KL，并用 Hidden-Calibrated Transport 借助 sampler 与 trainer 的隐状态差异及权重版本间的状态漂移来估计当前采样分布。",
+      "relevance_reason": "以隐状态差异估计并约束采样分布偏移的做法，可能可供核查是否用于检测 VLM 推理训练中 latent 状态漂移或采样端监督，但原文为纯文本 RL 稳定性工作，与视觉推理无直接联系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:42:08.331249+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

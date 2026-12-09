@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09859",
+  "input_sha256": "389a017cc3098b19c6744bcabed5742fc22007c6fc8df7ab6fb13dbe62f4c09e",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:34:03.996742+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1952,
+        "output_tokens": 572,
+        "total_tokens": 2524,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 356
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09859",
+    "title": "EPOC: Exact Parallel Online Clustering",
+    "authors": [
+      "Samir Moustafa"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.DC"
+    ],
+    "comment": "Accepted at the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD 2027), Research Track. Code: https://github.com/SamirMoustafa/EPOC/tree/paper-kdd27",
+    "summary": "Clustering with an unknown number of clusters often assigns points sequentially so that each update affects later assignments. This ordered processing defines a specific clustering trajectory, but it also forces points in a batch to wait for their predecessors, so assignments cannot be computed independently in parallel. We study how to accelerate that labeling step while preserving the sequential reference trajectory. Given fixed labels, centroid updates reduce to order-invariant sufficient statistics, so the principal order-dependent bottleneck is the labeling phase. We resolve it with Exact Parallel Online Clustering (EPOC). EPOC first assigns all points in parallel against a frozen snapshot, then reconstructs the prefix states those labels would induce. It verifies each assignment against its reconstructed state and repairs the earliest mismatch. A harmonic drift analysis shows that each centroid's movement decays with its assignment count, licensing a per-point margin certificate that prunes verification to points near decision boundaries and reduces per-batch work to a single parallel distance pass. EPOC carries a prescribed-trajectory guarantee. Its replay-exact variant reproduces the sequential reference bit for bit under a fixed floating-point configuration, and a general matrix-matrix multiplication (GEMM) variant (GEMM-EPOC) is the throughput-oriented alternative with verified-label semantics under explicit floating-point bounds. Across nine benchmark datasets, EPOC exactly matches the sequential reference's clustering quality. On synthetic moderate-to-high dimensional workloads, EPOC and GEMM-EPOC average $3.7\\times$ and $3.4\\times$ speedup over the sequential reference. At low dimensions, fixed overheads dominate. Among single-pass methods, EPOC matches or exceeds the mini-batch baseline on seven of nine datasets and the multi-pass baselines on three of nine.",
+    "abs": "http://arxiv.org/abs/2612.09859v1",
+    "pdf": "https://arxiv.org/pdf/2612.09859v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 EPOC：先用冻结快照并行完成全部点的聚类标注，再重建这些标注会诱导的前缀状态，逐点验证并修复最早失配，辅以 margin 证书只核验近决策边界的点，从而在保持顺序参考轨迹（replay-exact）的前提下加速在线聚类。",
+      "relevance_reason": "其「并行提议—重建前缀状态—验证并修复最早失配」的机制与按边距裁剪核验范围的思路，可能为并行产生 latent 推理状态时的验证、回溯修正与计算分配提供可核查的方法线索，但需评估其对连续表示与不确定边界的适用性。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:34:03.996742+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

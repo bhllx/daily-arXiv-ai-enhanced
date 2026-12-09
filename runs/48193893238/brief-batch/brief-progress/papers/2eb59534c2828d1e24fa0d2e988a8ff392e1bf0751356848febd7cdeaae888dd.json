@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09572",
+  "input_sha256": "0c05cae05599546affc7b1661ced03e0858d368cadea6c2c6b938c36e34e6d7b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:36:44.595409+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2001,
+        "output_tokens": 894,
+        "total_tokens": 2895,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 667
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09572",
+    "title": "Matching the Never-Taught Level Is Not Forgetting: Retain-Only Fine-Tuning Exposes Calibrated Unlearning",
+    "authors": [
+      "Arsalan Kaleem"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "comment": "13 pages, 2 figures. Code and data: https://github.com/ArsalanKaleem/robust-unlearning",
+    "summary": "A common reference for LLM unlearning is a model that never saw the forgotten facts. We tried to build a post-hoc method that matches such a model fact by fact: on the forgotten answer's probability, relearning speed, probe readouts, recovery under unrelated fine-tuning and logit-lens extraction. Across seven rounds on synthetic biographical facts in GPT-2 Small, SmolLM2-360M and Qwen3-0.6B-Base, each with criteria and a stop rule fixed in advance, no method passed. The failures teach four things. (i) Existing objectives miss the never-taught answer level in both directions, depending on the model, and never-taught models retrained with different seeds differ by up to 2.1 nats. (ii) The level can be set without an oracle: averaging the original model's answer log-probability over invented names lands inside the oracle-seed spread on all three models, and a single-logit objective with a squared log-probability term reaches it. (iii) Matching the level is not matching the model. On SmolLM2, fine-tuning on the retain facts alone raises the forgotten answers by 1.5 to 3.5 nats in all 12 level-matched unlearned models, while lowering them by about 2 nats in all three never-taught models (per-entity AUROC 0.81 to 0.92, against 0.53 between oracle seeds). Relearning half the facts also restores the other half faster than in the oracle, consistent with a suppression pathway shared across facts. (iv) Recovery under unrelated fine-tuning tracks how deeply facts were suppressed (Spearman rho 0.55 to 1.00), so it is weak evidence of stored facts unless starting levels are matched; we retract an earlier result of ours that this confound explained. Code, design documents and per-entity scores are released.",
+    "abs": "http://arxiv.org/abs/2612.09572v1",
+    "pdf": "https://arxiv.org/pdf/2612.09572v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文尝试用后验遗忘方法逐项匹配「从未学过该事实」的模型，涵盖答案概率、再学习速度、探针读出、无关微调后的恢复与 logit-lens 提取；七轮实验均未通过，并提出无需 oracle 即可校准答案概率水平的目标，进而发现仅用保留事实微调就会抬升被遗忘答案，指向跨事实共享的抑制通路而非真正删除。",
+      "relevance_reason": "「匹配水平不等于匹配模型」及探针、logit-lens、再学习速度配合起始水平控制的多种读出方式，可能为判别 LVR 中 latent 内容是真正被使用还是仅被抑制提供可供核查的测量范式。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:36:44.595409+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

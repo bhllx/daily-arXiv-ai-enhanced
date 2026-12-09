@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11125",
+  "input_sha256": "127d77ab12a0075111e78570a2f701d1616799813c65a51578a5682a0c3ccd74",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:21:05.044299+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1888,
+        "output_tokens": 701,
+        "total_tokens": 2589,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 469
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11125",
+    "title": "MicroHAR: Kernel-Aware Design for Efficient Human Activity Recognition on Resource-Constrained Microcontrollers",
+    "authors": [
+      "Maximilian Burzer",
+      "Tobias King",
+      "Till Riedel",
+      "Michael Beigl",
+      "Tobias Röddiger"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "21 pages, 6 figures, 14 tables, including appendix",
+    "summary": "Human activity recognition (HAR) on the microcontrollers (MCUs) of wearable devices needs models that are accurate yet small and fast, as latency also sets the energy per inference. Such models are typically designed to minimize multiply-accumulate operations (MACs), assuming fewer MACs mean lower latency. In practice, profiling int8 CMSIS-NN kernels on the Arm Cortex-M33 of an nRF5340 shows that this assumption does not hold, because the cost per MAC depends on the kernel and the shape of each layer, so that operators with few MACs can dominate the latency of a model. We therefore build a cost model of these kernels that predicts the kernel latency of unseen models with a median error of 4.5%, against 46% for MACs. Guided by it, we design MicroHAR, a convolutional architecture of optimized kernels that views each window at two time scales, for brief and sustained patterns. On 16 datasets, MicroHAR matches the most accurate of seven baselines, TinierHAR, in macro-F1 (80.6 against 80.3%), with 6.26x lower measured latency and 12x lower peak RAM, and is 2.65x faster on the board than the fastest neural baseline, LITEWAY-Light, at a higher macro-F1 (80.6 against 79.0%). Kernel costs, not MACs, should thus guide MCU model design. We release all code, firmware, and measurements.",
+    "abs": "http://arxiv.org/abs/2612.11125v1",
+    "pdf": "https://arxiv.org/pdf/2612.11125v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文研究资源受限 MCU 上的人体活动识别，指出 MACs 不能预测实际延迟，转而构建 int8 CMSIS-NN kernel 级延迟成本模型（中位误差 4.5%），并据此设计双时间尺度的卷积架构 MicroHAR，在 16 个数据集上以更低延迟和内存匹配最准基线。",
+      "relevance_reason": "其「按 kernel 与层形状建模真实延迟而非按 MACs 计量」的思路，可能为 LVR 中动态计算、THINK/LOOK 步数与停止决策的实际成本核算提供可供核查的成本建模线索；但领域为嵌入式时序识别，与视觉 latent 推理无直接联系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:21:05.044299+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08545",
+  "input_sha256": "dcb8bc64acfe495ab8c01c436d4bd69b165b7dd9132172dbecee79d1d63ffe59",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:46:45.102331+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1841,
+        "output_tokens": 885,
+        "total_tokens": 2726,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 631
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08545",
+    "title": "Counterfactual Concept Edits for Grounded Analysis of Representations and Steering in Vision Models",
+    "authors": [
+      "Vladimir Zaigrajew",
+      "Maximilian Dreyer",
+      "Marcin Jachmann",
+      "Wojciech Samek",
+      "Przemysław Biecek"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Vision foundation models such as CLIP, DINOv2 and SigLIP can encode biases and rely on spurious features. Steering addresses this by editing internal representations at inference time to add or remove a concept. However, steering is often unreliable, as an intervention that works on some inputs has little effect on others or even degrades the model's output. These failures are hard to diagnose, as no ground truth exists for the correctly steered representation of a given image. To provide this ground truth, we introduce the Visual Minimal Concept Editing (VMCE) protocol, which edits real images with instruction-based editing models and, through sampling and verification, yields counterfactuals that differ only in a single defined concept. On a counterfactual dataset built from CelebA, we find that a concept is carried by the direction, not the magnitude, of the shift between an image and its counterfactual in activation space. This direction varies with the source image, so no single steering vector captures the concept. We therefore propose Local DiffMean, which weights per-sample directions by proximity to the input and, without learned parameters, matches a gradient-trained MLP while outperforming all other evaluated steering methods. At intermediate layers, concepts are already linearly decodable from the CLS (or pooled) token, yet even ground-truth directions barely change the output, as later layers largely undo the intervention.",
+    "abs": "http://arxiv.org/abs/2612.08545v1",
+    "pdf": "https://arxiv.org/pdf/2612.08545v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "提出 VMCE 协议，用指令式图像编辑模型配合采样与验证，生成只差单一概念的反事实图像对，为 CLIP、DINOv2、SigLIP 等视觉模型的表征引导提供\"正确干预\"的参照；发现概念由激活位移的方向而非幅度承载、方向随源图而异，据此提出无参数的 Local DiffMean，并观察到中间层概念已可线性解码，但真实方向干预几乎不改变输出，后层基本抵消了干预。",
+      "relevance_reason": "其逐样本方向、分层因果干预与「可解码但输出不变」的失败分析，可供核查 LVR 中 latent 视觉内容是否真被答案使用、在何深度接入干预才有效；但对象为纯视觉模型、不涉及推理生成，属方法线索而非直接竞争。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:46:45.102331+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

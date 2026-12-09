@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09817",
+  "input_sha256": "24e6eaaef73a80fe65159d33844b4a023c544e08f46ed088ef34c5a7027ef72e",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:34:13.664965+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1855,
+        "output_tokens": 709,
+        "total_tokens": 2564,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 479
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09817",
+    "title": "CMoE: Coarse-Grained Structured Sparsity in LLMs for Efficient Compute and Data Movement",
+    "authors": [
+      "Ga-Chun Lin",
+      "Toshiyuki Ichiba",
+      "Sameer Deshmukh",
+      "Takumi Honda",
+      "Takahide Yoshikawa",
+      "Tarek S. Abdelrahman"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AR"
+    ],
+    "comment": "Accepted at ACML 2026; to appear in Proceedings of Machine Learning Research, vol. 353",
+    "summary": "We propose Column-wise Mixture of Experts (CMoE) to tackle the problem of reducing compute and data movement costs of LLM inference on multi-accelerator platforms. CMoE introduces coarse-grained structured sparsity into attention and feedforward layers of an LLM, allowing for efficient utilisation of high-speed data movement mechanisms used to move data to/from accelerators' local memories. CMoE partitions each weight matrix of a feedforward layer column-wise across E experts. A router activates k out of these E experts for each input token, thereby reducing compute and weight data movement by k/E. CMoE similarly adds a router to a multi-head attention layer, treating heads as experts, to achieve similar sparsity and reductions in compute and data movement. CMoE further introduces a logit biasing technique to encourage routers to repeat expert selections across consecutive tokens, amplifying data movement savings beyond the sparsity-induced baseline. Empirical evaluation using 1B-parameter LLaMA 2 and Falcon, at 50% and 75% sparsity levels, demonstrates the effectiveness of CMoE in realising compute and data movement savings with modest impact on model perplexity. These benefits and end-to-end inference-time speedups continue to be realised as model sizes vary from 250M to 13B parameters.",
+    "abs": "http://arxiv.org/abs/2612.09817v1",
+    "pdf": "https://arxiv.org/pdf/2612.09817v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 CMoE，在 LLM 的注意力与前馈层引入粗粒度结构化稀疏：将权重按列划分为 E 个专家，路由为每个 token 激活其中 k 个，并对注意力头做类似处理；另用 logit 偏置鼓励连续 token 重复选择同一专家，在 1B 级 LLaMA 2 与 Falcon 上评估困惑度与推理加速。",
+      "relevance_reason": "与视觉推理主线无直接关系，但其 token 级条件计算分配与「跨连续 token 路由稳定」机制，可供核查 LVR 动态计算预算、latent 状态与缓存复用及其实际成本的借鉴线索，能否迁移尚需阅读判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:34:13.664965+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09079",
+  "input_sha256": "69674172bfbf645d3cda1de8ad95d29c9ad69f635ec0d7491f1f6715f4970f14",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:41:04.809353+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1940,
+        "output_tokens": 520,
+        "total_tokens": 2460,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 289
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09079",
+    "title": "LLMGD: Compressing LLMs with Layerwise Geodesic Distances",
+    "authors": [
+      "Soumen Sikder Shuvo",
+      "Jinwen Wu",
+      "Zhuo Feng"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Compressing large language models (LLMs) requires knowing which layers can tolerate pruning or reduced precision. We introduce LLMGD, a layer-sensitivity metric computed from the geometry of the whole calibration population rather than from a statistic of a layer's weights, activations or gradients. A graph is built over all calibration samples at a layer's input and again at its output, each graph is turned into a symmetric positive definite (SPD) precision matrix through a probabilistic graphical model, and the score is the affine-invariant Riemannian distance between the two matrices. We characterize what this distance measures: LLMGD is the $\\ell_2$ norm of the log generalized eigenvalues of the two precision matrices, while the $\\ell_\\infty$ norm of the same vector is the Thompson metric, which equals the log distortion of the two quadratic forms and bounds the layer's node-restricted bi-Lipschitz constant. Applied to a layer's clean and quantized representations, the same identity bounds the geometric damage quantization causes. Against nine layer-sensitivity criteria on 24 models from ten families (1.3B to 32B parameters), including Hessian-trace, Fisher, gradient-based and quantization-aware criteria, LLMGD matches the strongest of them in the number of high-precision layers needed for mixed-precision quantization, using only forward passes through the unquantized model. It also clearly outperforms cosine similarity, giving a 1.34x weight-memory reduction against 1.26x at the same quality target. For layer pruning, blockwise LLMGD yields post-pruning perplexity up to 8x lower than cosine-similarity selection and 17x lower than KL-divergence selection on OPT models. On mathematical reasoning, keeping four LLMGD-selected layers in FP16 recovers most of the accuracy lost to INT4.",
+    "abs": "http://arxiv.org/abs/2612.09079v1",
+    "pdf": "https://arxiv.org/pdf/2612.09079v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "提出 LLMGD，用整个校准集在某一层输入/输出处构建图并转为 SPD 精度矩阵，以两者间的仿射不变 Riemann 距离作为层敏感度指标，用于混合精度量化与层剪枝的层选择；并给出该距离与对数广义特征值、bi-Lipschitz 常数的关系刻画。",
+      "relevance_reason": "该方法实质是\"某层对表示分布改变多少\"的几何度量，可能可供核查：能否用来刻画 LVR 中逐层 latent 状态的变换幅度、贡献分配，或指导 VLM 中需保留高精度的层；但论文仅涉文本模型与数学推理，视觉与推理期状态生成未涉及。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:41:04.809353+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08952",
+  "input_sha256": "8293a36fe3d742078b0456025db524574ff3d415d4d57d017156b50f1e7b01da",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:42:20.840279+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1911,
+        "output_tokens": 764,
+        "total_tokens": 2675,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 505
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08952",
+    "title": "GlanceAttn: Glance-Compensated Sparse Attention for Fast and Accurate Video Diffusion",
+    "authors": [
+      "Enhuai Liu",
+      "Yunke Wang",
+      "Chuyang Zhou",
+      "Yutong Wang",
+      "Chang Xu"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Full 3D self-attention over tens of thousands of tokens consumes more than half of inference time in Video Diffusion Transformers (DiTs). Training-free sparse attention computes exact attention only on important token pairs, but existing methods trade quality for speed. Fixed-size blocks run fast on GPUs yet drop skipped blocks or summarize them by unweighted means, while online clustering approximates skipped tokens accurately at a runtime cost that erodes the speedup. We observe that mean compensation is a first-order expansion of each skipped block's log-partition function around the zero query, where every token in the block receives equal weight, so accuracy hinges on how close the expansion point is to the queries it serves. GlanceAttn (Glance-Compensated Sparse Attention) keeps fixed-size blocks but expands around a nearby query instead. Adjacent query blocks share one group query that glances at each skipped block through a single exact softmax at under 0.3% of dense FLOPs, pooling it into a Virtual KV whose log-weight is exact at the group query and adapts linearly to each query in the group. Virtual KVs join the selected blocks in one online softmax pass, and an offline solver fixes the density of every denoising step, layer, and head so that each sparse layer runs as a static CUDA Graph. Across six video DiTs spanning diverse backbones, model scales, and step counts, GlanceAttn delivers up to $2.51\\times$ speedup, improves PSNR by 3.6-8.4 dB over fixed-block baselines, and runs 19%-56% faster than the clustering-based SVG-EAR at higher PSNR.",
+    "abs": "http://arxiv.org/abs/2612.08952v1",
+    "pdf": "https://arxiv.org/pdf/2612.08952v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "针对视频 DiT 中 3D 注意力耗时问题，提出无训练稀疏注意力 GlanceAttn：以邻近的 group query 对每个被跳过块做一次精确 softmax，将其池化为对数权重在该 query 处精确、并在组内按查询线性外推的 Virtual KV，再与选中块合并进单次 online softmax，并用离线求解固定各层稀疏密度以启用 CUDA Graph。",
+      "relevance_reason": "论文把均值补偿解释为在零查询处的一阶展开，并改为在邻近查询处展开加权池化，这一「按查询条件压缩被忽略视觉 token」的做法可能可供核查 LVR 中视觉证据池化/压缩后的信息损失与查询相关性权衡；但其面向视频生成加速，未涉及推理状态、答案使用或停止决策，与主线仅为方法线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:42:20.840279+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

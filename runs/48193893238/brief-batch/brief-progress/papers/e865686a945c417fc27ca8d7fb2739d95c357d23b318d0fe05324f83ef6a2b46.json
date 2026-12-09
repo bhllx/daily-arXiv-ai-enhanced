@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.08125",
+  "input_sha256": "780b1ebe8990a169930c4236b7f146894deebd46eea5850f76908148b3a806d4",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:52:43.457845+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2021,
+        "output_tokens": 558,
+        "total_tokens": 2579,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 346
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.08125",
+    "title": "You Only Look Focused: Detector-Guided Region Allocation and Geometry-Driven Global Suppression",
+    "authors": [
+      "Priyangshu Mukherjee",
+      "Rao Kumar Shrinidhi Reddy",
+      "Ankitha Hathwar T N",
+      "S. H. Shabbeer Basha"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "37 pages, 6 figures, 10 tables",
+    "summary": "In high-resolution object detection, downsampling erases small targets, while high native resolutions strain memory and degrade large-object accuracy under scale shift. Learned sparse-query and adaptive cropping require domain-specific training and often architectural coupling, whereas uniform slicers waste passes on empty background and split objects across tile borders. Dynamic slicers rely on confidence-ranked merging, and dense fusion needs pre-NMS tensors unavailable in query transformers and black-box APIs. Inside a crop, a detector can be locally accurate on a severed object yet blind to whether it extends past the border: local detection belongs to the model, whereas cross-view aggregation is a problem of geometric observability. We present YOLF (You Only Look Focused), a training-free inference framework coordinating region allocation and global suppression from decoded boxes and crop coordinates alone, keeping weights and per-pass decoding untouched. YOLF allocates computation coarse-to-fine via a global pass, a boundary-shifted coverage grid, and uncertainty-guided zoom crops, then reconciles candidates via interior-border filtering (Stage 4), Geometric NMS (GNMS), and a full-frame scale rule (Base Trust). With defaults fixed on a disjoint 500-image VisDrone-dev split, YOLF outperforms SAHI-NMS by +2.7 to +5.1 AP and SCAHI by +2.3 to +5.2 AP across five architectures on VisDrone-val. On domain-trained aerial weights, it keeps +12.0 and +8.5 AP_l above SAHI-NMS at 1.8x-1.9x lower latency, and on COCO val2017 avoids tiled drops (50.6 vs. 50.3 AP single-pass). On identical external SAHI proposals, our suppression cuts Fragment Survival Rate by 2.6x (24.2% to 9.3%) and adds +1.9 AP@500 over SAHI-NMS (+1.2 over DAHI CMA-NMS, +11.4 on MOT17Det), while halving near-seam fragments vs. Ultralytics-Cut (5.8% vs. 11.8% within 32 px).",
+    "abs": "http://arxiv.org/abs/2612.08125v1",
+    "pdf": "https://arxiv.org/pdf/2612.08125v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "提出免训练的高分辨率检测推理框架 YOLF：先做全局推理，再用边界平移覆盖网格与不确定性引导的局部放大完成由粗到细的区域分配，最后仅凭解码框与裁剪坐标做内部-边界过滤、Geometric NMS 和全帧尺度规则来汇总候选。",
+      "relevance_reason": "不确定性驱动的放大与跨视图候选调和，可能为 LVR 中「看哪里」的视觉证据获取和多视图证据整合提供具体参照，但其只处理检测框层面的几何可观测性，缺少内部状态与 latent 推理，迁移价值尚需核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:52:43.457845+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

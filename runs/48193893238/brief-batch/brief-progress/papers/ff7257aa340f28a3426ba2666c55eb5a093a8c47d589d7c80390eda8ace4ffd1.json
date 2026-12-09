@@ -1,0 +1,69 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09642",
+  "input_sha256": "55b77a84de4157d7abc40631b594ab22eee8672a6dffbf50e200b6d6c0bdc9a9",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:36:03.723500+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1954,
+        "output_tokens": 650,
+        "total_tokens": 2604,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 463
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09642",
+    "title": "Persona Lives in the Window: Activation Forgets, Text Remembers",
+    "authors": [
+      "Changshen Han"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "comment": "15 pages, 4 figures, 5 tables. Measurement protocols and per-cell data appear in the appendix; the harness accompanies the source",
+    "summary": "When a conversational persona slides, where does the slide live: in a hidden state the model carries forward, or in the text of the window itself? We answer by intervention, and the answer is the window. Force applied to the activations leaves no vector-specific trace and is forgotten within a turn. Escalating text written into the window carries the persona with it; neutral text overwrites it; a slid persona resets the moment the writes stop -- the window carries what was written, not what was asked for. On reset trajectories the dynamics are predictive: a one-parameter tracking law x_{t+1} = alpha*x* + (1-alpha)*x_t (setpoint measured, validated leave-one-trajectory-out) separates architectures by 4x (alpha = 0.98+/-0.05 vs 0.22+/-0.04). Refitted on escalation trajectories the same law collapses to history-only for Qwen (alpha = 0.03) while Llama's rate is unchanged (0.22): tracking is protocol-dependent, and the architecture difference sits specifically in reset speed. No activation-inertia term survives out-of-sample falsification. Self-stabilization -- the model's own replies halving persona drift -- replicates across 3 sampling seeds and inverts or vanishes in base checkpoints: it is trained, not architectural. Overwriting assistant-history residuals collapses the written persona in three of three tests, and the effect survives at 7B under a quantization-matched comparison. Prompt anchoring is partial and silent in failure; a counter-vector at generation time holds all architectures. Cross-architecture, trait geometry is conserved (rho = 0.90) while function is family-local. Protocols and per-cell data appear in the appendix; the harness accompanies the source.",
+    "abs": "http://arxiv.org/abs/2612.09642v1",
+    "pdf": "https://arxiv.org/pdf/2612.09642v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文用激活干预与文本写入的对照实验，判断对话中的人设漂移究竟由隐藏状态携带还是由窗口文本携带，并提出单参数跟踪律刻画重置与升级协议下的状态更新速度。",
+      "relevance_reason": "主题是人设而非视觉推理，但其「激活携带 vs 文本携带」的干预式因果检验与跟踪律，可供核查 LVR 中 latent 状态是否真正承载并延续推理内容、以及状态更新速率如何随协议变化，属方法线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:36:03.723500+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

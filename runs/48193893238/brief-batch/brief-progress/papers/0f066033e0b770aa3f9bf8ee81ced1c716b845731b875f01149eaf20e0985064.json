@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11064",
+  "input_sha256": "6030099f2e7ecf53741888d19fe64c957b901159598ba6f4cd1c0c267f0ffaaa",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:21:46.064716+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1894,
+        "output_tokens": 322,
+        "total_tokens": 2216,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 117
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11064",
+    "title": "Beyond Chance: Measuring and Reducing Within-Task Forgetting in RLVR",
+    "authors": [
+      "Zhijie Xia",
+      "Samuel Oliveira",
+      "Haruto Tanaka",
+      "A. Rupam Mahmood"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "Recent work has found models trained with Reinforcement Learning with Verifiable Rewards (RLVR) forget what they learned during training within the same run. We propose a new measurement that counts this within-task forgetting, while accounting for the sampling error of prompt completions. Our measurement confirms that forgetting occurs when training using Dr.\\ GRPO with the default learning rate of verl. It detects no forgetting while validation accuracy makes the first 90\\% of its gain, and most of the forgetting builds up after accuracy has plateaued. We investigate whether imposing a KL penalty reduces forgetting, and find that holding the policy close to its plateau weights reduces forgetting but reduces further learning just as much. To study the causes of such forgetting, we split each optimizer step into an expected update and update noise. By freezing Adam's second moment and varying the expected update and the update noise independently, we find that forgetting grows in proportion to the update-noise variance. We turn these findings into a fixed-compute method called Adaptive Group Number (AGN). AGN moves answers from prompts that carry no gradient to prompts that still carry learning signal to reduce the update noise, and estimates the change in Adam's second moment to prevent Adam's renormalization from scaling the update noise back up. At three times the default learning rate, AGN removes two thirds of the forgetting on Qwen3-0.6B and achieves 2.4 points higher accuracy on the validation set under Dr.~GRPO. AGN also forgets less on Qwen3-1.7B and Llama-3.2-1B-Instruct, and under PPO and~DAPO.",
+    "abs": "http://arxiv.org/abs/2612.11064v1",
+    "pdf": "https://arxiv.org/pdf/2612.11064v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出一种计入采样误差的「任务内遗忘」度量，发现 RLVR 训练（Dr. GRPO）在验证准确率饱和后仍持续遗忘，并归因于优化器更新噪声方差；据此提出 Adaptive Group Number，将答案从无梯度 prompt 转移到仍有学习信号的 prompt，以在固定计算量下降低更新噪声。",
+      "relevance_reason": "该方法本身面向纯文本 RLVR 的训练稳定性，但其按梯度信号重新分配样本与监督的做法，可能为 LVR 中轨迹训练的信号分配、样本筛选与更新噪声控制提供核查线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:21:46.064716+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

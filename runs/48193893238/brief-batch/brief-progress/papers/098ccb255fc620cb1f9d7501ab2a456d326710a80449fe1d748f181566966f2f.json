@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.10626",
+  "input_sha256": "5272373d45c97f26ead2bf444230a1f6d019f1add3425269a099fed1856008d2",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:26:35.177774+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1931,
+        "output_tokens": 706,
+        "total_tokens": 2637,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 467
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.10626",
+    "title": "MemWin: Training-Free Online Inference for Feed-Forward 4D Models on Long Videos, and What Benchmarks Miss",
+    "authors": [
+      "Runguo Li",
+      "Xuhan Sheng",
+      "Ruoyu Wang",
+      "Dezhen Lu",
+      "Ziyu Liu",
+      "Lixu Wang",
+      "Hang He"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "40 pages. Project page: https://flopwise.github.io/memwin/",
+    "summary": "Feed-forward 4D models reconstruct dynamic scenes by answering point queries, but they are trained on clips of tens of frames, while real videos run to thousands. Encoding a long video whole exhausts GPU memory, and the official long-video modes split it into chunks that each predict at their own scale or hand tracks from chunk to chunk, so their accuracy drops sharply as videos grow. Each mode breaks one of two requirements of point tracking: every track keeps its identity from the query frame, and all predictions share one scale. We propose MemWin, a training-free online inference scheme that restores both: every window keeps the query frame and a memory of keyframes spread over the entire past, and is registered to one scale through the query frame. MemWin runs at constant GPU memory, plugs into four 4D models without retraining, and improves both official modes on nearly every test set, raising 3D tracking accuracy (APD) by up to 0.64 at 2000 frames. A controlled study, confirmed by predictions fixed in advance on unseen data, also exposes a blind spot of current benchmarks: offline, one encoding of a few evenly spread frames with interpolated tracks matches dense inference up to 1000 frames at a fraction of its cost, because even ground truth interpolated from 32 frames scores 0.92 APD or higher. We therefore build HOT3D-Long, real hand-object videos whose short bursts of motion defeat interpolation; there, as on 2000-frame synthetic videos, dense inference such as MemWin pays off. We recommend MemWin for online use, sparse uniform encoding as the offline baseline, and benchmarks that test the motion interpolation misses.",
+    "abs": "http://arxiv.org/abs/2612.10626v1",
+    "pdf": "https://arxiv.org/pdf/2612.10626v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文提出 MemWin：以保留查询帧和覆盖全部历史的关键帧记忆、并统一到查询帧尺度的方式，让前馈 4D 重建模型在常数显存下对数千帧长视频做在线点查询推理；同时揭示现有基准可被「稀疏均匀编码＋轨迹插值」通过，并构建 HOT3D-Long 加以区分。",
+      "relevance_reason": "其「锚定查询帧＋全局关键帧记忆」的窗口状态组织与长时视觉证据筛选，可能为 VLM 长视频中的 latent 记忆与证据选择提供线索；而关于插值捷径掩盖密集推理收益的基准分析，可供核查 LVR 评价中的伪捷径与动态计算成本收益。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:26:35.177774+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

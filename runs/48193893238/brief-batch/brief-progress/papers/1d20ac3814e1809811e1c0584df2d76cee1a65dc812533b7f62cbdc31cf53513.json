@@ -1,0 +1,91 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11421",
+  "input_sha256": "45f0e2653e8a731e01bf12508297fb30959c629113d671a4357af7b9ecccc048",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:18:28.605702+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1943,
+        "output_tokens": 811,
+        "total_tokens": 2754,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 596
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11421",
+    "title": "MGraph: A Multi-Level Graph-Based System for Observing, Diagnosing, and Simulating Large-Scale LLM Training",
+    "authors": [
+      "Yulong Ao",
+      "Qingliang Zhang",
+      "Weitao Li",
+      "Ke Yang",
+      "Yufeng Yang",
+      "Shaopu Song",
+      "Da Chen",
+      "Xingyi Han",
+      "Shun Yao",
+      "Xingchuan Gu",
+      "Yuze Wenren",
+      "Zhenhua Fan",
+      "Xiangjun Song",
+      "Zihang Ma",
+      "Gengxin Li",
+      "Songlin Li",
+      "Mingliang Tao",
+      "Huiyang Li",
+      "Lai Yuan",
+      "Xunhao Lai",
+      "Haohai Sun",
+      "Pengyu Zhao"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.DC",
+      "cs.PF"
+    ],
+    "comment": "38 pages, 13 figures, 6 tables",
+    "summary": "In large-scale LLM training, distributed synchronization and concurrent streams obscure what truly limits end-to-end performance: delays propagate across devices, while local speedups often fail to shorten step time. Disconnected workload, framework, and hardware measurements further hide whether slowdowns stem from load skew, execution stalls, or hardware faults. Existing tools sit at two extremes: kernel tracers are too heavy for continuous production use and lack end-to-end dependency context, whereas coarse stage-level models miss fine-grained overlap. We present MGraph, a system unifying lightweight runtime observability with multi-level dependency-graph modeling. Exploiting the static schedule of synchronous training, MGraph compiles job configurations and framework semantics into an all-rank dependency graph (PipelineIR and OperationIR). At runtime, it collects workload metrics, operation traces, kernel and call-stack traces (KernelIR), and hardware telemetry, aligning them onto the graph via semantic identities, submission order, and a shared clock. A single critical-path timing model separates execution time, host launch delays, and wait delays for bottleneck observation, root-cause diagnosis, and what-if simulation. Deployed in production training and daily development, MGraph has guided optimizations raising per-GPU effective TFLOPs by over 15% cumulatively, while pre-deployment simulation correctly predicts whether each change helps in all five evaluated comparisons. In two live production slowdowns, diagnosis isolates each fault to one machine, distinguishing GPU clock throttling from host-side interrupt stalls. With symmetric-rank pattern reuse, MGraph compiles 100K-GPU graphs in 41.8 s using 7.4 MB. In production runs, sampling every 20 steps adds under 0.1% overhead, and on-demand binding keeps single-step diagnosis to tens of seconds.",
+    "abs": "http://arxiv.org/abs/2612.11421v1",
+    "pdf": "https://arxiv.org/pdf/2612.11421v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "MGraph 把大规模同步训练的作业配置与框架语义编译成全 rank 的多层依赖图，并将运行时指标、算子/内核与调用栈 trace、硬件遥测按语义身份和共享时钟对齐，用关键路径模型区分执行、host 启动与等待延迟，支持瓶颈观测、根因诊断和部署前模拟。",
+      "relevance_reason": "其关键路径延迟归因思路可供核查是否用于量化多步/循环 latent 推理中各阶段的启动与等待开销，从而评估 THINK/LOOK/STOP 的实际成本；但论文聚焦分布式训练系统，与视觉推理无直接联系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:18:28.605702+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

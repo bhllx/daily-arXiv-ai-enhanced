@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.09967",
+  "input_sha256": "ffd1e2c7131401e6644b141e9aa300b0b35f59a6f0e6ef8257569e5ef51deb13",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-09T00:33:25.984784+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1976,
+        "output_tokens": 706,
+        "total_tokens": 2682,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 504
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.09967",
+    "title": "Crescent Moon: One-Pass Object Detection from a Small Vision-Language Model",
+    "authors": [
+      "Jakob Frick"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "11 pages, 8 figures, 7 tables. Code: https://github.com/koogle/crescent-moon Weights: https://huggingface.co/jfrick/crescent-moon",
+    "summary": "During pretraining, small vision-language models (VLMs) learn a visual understanding of the world, but due to the causal generation of responses VLMs are often too slow for object detection. Inspired by diffusion-based drafting for language models, we implement VLM object detection as a one-pass task: we add learnable slots to a frozen Moondream 2 model (1.9B), fill them in a single forward pass, and decode them through the model's existing representations. We train a set of low-rank adapters and a linear objectness head (predicting whether a slot holds an object) on 46k COCO and 17.7k teacher-labelled images. On our COCO val2017 evaluation split, Crescent Moon achieves 0.696 F1 at IoU 0.5 in 90 ms per image on one L40S, predicting across a fixed 80-class vocabulary without per-image class prompts. Moondream 3.1 (9.3B), prompted with the ground-truth classes present in each image, achieves 0.684 in 204 ms. On unseen Pascal VOC 2007, Crescent Moon scores 0.857 versus Moondream 3.1's 0.862 (50 ms vs. 96 ms). Contrary to a dedicated model such as YOLO11x, this detector is more robust to domain shift. Because its latency does not grow with the number of categories (90 ms/image on COCO and 104 ms/frame on two tested MOT17 street scenes on one L40S), it is practical for continuous detection on video streams. We found small-object recall to be worse than either Moondream model, but we can close this gap through tiling, which is a lever to trade off speed against recall.",
+    "abs": "http://arxiv.org/abs/2612.09967v1",
+    "pdf": "https://arxiv.org/pdf/2612.09967v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "在冻结的 Moondream 2（1.9B）中加入可学习 slot，用单次前向填充并通过模型既有表示解码，配合 LoRA 与线性 objectness head 训练，实现不随类别数增长延迟的并行目标检测。",
+      "relevance_reason": "以 slot 单次填充替代 AR 逐 token 生成并用既有表示读出，可为并行 latent 状态生成与「答案是否真正使用 latent 内容」提供核查线索；但任务本身是检测而非推理，迁移到 LVR 的收益与成本尚待验证。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-09T00:33:25.984784+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}
