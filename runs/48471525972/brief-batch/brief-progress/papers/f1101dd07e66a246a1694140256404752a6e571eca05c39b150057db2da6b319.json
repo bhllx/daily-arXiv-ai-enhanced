@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12468",
+  "input_sha256": "e7e3512eea3ff1f123bb840a0d791b62fb35c3f277d50b5829050e8ebb90b98c",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:35:59.817492+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1955,
+        "output_tokens": 924,
+        "total_tokens": 2879,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 697
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12468",
+    "title": "Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations",
+    "authors": [
+      "Yunqi Zhang",
+      "Vassil Dimitrov",
+      "Shaileshh Bojja Venkatakrishnan",
+      "Shayan Hamidi Dehshali"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.CL",
+      "cs.DC",
+      "cs.MS"
+    ],
+    "comment": null,
+    "summary": "Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores reinforcement learning (RL) rollouts gets different log-probabilities than the inference engine that generated them, GPUs from different vendors and generations give different outputs, and auditors cannot tell tampering and bugs from numerical noise. Implementations add the same products in different orders, and rounding to BF16 occasionally turns a last-bit difference into a different stored value. Existing fixes, such as deterministic, batch-invariant kernels, make every component run the same kernels in the same order, which ties agreement to one implementation. We specify the result instead. Under correctly rounded inference, every stored value is the exact result of its operation, rounded once, so any two compliant implementations produce identical bits, whatever their kernels, batching, parallelism, or GPU. Exact computation is slow, but today's FP32 results almost always round correctly already. Certified rounding keeps fast tensor-core arithmetic, proves most outputs correctly rounded with a rigorous error bound from a validated hardware model, and recomputes the rest. For attention, an integer base-2 running maximum makes FlashAttention's BF16 probabilities independent of tiling. With Certunda, our implementation, the whole Llama-3.1-8B-Instruct model gives the same bits on NVIDIA H100 and AMD MI300X across batch sizes, tensor-parallel degrees, and decoding modes, and only 2-8% of linear-layer outputs are recomputed. Our RL rollouts generated on MI300X and rescored on H100 agree on every log-probability, while vLLM and Hugging Face differ on more than 90% of tokens. In small-batch decoding, certification costs 1.6-2.2x the same kernel without it, and with FP64 matrix units for larger batches, certified rounding is 6-144x faster than exact accumulation.",
+    "abs": "http://arxiv.org/abs/2612.12468v1",
+    "pdf": "https://arxiv.org/pdf/2612.12468v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文提出 Certunda：借助经校验的硬件误差界证明多数 FP32 输出已被正确舍入，仅重算少数不确定结果，并用整数指数运行最大值使 FlashAttention 的 BF16 概率与分块无关，从而在不同 GPU、批大小与张量并行下得到逐位一致的 LLM 推理结果。",
+      "relevance_reason": "其「注意力输出会因分块、批大小与硬件产生位级差异」的结论，可能影响跨实现比较 latent 状态、KV 缓存与相似度指标时的可复现性，可供核查评价流程的数值噪声来源；但与 LVR 的状态生成和训练机制无直接联系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:35:59.817492+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

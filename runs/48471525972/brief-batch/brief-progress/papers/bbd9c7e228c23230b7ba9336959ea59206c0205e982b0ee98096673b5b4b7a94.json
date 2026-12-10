@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12010",
+  "input_sha256": "18dc3000ad9fad788c3eba71fdac1eb3a8c547a4801763767e72353a5f485f3f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:40:21.617030+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1868,
+        "output_tokens": 749,
+        "total_tokens": 2617,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 537
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12010",
+    "title": "LAMP: Efficient Online Video Understanding via Read-While-Write KV Cache",
+    "authors": [
+      "Rui Yang",
+      "Wentao Zheng",
+      "Yiran Qiao",
+      "Jing Ma"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Streaming video understanding requires answering queries at any time as frames arrive, using only observations available so far. An effective streaming memory should therefore balance context length, computational efficiency, and response latency. To achieve these goals, we seek three desirable properties: (i) adaptive merging, which combines saliency, diversity, and memory occupancy to guide merging and extend historical context under a fixed budget; (ii) key-value (KV) cache reuse, which answers queries directly from the cache without re-encoding past content; and (iii) immediate readability, which makes newly observed content accessible to queries without waiting for additional frames. However, combining these properties is challenging: updating cached visual representations can invalidate later cache entries that depend on them. Existing approaches often trade off one of these properties to preserve the others. Our key insight is to organize consecutive frames into groups and recompute only the KV entries for the newest group as new frames are added to it. The entries for earlier groups remain unchanged and reusable, allowing queries to access newly observed content without re-encoding the visual history. Based on this, we propose Lamp, a training-free streaming memory that combines Live-Tail Memory with Adaptive Merging while preserving Prefix KV reuse. Extensive experiments show that LAMP consistently outperforms strong training-free baselines on streaming benchmarks. With a 6K-token budget, LAMP reduces LLM computation by roughly 4-22$\\times$ relative to these baselines, while keeping visual KV storage and time to first token bounded as the stream grows.",
+    "abs": "http://arxiv.org/abs/2612.12010v1",
+    "pdf": "https://arxiv.org/pdf/2612.12010v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "提出免训练的流式视频记忆 LAMP：将连续帧分组，新增帧时只重算最新组的 KV 条目，使早期组 KV 保持不变并可复用，同时结合按显著性、多样性与占用率的自适应合并，在固定 token 预算下直接由缓存回答查询。",
+      "relevance_reason": "把 KV 缓存视为受预算约束的多模态内部状态，讨论视觉证据如何保留、新观测如何即时可读及重算带来的失效问题，与「获取证据—缓存/注意力结构—实际成本」这条线索直接相关，值得核查其分组重算对 latent 状态更新的启示。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:40:21.617030+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

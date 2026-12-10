@@ -1,0 +1,68 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11733",
+  "input_sha256": "f46b88cee85288c6cd2f048066130b93c2951d58525d077cc0f54cc1cdca87f3",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:42:27.607958+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2179,
+        "output_tokens": 632,
+        "total_tokens": 2811,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 406
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11733",
+    "title": "What Actually Matters in Parameter-Efficient Fine-Tuning? Scale and Placement Dominate Method and Precision Under a Consumer-GPU Budget",
+    "authors": [
+      "Kanak Anil Malpani"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "25 pages, 4 figures, 12 tables. 54 training runs (3 models x 6 PEFT methods x 3 seeds) with Holm-Bonferroni-corrected significance testing and matched RTX 4060/4090 profiling; analysis scripts included as ancillary files. An earlier 8-page version was accepted (non-archival) at the GroundLM workshop, EMNLP 2026",
+    "summary": "A practitioner with one consumer GPU and a specialized task faces four decisions: how large a base model to use, where to put adapters, which parameter-efficient fine-tuning (PEFT) method to use, and at what precision to hold the frozen weights. The literature answers the third at length and the others barely at all. We run the full cross-product of six PEFT methods (LoRA, QLoRA, DoRA, PiSSA, LoftQ, AdaLoRA), three base models (Qwen2.5-1.5B/7B, Llama-3-8B) and two math benchmarks (GSM8K, MATH) under one budget, three seeds per cell, with Holm-Bonferroni-corrected significance tests and matched RTX 4060/4090 profiling. The four decisions differ in value by over an order of magnitude. Ordered by effect on GSM8K accuracy: base-model scale (+12.10 points, 1.5B to 7B at fixed 4-bit precision), adapter placement (+5.80, attention-only to all-linear), adapter method (+2.20, LoRA to PiSSA), rank (+1.70, r=16 to 64) and weight precision (+0.80, 4-bit to BF16); the scale row spans 1.5B to 7B and the rest are measured at 1.5B. Normalized by the VRAM each decision costs, scale returns 3.56 points/GB against precision's 0.29, a factor of 12.5, so 4-bit quantization is better understood as the enabling step for the decision that matters most than as a memory-saving compromise. We also correct a framing error common in this area, including our own earlier report: an adapted 1.5B model does beat an unadapted 7B model (71.40 +/- 0.27 vs 68.50 +/- 0.42, p=0.001), but loses to an adapted 7B by 11.90 points and to 4-bit 7B adaptation by 9.10 points at equal memory, so adaptation substitutes for scale only when inference cost, not training memory, binds. The method ordering is identical across all models and benchmarks (Kendall's tau=1.0, p=0.003), but sub-point differences resolve only at 7B and 8B, where seed variance is tighter. Code and analysis scripts are released.",
+    "abs": "http://arxiv.org/abs/2612.11733v1",
+    "pdf": "https://arxiv.org/pdf/2612.11733v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "该论文在消费级 GPU 预算下对六个 PEFT 方法、三个基座模型和两个数学基准做全交叉训练与显著性检验，比较模型规模、适配器放置、方法与量化精度四个决策对准确率的贡献，并按显存开销归一化。",
+      "relevance_reason": "其「适配器放置（仅 attention 还是全部 linear）」与按显存归一化的收益比较，可能可供核查 LVR 中 latent 状态注入层位置的选择以及 THINK/LOOK/STOP 的增益—成本度量方式；但论文本身是纯文本 LLM 微调基准，未涉及视觉输入或推理期 latent 状态。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:42:27.607958+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

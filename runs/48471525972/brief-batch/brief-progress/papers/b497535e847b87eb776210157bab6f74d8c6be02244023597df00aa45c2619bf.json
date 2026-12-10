@@ -1,0 +1,80 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.02142",
+  "input_sha256": "1d8a5dcceaebe1bd447a512611deebcf2cd0ff74d2cdf6f06521e88f35fbb94b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:42:50.824391+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1888,
+        "output_tokens": 801,
+        "total_tokens": 2689,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 556
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.02142",
+    "title": "Late Activation: A Better Reward-Diversity Trade-off for RL-Tuned Flow Models",
+    "authors": [
+      "Runguo Li",
+      "Zijia Wang",
+      "Minglei Wang",
+      "Aizierjiang Aiersilan",
+      "Liang He",
+      "Xi Xiao",
+      "Zixia Wang",
+      "Dezhen Lu",
+      "Qingpo Wu"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CV",
+      "cs.ET",
+      "cs.GR"
+    ],
+    "comment": "26 pages, 15 figures",
+    "summary": "Online reinforcement learning (RL) has become a standard way to align text-to-image flow models with human preferences, but it erodes a property users value as much as quality: variety. After RL tuning, the images for one prompt converge on one composition; on SD3.5-Medium tuned with DiffusionNFT, held-out CLIP diversity falls to 38% of the base model's. Rather than retrain with a new objective, as most existing remedies do, we ask where along the sampling path diversity is lost and whether the reward needs that loss. Switching the adapter off by noise level reveals a sharp asymmetry: the collapse happens in the first few high-noise steps, where the adapter steers every seed toward the same layout, while the reward added there is largely redundant, since later steps recover it from the base model's own composition. Training needs these steps; sampling does not. We therefore propose late activation: the base model composes the image and hands over to the adapter below a noise level τ, with no retraining and no extra network evaluations. It keeps 96% of NFT's reward gain with 25% higher CLIP diversity and 23% less drift, beats early stopping and velocity or LoRA-weight scaling at matched reward, matches annealed guidance at half its sampling time, and holds across three rewards and four RL methods. Paired with a stronger training tilt, it improves on default NFT in reward and diversity at once, over ten training seeds per arm. Our noise-level attribution also offers a simple diagnostic of where RL tuning gains reward and loses diversity.",
+    "abs": "http://arxiv.org/abs/2612.02142v1",
+    "pdf": "https://arxiv.org/pdf/2612.02142v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究 RL 微调文生图 flow 模型后多样性坍缩的问题，通过按噪声水平关停适配器做归因，发现坍缩集中在高噪声的前几步、而早期的奖励贡献大多被后续步骤补回，据此提出推理期「晚激活」：低于噪声阈值 τ 再由适配器接管，无需重训即可保留大部分奖励增益并提升多样性。",
+      "relevance_reason": "其「按生成步/噪声水平做逐步贡献归因、并据此在推理期分阶段启用模块」的诊断与调度思路，可能可供核查 LVR 中 latent 轨迹各步贡献分配与 THINK/STOP 计算预算该放在何处的问题；但研究对象是图像生成的奖励对齐，与视觉推理无直接关系，需较多核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:42:50.824391+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

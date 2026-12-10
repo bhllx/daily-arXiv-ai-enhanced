@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12298",
+  "input_sha256": "f95a8cd743bf1264d8fbcff476f252ffd9af076851e4fb3321024d88a55b21ea",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:37:52.954624+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1973,
+        "output_tokens": 576,
+        "total_tokens": 2549,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 336
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12298",
+    "title": "UpBeat: Learning to Move Without Looking Ahead for Streaming Co-Speech Motion Generation",
+    "authors": [
+      "Md Mubtasim Ahasan",
+      "Pranjal Kumar Nandi",
+      "Aman Chadha",
+      "Amin Ahsan Ali",
+      "Md Mofijul Islam",
+      "A K M Mahbubur Rahman"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.GR",
+      "cs.SD",
+      "eess.AS"
+    ],
+    "comment": "25 pages. Project page: https://mubtasimahasan.github.io/UpBeat/",
+    "summary": "Embodied agents use gestures while speaking and listening, and thus require online motion generation conditioned only on the observed speech. However, existing methods often leak future information through their speech encoding and motion decoding. A bidirectional encoder, such as HuBERT, run over the whole window, gives every frame access to later speech despite a causal mask, and a symmetric motion decoder makes each frame depend on motion generated after it. To measure such leaks, we propose an end-to-end look-ahead audit that replaces the audio after a cut point with noise and finds the first output frame that changes. Using this approach, we show that even state-of-the-art causal models depend on future speech, one of them by at least 6.9 s. We also propose UpBeat, a streaming co-speech motion model with zero audio look-ahead, built on causally streamed speech representations and a causal residual-VQ motion decoder. To address the missing future context, we introduce on-policy privileged distillation, which trains UpBeat on its own guided rollouts with a token-level KL divergence to an offline teacher that observes the future speech context, while UpBeat observes only past speech. At inference, uncertainty-adaptive guidance lets the model rely more on speech when unsure what comes next. In addition, we build E3D-Online, an online conversational benchmark with speaking and listening subsets and a signed lead/lag timing metric. Our experiments show that on E3D-Online, UpBeat doubles the speech-motion retrieval accuracy of the strongest prior method, EMAGE (33.2% vs. 16.6%), although EMAGE observes 2 s of future speech. It also removes the 67 ms lag of our online baseline without distillation. On BEAT2, UpBeat outperforms StreamTalk run with zero look-ahead in FGD, and its beat consistency is closer to real motion than that of the offline EMAGE and LoM.",
+    "abs": "http://arxiv.org/abs/2612.12298v1",
+    "pdf": "https://arxiv.org/pdf/2612.12298v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文研究流式共语手势生成中的「偷看未来」问题：提出端到端 look-ahead 审计（截断点后音频换成噪声，定位首个输出变化的帧）以量化因果模型的未来信息泄漏，并构建 UpBeat——因果流式语音表示加因果 residual-VQ 运动解码器，辅以 on-policy 特权蒸馏（教师可见未来语音）和不确定性自适应引导，以及在线对话基准 E3D-Online。",
+      "relevance_reason": "任务本身是动作生成而非视觉推理，但「未来信息泄漏审计」可为核查 LVR 内部状态是否真正只依赖已观测证据、以及「特权教师蒸馏补偿缺失上下文」这一训练监督思路提供借鉴，值得人工核查其可迁移性。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:37:52.954624+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

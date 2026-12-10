@@ -1,0 +1,77 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.13428",
+  "input_sha256": "7f4f35adc95272f89f4f35476033a7106fbff2c4471e8aa79ab42acf6fed1547",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:26:29.262590+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1802,
+        "output_tokens": 758,
+        "total_tokens": 2560,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 534
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.13428",
+    "title": "Improving Hybrid Attention for Efficient Autoregressive Video Generation",
+    "authors": [
+      "Liuzhou Zhang",
+      "Disen Lan",
+      "Harold Haodong Chen",
+      "Yuanlei Wang",
+      "Jingwen Wu",
+      "Kexu Cheng",
+      "Zhenhao Zhang",
+      "Haoqin Hong",
+      "Xinye Li",
+      "Harry Yang"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Hybrid attention bounds the growing key-value cache in autoregressive video generation, yet adapting pretrained models without training from scratch hinges on two challenges: (\\textbf{i}) aligning compact memory updates with chunk-wise generation, and (\\textbf{ii}) selecting which layers to replace without compounding errors across depth. We propose \\textbf{Video Hybrid Attention (VHA)}, which pairs an overlapping local softmax window with joint multi-frame memory updates. Rather than updating memory frame by frame, VHA constrains a shared-prior state jointly across correlated outgoing frames via a single linear solve, removing sequential write-order dependence while preserving temporal position. To select replacement layers under an exact budget, we introduce \\textbf{Discrete Layer Selection (DLS)}, which optimizes discrete layer sets through full-network feature alignment to capture cross-layer interactions rather than scoring layers in isolation. Combined with three-stage distillation, VHA and DLS preserve teacher quality at 50\\% replacement on VBench Short and Long, while a nominal 75\\% budget achieves a 2.14$\\times$ speedup and 51.7\\% peak memory reduction at 921 frames alongside a 4.19$\\times$ faster layer selection.",
+    "abs": "http://arxiv.org/abs/2612.13428v1",
+    "pdf": "https://arxiv.org/pdf/2612.13428v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出 VHA：在自回归视频生成中以重叠局部 softmax 窗口配合多帧联合记忆更新，用一次线性求解同时更新共享先验状态以消除逐帧写入顺序依赖；并用 DLS 通过全网特征对齐在预算内挑选被替换的层，配合三阶段蒸馏在 50% 替换下保持教师质量。",
+      "relevance_reason": "其「多帧联合更新记忆状态」与按层选择替换注意力的做法，可能为 LVR 中推理状态的更新顺序（逐帧 AR 与并行联合更新）以及哪些层承载任务必要视觉信息的诊断提供方法线索，但迁移到 VLM 推理尚需核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:26:29.262590+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

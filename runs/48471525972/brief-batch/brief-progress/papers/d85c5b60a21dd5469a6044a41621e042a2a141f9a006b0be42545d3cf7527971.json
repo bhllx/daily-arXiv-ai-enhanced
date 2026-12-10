@@ -1,0 +1,76 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12433",
+  "input_sha256": "2b666027237e04471830cd5108dbfd4c7af67896cd04c128112ef034dd2b09bc",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:36:18.172073+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1877,
+        "output_tokens": 616,
+        "total_tokens": 2493,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 367
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12433",
+    "title": "Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers",
+    "authors": [
+      "Qizhuo Xie",
+      "Fang Niu",
+      "Jiaxuan He",
+      "Hui Qiu",
+      "Qi Zheng",
+      "Xiangyu Wu",
+      "Bin Chong",
+      "Tieke He"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "comment": "8 figures, 3 tables",
+    "summary": "Looped Transformers scale test-time compute by reusing a weight-shared block, yet refreshing all context keys and values every loop costs $O(Tn^2)$ attention operations and scales autoregressive KV memory by $T$. Caching keys and values once keeps attention linear in $n$ with a single cache, but often degrades reasoning accuracy. Comparing standard looped Transformers (LT) against frozen-KV looped Transformers (FLT), we show that their expressivity boundary depends on parallel cross-loop context updates. Through parallel updates, LT matches any unshared Transformer of the same depth without extra heads, folds arbitrarily many one-layer heads into two single-head loops, and solves parity in two loops with logarithmic positional encodings. Two-loop FLT still matches LT when a few adaptive queries over the raw context suffice, as on orderedness and length-dependent parity. Under finite-precision tiled softmax, however, freezing an uncontextualized input KV cache reduces any $T$-loop FLT to a $T$-round two-party communication protocol across any input partition. This forces at least $k$ loops on $k$-hop layered pointer chasing versus $\\lceil\\log_2(k+1)\\rceil$ for LT, and linearly many loops on set disjointness versus two for LT. Contextualizing the cache with initial LT loops before freezing halves the remaining sequential FLT loops per initial loop while keeping later loops linear in $n$. Controlled experiments and exact analytical verification confirm our theory.",
+    "abs": "http://arxiv.org/abs/2612.12433v1",
+    "pdf": "https://arxiv.org/pdf/2612.12433v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "论文从表达力角度比较标准 looped Transformer 与冻结 KV 的 looped Transformer：并行跨循环上下文更新使其匹配同深度非共享模型，而冻结未上下文化的输入 KV 缓存会退化为有限轮通信协议，在指针追踪、集合不相交等任务上需要更多循环；并提出先用若干 LT 循环上下文化缓存再冻结可减半所需循环，辅以受控实验与解析验证。",
+      "relevance_reason": "为循环计算作为 latent 推理状态迭代更新提供表达力与缓存复用的理论边界，与「循环/动态计算是否足够」及缓存、注意力结构如何影响 latent 状态使用的研究兴趣直接相关，可供核查其通信下界与上下文化缓存思路能否迁移到多模态 LVR 的循环深度—成本权衡。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:36:18.172073+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

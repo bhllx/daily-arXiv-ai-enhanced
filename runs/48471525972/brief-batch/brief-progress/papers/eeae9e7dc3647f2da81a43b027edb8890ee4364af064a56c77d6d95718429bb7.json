@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12889",
+  "input_sha256": "d3e2789a32528e178be0c84555dfb78ff75cbf56f41a9d28b3bb05b8940b57aa",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:31:01.614529+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1922,
+        "output_tokens": 806,
+        "total_tokens": 2728,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 615
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12889",
+    "title": "Depth Is Not Enough: Compositional Generalization in Looped Transformers",
+    "authors": [
+      "Quentin Guilhot",
+      "Hugh Blayney",
+      "Xiaowen Dong"
+    ],
+    "categories": [
+      "cs.LG"
+    ],
+    "comment": "26 pages, 23 figures",
+    "summary": "Compositional generalization requires reusing familiar operations in new combinations. For computations whose dependencies form a Directed Acyclic Graph (DAG), this involves both locating each operation's operands (syntax inference) and computing with them (syntax execution). Looped Transformers have demonstrated impressive generalization abilities by repeatedly applying a shared block, but it is unclear to what tasks they can generalize and why. In this work we introduce a task ladder, from prefix scans to serialized arithmetic trees, that progressively increases the difficulty of syntax inference. Models are trained on small compositions and tested on larger ones. The reference computation of every task is fully known, but models must infer its syntax from the input and then execute it. This lets us supply the operand positions to a trained model and test the cause of a compositional failure. On this ladder, looped models fit every task in the training range but extrapolate only when each operand lies at a fixed offset from its operation. Larger models, other positional encodings, chain-of-thought and a pretrained 3.5B looped model do not close this gap. Test-time interventions identify syntax inference as a main cause of this failure: restricting a frozen model's attention to the true operand positions repairs extrapolation on scans and, one depth beyond training, most of it on trees. A per-operation error decomposition supports this: beyond the training range, wrong tree operators attend away from their operands. Adding iterations, by contrast, does not help: beyond a few iterations, accuracy stops improving. Computational depth is therefore not enough: looped models must also learn to locate operands in a way that holds beyond the training range. Our results highlight limitations of current looped models and improve our understanding of what enables compositional generalization.",
+    "abs": "http://arxiv.org/abs/2612.12889v1",
+    "pdf": "https://arxiv.org/pdf/2612.12889v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "论文用从前缀扫描到序列化算术树的任务阶梯，在小型组合上训练、较大组合上测试，检验 looped Transformer 的组合外推，并通过提供真实操作数位置和逐操作误差分析定位失败原因。",
+      "relevance_reason": "虽为纯文本合成任务，但其「深度不等于计算」、增加循环迭代收益饱和及操作数定位失败的分析，可能为 LVR 中循环 latent 状态更新、视觉证据筛选与长度泛化提供负结果和诊断线索，值得核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:31:01.614529+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

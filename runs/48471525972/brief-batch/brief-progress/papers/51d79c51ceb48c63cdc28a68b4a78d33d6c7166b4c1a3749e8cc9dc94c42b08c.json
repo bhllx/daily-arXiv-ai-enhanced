@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12113",
+  "input_sha256": "1ca70e1eaa6e5889650a483528a0853bd15727c8bcd88870529e71d2c495638d",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:39:41.195000+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1863,
+        "output_tokens": 587,
+        "total_tokens": 2450,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 370
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12113",
+    "title": "Spectral Tracing for Fast Diffusion",
+    "authors": [
+      "Ting-Hsun Chi",
+      "Brian Chao",
+      "Lior Yariv",
+      "Howard Xiao",
+      "Gordon Wetzstein"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.GR",
+      "cs.LG"
+    ],
+    "comment": "27 pages (11 main + 16 supplementary), 15 figures, 8 tables. Project page: https://bchao1.github.io/spectral-tracing/",
+    "summary": "Progressive-resolution samplers speed up diffusion models by denoising early steps at low resolution. They work because diffusion generates images from coarse to fine in frequency, and high frequencies stay hidden in noise until later denoising steps. However, existing samplers hand-pick a small range of stages, such as 1/4, 1/2, and full resolution, and determine when to upsample the image based on carefully-tuned hyperparameters or statistics derived from a large dataset that are shared across all samples. Here, we introduce Spectral Tracing, a training-free sampler that grows the latent resolution with each sample's spectral frontier, the highest frequency that has emerged from noise. At each step, Spectral Tracing infers the power at the Nyquist frequency of the current latent, the highest frequency that the latent can represent. It infers this power from lower frequencies that are already clean, and grows the latent as soon as this frequency emerges from noise. The number of stages and their sizes are therefore no longer hyperparameters, instead adaptively estimated in an online, per-sample fashion. On FLUX.2 [klein] at $2048^2$, Spectral Tracing samples natural images $4.7\\times$ faster than full-resolution sampling with comparable image quality, and outperforms other training-free acceleration approaches in image quality at the same speed.",
+    "abs": "http://arxiv.org/abs/2612.12113v1",
+    "pdf": "https://arxiv.org/pdf/2612.12113v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "提出免训练的扩散采样器 Spectral Tracing：每步用已干净的低频外推当前 latent 的 Nyquist 频率功率，据此判断高频何时从噪声中浮现，并按样本在线自适应增加 latent 分辨率，在 FLUX.2 上取得约 4.7 倍加速。",
+      "relevance_reason": "其「以频谱前沿作为每样本在线扩张计算量的判据」可供核查，或可类比 LVR 中何时增加计算、何时停止的决策，以及用频域探针判断 latent 状态里视觉细节是否已真正浮现；但属图像生成加速，迁移为推测。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:39:41.195000+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

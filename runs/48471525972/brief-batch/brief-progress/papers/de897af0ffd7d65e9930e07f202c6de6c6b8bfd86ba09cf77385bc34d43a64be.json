@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12698",
+  "input_sha256": "8f1b63af1c3c145ce6dc16a89c153c783b209b5b2b09a71c54ffc0cd00af41d1",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:33:01.942298+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1856,
+        "output_tokens": 673,
+        "total_tokens": 2529,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 443
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12698",
+    "title": "OctGrow: Efficient 3D Generation via Sparse Octree Growth",
+    "authors": [
+      "Liewen Liao",
+      "Han Li",
+      "Yaoming Wang",
+      "Zijun Zhao",
+      "Chunyu Feng",
+      "Songan Zhang",
+      "Ming Yang"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": "Accepted at AAAI 2027. Extended version with additional theoretical derivations, implementation details, qualitative results, and ablation studies",
+    "summary": "High-resolution 3D generation remains costly because volumetric computation scales cubically with resolution. Existing multiscale 3D methods apply coarse-to-fine computation mainly to geometry, leaving node-latent synthesis until after the final computational domain is constructed. Consequently, the entire node-latent trajectory is computed on the finest domain, while geometry and node-latent generation remain sequential. We introduce OctGrow, a conditional 3D generation paradigm that aligns multiscale geometry refinement and node-latent transport throughout sparse-octree growth, moving early latent computation to coarse domains and allowing the two processes to overlap through pipeline-parallel inference. OctGrow realizes this coupling through two components. To recursively construct the computational domains as parent-conditioned refinements, we propose Conservative Surface Density, a geometry representation that explicitly parameterizes scale-local surface geometry and cross-scale allocation. To transport node latents across the changing computational domains while maintaining cross-scale probability-path continuity, we formulate Sparse Octree Flow with sparsity-aware re-noising for variable-cardinality child groups. Evaluated under text conditioning on Toys4K, OctGrow maintains competitive rendering quality while reducing generator FLOPs by 80.2\\% and achieving a $2.27\\times$ amortized end-to-end speedup at batch size 4.",
+    "abs": "http://arxiv.org/abs/2612.12698v1",
+    "pdf": "https://arxiv.org/pdf/2612.12698v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "OctGrow 提出条件 3D 生成框架，在稀疏八叉树增长中同步进行多尺度几何细化与 node-latent 传输，让早期 latent 计算落在粗粒度域，并用稀疏八叉树 flow 与稀疏感知重加噪保持跨尺度概率路径，报告生成器 FLOPs 降低约 80%。",
+      "relevance_reason": "其「计算域逐级扩张时 latent 轨迹如何跨尺度传输、按可变基数重加噪」与粗域优先的算力分配，可能为 LVR 的层级 latent 状态更新和动态计算分配提供可核查的方法线索，但任务域相距较远，迁移性需自行判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:33:01.942298+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12170",
+  "input_sha256": "12514437e41e930423162c934165c063840c0f2548ed562f049b2cbf034c2918",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:38:59.421405+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 2003,
+        "output_tokens": 340,
+        "total_tokens": 2343,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 134
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12170",
+    "title": "BLADE: Block-Level Adaptive Mask Discovery with Error Compensation",
+    "authors": [
+      "Mohammad Mozaffari",
+      "Mahyar Najibi"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "comment": null,
+    "summary": "N:M sparsity is the pattern hardware accelerates, but selecting its masks well is either cheap or good, not both: one-shot pruners leave a large quality gap to end-to-end learned masks, while the learned reference, MaskLLM, needs over a thousand GPU-hours and hundreds of gigabytes of GPU memory at 2:4, and runs out of memory beyond it. We present BLADE (Block-Level Adaptive mask Discovery with Error compensation), which reaches learned-mask quality at a small fraction of end-to-end cost by recasting whole-model N:M compression as a sequence of block-local solves: each block takes its inputs from the already-compressed stream and trains against the dense model's outputs, so upstream error is absorbed rather than compounded, and each solve runs a differentiable Gumbel-softmax search over the block's per-group keep-patterns, then re-optimizes the surviving weights under the frozen mask. Block-local mask learning sees a gradient that vanishes as the relaxation hardens; with a fair per-optimizer search, only the sign-based Lion transfers, carrying one mask-stage configuration per pattern, tuned on a single block of the smallest model, unchanged across blocks and models. Against one-shot and learned baselines on three non-reasoning models, BLADE-Full matches MaskLLM's 2:4 downstream accuracy with about 26x less GPU memory and 49x fewer GPU-hours on a single GPU, and at 4:8, where no end-to-end learned masks exist, it attains the best downstream accuracy on every model, 2.0% to 3.5% points above the strongest baseline, its 4:8 models surpassing MaskLLM's 2:4 accuracy. On three reasoning models from 0.6B to 20B parameters, with their MLP projections pruned at 4:8, BLADE-Full retains 78%, 85%, and 92% of dense thinking-mode accuracy, against 59%, 81%, and 88% for the strongest one-shot baseline. At the stricter 2:4 pattern, it matches or exceeds that baseline's 4:8 accuracy on all three.",
+    "abs": "http://arxiv.org/abs/2612.12170v1",
+    "pdf": "https://arxiv.org/pdf/2612.12170v1",
+    "AI": {
+      "category": "EXCLUDE",
+      "priority": "NONE",
+      "brief_summary": "BLADE 将整模型 N:M 稀疏掩码选择改写为逐 block 的局部求解，用 Gumbel-softmax 搜索保留模式并以冻结掩码重优化权重，从而以更低显存与算力达到学习式掩码的质量，并在若干推理模型上评测剪枝后的 thinking 模式准确率。",
+      "relevance_reason": "论文属权重剪枝与压缩效率问题，虽在推理模型上测 thinking 模式精度，但不涉及 latent 状态的表示、生成、使用或停止决策，也无可核查的 LVR 方法借鉴线索。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:38:59.421405+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

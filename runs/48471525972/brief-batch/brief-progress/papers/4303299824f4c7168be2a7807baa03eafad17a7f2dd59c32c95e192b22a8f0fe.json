@@ -1,0 +1,72 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12775",
+  "input_sha256": "06b21ac86e492bdbdd6262bb9f95a42701df11e58a349b7d0175f65cf41785e4",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:32:15.963583+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1970,
+        "output_tokens": 755,
+        "total_tokens": 2725,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 509
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12775",
+    "title": "SDForcer: Cell-Local Surface-Distance Forcing for O-Voxel Shape Autoencoding",
+    "authors": [
+      "Shengming Cao",
+      "Jiaming Zhang",
+      "Zhenkai Wang",
+      "Yuchi Ma",
+      "Xinglin Hou"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "The reconstruction fidelity of a shape variational autoencoder bounds the geometry available to a downstream 3D generator. Mesh decoders are either field-based, extracting the surface from a scalar field, or field-free, like O-Voxel in TRELLIS.2, which predicts each active cell's mesh attributes directly as a strong practical baseline. Yet nothing in a field-free decoder locates the surface relative to the cell's corners, edges, and dual vertex. Without this local geometric context, direct attribute and rendering losses leave sub-voxel vertex placement under-constrained, especially on occluded interior surfaces, and lack local cues to reject false-positive borderline voxels. We present SDForcer, which introduces corner query features into the O-Voxel decoder via a shared coordinate-conditioned operator on each active cell feature to predict the dual vertex and quad-splitting weight. During training, a linear readout on this operator forms an auxiliary cell-local distance field constrained at the eight corners by unsigned distance magnitudes, which also enter the encoder. Edge-zero and dual-point objectives add targeted supervision at surface crossings and dual vertices. Because these query features remain on the inference path without contouring the field, SDForcer improves geometric reconstruction while keeping mesh extraction field-free for open, non-manifold, and thin shapes. On Toys4k-PBR at resolution 512, under the same training budget and 32-channel latent width as fine-tuned TRELLIS.2, SDForcer lowers all-surface mesh distance by 4.4\\% (lower on 96\\% of shapes) and matches or exceeds it on all six metrics with a calibrated decoding threshold. Gains hold on a harder Sketchfab test set and transfer without retraining from resolution 512 to 1024, lowering mesh distance on both sets by 4.9\\% and 2.1\\% over the fine-tuned baseline (8.4\\% and 14.4\\% over official TRELLIS.2).",
+    "abs": "http://arxiv.org/abs/2612.12775v1",
+    "pdf": "https://arxiv.org/pdf/2612.12775v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "针对 O-Voxel 这类无场网格解码器缺乏格内局部几何上下文的问题，在活跃 cell 特征上引入坐标条件算子并预测 dual vertex 与分裂权重，训练时用线性读出构成以八角点无符号距离为约束的 cell 局部距离场作辅助监督，推理仍保持 field-free 网格提取，在 Toys4k-PBR 与 Sketchfab 上降低网格距离。",
+      "relevance_reason": "其「在内部特征上加共享坐标条件算子＋线性读出形成局部距离场辅助监督、且该查询特征保留在推理路径」的设计，可供核查是否能类比用于 LVR 中让 latent 状态保留并显式探测几何/视觉细节；但论文本身不涉及推理、证据或停止决策，迁移属推测。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:32:15.963583+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

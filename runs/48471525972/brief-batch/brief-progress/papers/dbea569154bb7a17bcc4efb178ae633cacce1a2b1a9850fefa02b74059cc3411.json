@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12081",
+  "input_sha256": "b0af965a3dee630078ef9cabef7faf7dfa65de408bacb184a83243aa771d3561",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:39:49.183081+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1873,
+        "output_tokens": 290,
+        "total_tokens": 2163,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 105
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12081",
+    "title": "Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100",
+    "authors": [
+      "Nadim Isaac",
+      "Nikhil Raman"
+    ],
+    "categories": [
+      "cs.LG",
+      "cs.DC"
+    ],
+    "comment": "16 pages, 4 figures, 13 tables. Code available at https://github.com/nadimisaac/spartan",
+    "summary": "Sparse weight matrices can reduce the cost of a transformer's MLP, which holds most of the model's weights. However, a dense kernel still stores, reads, and multiplies every zero, so a sparse model runs no faster than the dense original. We present Spartan, an IO-aware block-sparse matrix-multiplication kernel in Triton for SwiGLU MLPs that packs kept blocks contiguously so memory traffic scales with kept weights, and fuses the gate, up, and activation into one launch. Evaluated on A100 and H100 GPUs against dense cuBLAS, NVIDIA's 2:4 sparse kernel (cuSPARSELt), and a reduced-width dense MLP, Spartan lifts Qwen3-8B batch-1 decode throughput by 21-40% on an H100 and 33-57% on an A100 at 50-80% MLP sparsity while cutting memory by up to half. In decode it beats NVIDIA 2:4 and matches the reduced-width MLP. On compute-bound prefill products it beats dense from 50% sparsity (most strongly at block size 128) while trailing the reduced-width MLP, and in equal-budget 50% accuracy recovery on Qwen3-1.7B both 2:4 and whole-neuron pruning remain ahead.",
+    "abs": "http://arxiv.org/abs/2612.12081v1",
+    "pdf": "https://arxiv.org/pdf/2612.12081v1",
+    "AI": {
+      "category": "EXCLUDE",
+      "priority": "NONE",
+      "brief_summary": "提出 Spartan，一个针对 SwiGLU MLP 的 Triton 块稀疏矩阵乘 kernel，通过紧凑打包保留块并融合 gate/up/激活，在 A100/H100 上以稀疏权重换取显存与解码吞吐收益。",
+      "relevance_reason": "该工作属底层 kernel 与工程效率优化，未涉及视觉细节表示、latent 推理状态、证据获取或停止决策，与 LVR 主线及可迁移线索均缺少实质联系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:39:49.183081+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

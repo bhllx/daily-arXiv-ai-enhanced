@@ -1,0 +1,73 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12179",
+  "input_sha256": "3af5b0484f759c6316515ab040c9a9b961ab57dcbcecb6b5c5f5f66322994e6b",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:38:54.615646+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1831,
+        "output_tokens": 581,
+        "total_tokens": 2412,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 358
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12179",
+    "title": "This Person Does Not Exist: Synthetic-Subject Augmentation for Cross-Subject EEG Decoding",
+    "authors": [
+      "Philippe Forest",
+      "Giulia Lioi",
+      "Mai Pham Quyen",
+      "Adrien Merlini",
+      "Javen Shi"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Models trained for EEG-to-image decoding typically lose about half of their accuracy when they are evaluated on subjects they were not trained on. In this work, we look inside one such decoder, ATM, in order to understand how it relies on subject identity while processing signals from different subjects. To do so, we split each trial into the subject's mean event-related potential (ERP) over all images and an image-dependent residual, and show that ATM reads image content conditionally on this mean ERP. We use activation patching to trace this conditioning through electrode attention and feed-forward gates, which we find to be largely private to each training subject. Because of this, the mean ERP of a new subject finds no matching set of gates, which in turn generates a mean displacement of the embeddings that drives most of the accuracy loss on new subjects. Building on this diagnosis, we introduce SESAME (SynthEtic-Subject Augmentation with Mean ERPs), a new method of data augmentation that simulates training on synthetic subjects, making the model more resistant to test trials with unknown mean ERP. Without any data from the test subject, SESAME raises leave-one-subject-out top-1 accuracy on THINGS-EEG2 from 35.3% to 54.0%, 17 points above the best published inductive method.",
+    "abs": "http://arxiv.org/abs/2612.12179v1",
+    "pdf": "https://arxiv.org/pdf/2612.12179v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文诊断 EEG-to-image 解码器 ATM 的跨被试失效：把每个试次分解为被试平均 ERP 与图像相关残差，用 activation patching 追踪电极注意力与前馈门如何条件化于被试身份，并据此提出 SESAME 合成被试数据增强，在无目标被试数据时大幅提升留一被试精度。",
+      "relevance_reason": "其「先剥离被试/内容成分、再用 activation patching 做因果归因」的表示诊断思路，可能可供核查 LVR 中 latent 状态究竟承载视觉证据还是捷径（语言先验、固定位置等），但领域距离较远，需人工判断可迁移性。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:38:54.615646+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

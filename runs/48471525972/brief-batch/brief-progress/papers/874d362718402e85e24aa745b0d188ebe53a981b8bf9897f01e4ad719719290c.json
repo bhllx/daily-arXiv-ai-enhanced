@@ -1,0 +1,71 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11933",
+  "input_sha256": "8654cd40f9d32a760cae893d2645bcb35621802838bc4d9b474e5dad65968c70",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:40:45.519470+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1890,
+        "output_tokens": 545,
+        "total_tokens": 2435,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 335
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11933",
+    "title": "NeuralOS: Exact Removal of Weight Programs by Deterministic Replay",
+    "authors": [
+      "Adeyinka P. Adedigba",
+      "Daison Darlan",
+      "Zikun Guo",
+      "Rammohan Mallipeddi"
+    ],
+    "categories": [
+      "cs.AI"
+    ],
+    "comment": "35 pages, 13 figures",
+    "summary": "Weight-space programming instills a capability in a trained network by executing a \\emph{weight program} that reads the current weights and returns an update to the weights. Once several programs are installed, removing an earlier one becomes ill-defined: later updates were computed from weights that the removed program had edited, so subtracting its update leaves \\emph{stale} successors. We present NeuralOS, a runtime that treats a trained network as a machine hosting weight programs. NeuralOS maintains an installation log of raw updates, materializes parameters from that log, allocates function-preserving free units, enforces ownership-based admission policies, and removes a program by \\emph{deterministic prefix replay}: it restores the unaffected prefix and resubmits every surviving request. We define a removal to be correct when it yields the state that a fresh installation of the surviving requests would produce, and prove that replay reproduces this state exactly (weights, ownership map, and admission decisions). Empirically, replay matched an independent fresh installation in all 23 lifecycle removals on a vision transformer and all 60 two-program removals on a vision transformer and a residual network, whereas simply dropping the removed update matched only at the final empty state. For linear editors, the discrepancy admits a closed-form explanation: a stale contrast edit retains the projected residual of the removed filter, while a stale denoising edit equals the requested edit, scaled by the withdrawn program's gain. Hence, accuracy alone cannot certify a removal, write-location overlap cannot justify skipping replay, and exact, auditable removal is achievable.",
+    "abs": "http://arxiv.org/abs/2612.11933v1",
+    "pdf": "https://arxiv.org/pdf/2612.11933v1",
+    "AI": {
+      "category": "EXPLORATORY",
+      "priority": "P2",
+      "brief_summary": "论文把训练好的网络当作承载「权重程序」的运行时，用确定性前缀回放（恢复不受影响的前缀并重提存活请求）来精确移除先前安装的权重更新，并证明其结果等同于重新安装存活程序，在 ViT 与 ResNet 上用安装—移除生命周期实验验证。",
+      "relevance_reason": "不直接研究视觉 latent 推理，但其「陈旧后继」与顺序依赖更新的可回放重算，可能为 latent 轨迹训练中的贡献分配、状态更新顺序与「准确率不足以证明移除正确」的评价思路提供类比，值得核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:40:45.519470+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

@@ -1,0 +1,74 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12571",
+  "input_sha256": "1130d6290e490a2813ece6a91490dd923feff5ea985c3fddf0233b5fb9ac3c07",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:34:28.891074+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1869,
+        "output_tokens": 874,
+        "total_tokens": 2743,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 668
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12571",
+    "title": "Query-Aware Layer Pruning for On-Device Video VLMs",
+    "authors": [
+      "Anzhi Lv",
+      "Rongpeng Zhu",
+      "Weijie Zhu",
+      "yuzhe Zhang",
+      "Weimin Bai",
+      "He Sun"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "comment": "24 pages, 5 figures",
+    "summary": "Video vision-language models (VLMs) process a massive number of visual tokens per decoder layer, which hinders their deployment on resource-limited embedded devices. To address this limitation, we propose Query-Aware Recoverability, a two-stage pipeline that removes blocks of decoder layers from a video VLM while preserving its accuracy. The first stage is to score each candidate block of decoder layers by its recoverability and then remove the one with the highest score. During the second stage, we recover the pruned model via self-distillation. Recovery restores fluency but not query dependence. On different architectures, this inverts the ranking by pre-recovery damage and yields a model that ignores the query. QuRe with self-distillation yields a 28-layer Qwen3-VL-4B that decodes 1.28$\\times$ faster and retains 91% of the original MMBench-Video score, and a MiniCPM-V-4.7-1B with 20% fewer parameters that retains 93--99% of its scores. The choice of block is decisive. On Qwen3-VL-4B, $ρ_q$ orders seven recovered blocks exactly as their MMBench-Video scores, while the loss and angular-distance criteria correlate negatively with these scores. Under identical recovery on MiniCPM-V, the block selected by QuRe retains 93% of the original score, whereas the blocks selected by similarity- and loss-based criteria retain only 81%.",
+    "abs": "http://arxiv.org/abs/2612.12571v1",
+    "pdf": "https://arxiv.org/pdf/2612.12571v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "论文提出 Query-Aware Recoverability 两阶段流水线：先按「可恢复性」为视频 VLM 解码器层块打分并剪除最高分块，再用自蒸馏恢复精度，在 Qwen3-VL 与 MiniCPM-V 上实现端侧加速与较高分数保留。",
+      "relevance_reason": "其诊断「自蒸馏可恢复流畅性却无法恢复查询依赖」以及层块得分 ρ_q 能精确排序层重要性的现象，可供核查 LVR 中层级贡献分配与查询/视觉信息是否真正参与计算的评估思路。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:34:28.891074+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

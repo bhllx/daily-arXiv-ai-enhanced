@@ -1,0 +1,82 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12163",
+  "input_sha256": "010b870da4238bd56059dc18cd78c6a883cb7ebde05d24a480ee982d4f07c4a5",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:39:06.563961+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1834,
+        "output_tokens": 416,
+        "total_tokens": 2250,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 222
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12163",
+    "title": "When to Look Again: Learning Observation Boundaries for Efficient Computer-Use Agents",
+    "authors": [
+      "Kejing Xia",
+      "Zhenbang Du",
+      "Shenglong Yao",
+      "Lucheng Fu",
+      "Hui Shen",
+      "Xutao Ma",
+      "Lixuan Wei",
+      "Mingzhe Li",
+      "Xiangchi Yuan",
+      "Dachuan Shi",
+      "Qirui Jin",
+      "B. Aditya Prakash",
+      "Wenke Lee",
+      "Renqian Luo"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "comment": null,
+    "summary": "Computer-use agents (CUAs) often execute one GUI operation per model call, repeatedly processing a new screenshot and a growing interaction history. However, a single observation can suffice to plan several consecutive operations. For example, an agent can click a visible search field, type a known query, and press Enter in a single response without observing again. An agent must therefore decide when it can continue acting and when it needs to look again, a decision we formulate as learning observation boundaries. Existing training GUI trajectories do not indicate which operations can be grouped, and simply merging adjacent steps may force the agent to act before receiving the feedback it needs. To address this, we introduce BoundaryTrace, which converts single-operation demonstrations into multi-operation supervision, using step-traced evidence to identify which operations can be grouped without a new observation and recording why each chunk ends. The target model rewrites these chunks in its own style and is fine-tuned on the rewrites to learn when to observe again. We then refine this policy through cost-aware reinforcement learning in interactive rollouts, with a reward that encourages fewer model calls while charging for every tool dispatch. On OSWorld, the resulting LookAgain-CUA raises strict task success over the base model from 48.2\\% to 55.0\\% while making 31\\% fewer model calls at 46\\% lower inference cost.",
+    "abs": "http://arxiv.org/abs/2612.12163v1",
+    "pdf": "https://arxiv.org/pdf/2612.12163v1",
+    "AI": {
+      "category": "MAIN",
+      "priority": "P1",
+      "brief_summary": "论文研究 computer-use agent 何时可以连续执行多步操作、何时必须重新观察屏幕，提出 BoundaryTrace 把单步演示改写为多步监督，并用计入工具调用成本的强化学习在交互 rollout 中训练该「观察边界」策略。",
+      "relevance_reason": "直接对应 LOOK/STOP 的收益与成本问题：把「是否重新获取视觉证据」显式建模为可学习决策，其分块监督与成本感知奖励可供核查停止决策、观察间隔与推理开销之间的权衡。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:39:06.563961+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

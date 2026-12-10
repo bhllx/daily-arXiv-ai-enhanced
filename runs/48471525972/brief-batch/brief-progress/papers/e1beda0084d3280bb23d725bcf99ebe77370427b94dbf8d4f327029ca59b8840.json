@@ -1,0 +1,70 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.13017",
+  "input_sha256": "5cd071f7339787a655c0047af5679038ef0e5ad923e4e373e8c268236aafbd24",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:29:41.982684+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1842,
+        "output_tokens": 568,
+        "total_tokens": 2410,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 332
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.13017",
+    "title": "Trajectory-Aware Precision Scheduling for FP4 Attention in Video Diffusion Transformers",
+    "authors": [
+      "Jingru Li",
+      "Zhi Chen"
+    ],
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "comment": "10 pages, 6 figures",
+    "summary": "Under a fixed budget of higher-precision attention calls, which denoising steps should receive them? We introduce Trajectory-Aware Precision Scheduling (TAPS), a training-free method for FP4 attention in video diffusion transformers. An exact terminal-error decomposition and a state-conditioned propagation bound show that placements with the same immediate attention-error norm can leave different final latents: the relevant quantity is the projection of the schedule-induced displacement onto the anchor-to-reference direction after all later denoising updates. TAPS therefore completes denoising for each candidate, compares the final latent with a matched BF16 trajectory, and builds a two-stage schedule by freezing the first placement and selecting a downstream increment. The schedule is then shared across prompts. On 128 paired Wan2.1-1.3B inputs, TAPS-Plus recovers 77.0% of the VBench Avg5 gap between an FP4 anchor and BF16 attention. At the same budget, scoring over completed trajectories lowers mean normalized terminal error from 0.2048 to 0.2023 relative to a one-transition baseline. The Wan2.1-1.3B schedule transfers to Wan2.1-14B, and independent construction on HunyuanVideo-1.5 raises Avg5 from 0.7707 to 0.7832.",
+    "abs": "http://arxiv.org/abs/2612.13017v1",
+    "pdf": "https://arxiv.org/pdf/2612.13017v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "该论文研究在固定的高精度注意力调用预算下应把 FP4 之外的精确计算分配给哪些去噪步，提出免训练的 TAPS：依据一条精确的终端误差分解与状态条件传播上界，逐候选完成整条去噪轨迹并与 BF16 参考比较最终 latent，据此构造可跨 prompt 共享的两阶段精度调度。",
+      "relevance_reason": "其「按最终状态误差投影而非单步误差来选择预算投放位置」的轨迹级贡献分配思路，可能为 LVR 中动态计算分配、THINK/LOOK/STOP 步位与中间步骤贡献评估提供可核查的借鉴；但论文面向视频生成的数值精度调度，与视觉推理的 latent 状态无直接关系。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:29:41.982684+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

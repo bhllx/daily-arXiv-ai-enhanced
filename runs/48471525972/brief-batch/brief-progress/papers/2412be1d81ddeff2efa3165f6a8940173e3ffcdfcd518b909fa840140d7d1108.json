@@ -1,0 +1,80 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.12681",
+  "input_sha256": "bad721a1bb96f8a61a4f1d6994d5117b646df9f9ed50d2b3f9e488731e92783d",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:33:21.251745+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1877,
+        "output_tokens": 573,
+        "total_tokens": 2450,
+        "input_token_details": {
+          "cache_read": 0
+        },
+        "output_token_details": {
+          "reasoning": 336
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.12681",
+    "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+    "authors": [
+      "Baicheng Chen",
+      "Anirudh Satheesh",
+      "Lingzhi Yuan",
+      "Drew Gjerstad",
+      "Andrew Mendez",
+      "Ami Britti Antoni Gnanaraj",
+      "Mingyu Kang",
+      "Benjamin Leinwand",
+      "Andrew Adams Schoen",
+      "Furong Huang"
+    ],
+    "categories": [
+      "cs.AI",
+      "cs.CR",
+      "cs.LG",
+      "cs.MA"
+    ],
+    "comment": null,
+    "summary": "Latent communication lets language-model agents exchange continuous representations directly, but removes the textual handoffs inspected by conventional text-based monitors. We introduce LatentShield, which combines a two-scale communication architecture with safety monitoring at decision boundaries. Rather than propagate latent states through an entire agent graph, we partition the workflow into Multi-Agent Decision Units (MDUs): agents communicate in latent space within each MDU, while only token-space messages cross MDU boundaries. Each MDU ends at a designated decision node. Immediately before that node generates the unit's token output, LatentShield reads the contributor latent trajectory and predicts the risk of harmful compliance. A trainable readout applies learned-query attention to pool the variable-length trajectory and uses an MLP aligner to map the pooled representation into the hidden space of a frozen Llama Guard, without decoding the intermediate communication to text. If the risk score exceeds a validation-selected threshold, LatentShield adds a safety instruction before generation. Across the five backbones, LatentShield achieves the lowest mean failure rate among the evaluated latent-monitoring methods while retaining competitive benign utility overall. On Qwen3-4B, it reduces mean failure rate by 36.2% relative to unguarded LatentMAS. A monitor trained on one MDU structure also transfers without retraining to the evaluated unseen MDU sizes and communication graphs. We further evaluate adaptive prompt-injection attacks and agentic workflows. Together, these results support decision-boundary monitoring as a practical safety interface for latent multi-agent systems.",
+    "abs": "http://arxiv.org/abs/2612.12681v1",
+    "pdf": "https://arxiv.org/pdf/2612.12681v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P1",
+      "brief_summary": "论文提出 LatentShield：把多智能体工作流切分为以决策节点结尾的「决策单元」，仅在单元内部使用 latent 通信，并在生成 token 输出前用 learned-query attention 池化贡献者的变长 latent 轨迹，经 MLP 对齐器接入冻结的 Llama Guard 以预测有害遵从风险，超阈值则插入安全指令。",
+      "relevance_reason": "其「不解码成文本、直接对 latent 轨迹做读出并判定」的监测器设计，可供核查 LVR 中 latent 状态是否被用于决策、以及如何在生成前对内部证据做筛选与风险判定；但任务本身是 agent 安全而非视觉推理，与视觉证据保留的联系需进一步判断。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:33:21.251745+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}

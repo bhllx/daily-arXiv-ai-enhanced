@@ -1,0 +1,77 @@
+{
+  "format": "lvr-brief-checkpoint-v1",
+  "paper_id": "2612.11769",
+  "input_sha256": "acd1fa122b3c1072645accdf99b303ea2c83ffb238655a5a23e57168c03cf19f",
+  "status": "success",
+  "attempts": [
+    {
+      "number": 1,
+      "finished_at": "2026-12-10T04:41:51.588098+00:00",
+      "status": "success",
+      "stage": "complete",
+      "api_called": true,
+      "usage": {
+        "input_tokens": 1797,
+        "output_tokens": 590,
+        "total_tokens": 2387,
+        "input_token_details": {
+          "cache_read": 1408
+        },
+        "output_token_details": {
+          "reasoning": 362
+        }
+      },
+      "provenance": {
+        "schema_version": "lvr-brief-v1",
+        "model": "deepseek-v4.1-flash",
+        "language": "Chinese",
+        "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+        "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+        "max_output_tokens": 1024
+      },
+      "errors": null
+    }
+  ],
+  "result": {
+    "id": "2612.11769",
+    "title": "SARCache: Controlling Forecast Age in Diffusion Transformers",
+    "authors": [
+      "Ben Gao",
+      "Situo Zhang",
+      "Yanchao Li",
+      "Di Zhang",
+      "Jiaqing Xie",
+      "Penghui Li",
+      "Yeyun Chen",
+      "Shijie Wang",
+      "Tianfan Fu",
+      "Yuqiang Li"
+    ],
+    "categories": [
+      "cs.CV"
+    ],
+    "comment": null,
+    "summary": "Reducing inference cost is important for making large diffusion transformers practical, especially when faster generation must preserve the structure and details of the original output. Caching saves computation by reusing intermediate results. Predicting how those results change can improve reuse, but a recent trend may become unreliable before the cache needs to be refreshed. To address this issue, we introduce Staleness-Aware Residual Caching (SARCache), which separates how long to predict from when to recompute. The method predicts the change across the transformer stack for a limited number of steps, then reuses the latest observed change while updating the input projection and output head. With the same 13 full evaluations on Qwen-Image-2.1, a four-step prediction window reduces mean LPIPS by 29.2% relative to unbounded prediction and 15.1% relative to a predictor that holds its final forecast. All six paired comparisons across two confirmation schedules favor this policy. System measurements show useful speed-fidelity trade-offs, including 1.85x acceleration at LPIPS 0.0126. Transfer experiments show that the preferred window depends on the model and schedule. These findings support controlling prediction duration separately from cache refresh timing.",
+    "abs": "http://arxiv.org/abs/2612.11769v1",
+    "pdf": "https://arxiv.org/pdf/2612.11769v1",
+    "AI": {
+      "category": "METHOD",
+      "priority": "P2",
+      "brief_summary": "论文提出 Staleness-Aware Residual Caching（SARCache），把「预测变换器中间结果变化能持续多久」与「何时重新计算」分开控制：在有限步内预测跨层变化，之后复用最近一次观测到的变化，同时更新输入投影与输出头，并在 Qwen-Image-2.1 上以 LPIPS 与加速比衡量速度—保真权衡。",
+      "relevance_reason": "其「预测时长与刷新时机解耦」及对缓存陈旧程度的度量，可能为 LVR 中隐状态复用、何时重算或停止更新的决策提供可迁移线索；但原文面向扩散图像生成，与视觉推理状态的关系尚需核查。"
+    },
+    "analysis_schema_version": "lvr-brief-v1",
+    "analysis_provenance": {
+      "schema_version": "lvr-brief-v1",
+      "model": "deepseek-v4.1-flash",
+      "language": "Chinese",
+      "profile_sha256": "7ae6951c08eaa1c153f72ef6eb3b8725c24e1b8ba5798303c95994dd54dc91bd",
+      "schema_sha256": "294e00f6e745f67c9c0e6b82d01fb59fc0341dd851ec1470c01f6c5bf6536ee7",
+      "max_output_tokens": 1024,
+      "generated_at": "2026-12-10T04:41:51.588098+00:00"
+    }
+  },
+  "stage": "complete",
+  "errors": null,
+  "raw_response": null
+}
